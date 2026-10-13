@@ -34,7 +34,11 @@ public class MagicianUpperQSkillState : EntityState
         _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Left_Hand);     // 왼손 트레일 시작
     }
 
-    public override void Exit() { }
+    public override void Exit()
+    {
+        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand);
+        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
+    }
 
     protected override void UpdateState(float fTimedelta, ushort curState) { }
 

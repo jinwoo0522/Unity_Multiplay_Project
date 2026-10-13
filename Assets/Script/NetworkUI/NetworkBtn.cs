@@ -2,17 +2,24 @@ using System;
 using System.Threading.Tasks;
 using Unity.Services.Multiplayer;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class NetworkBtn : MonoBehaviour
 {
     [SerializeField] private IntroView _view;
+    [SerializeField] private InputActionAsset _inputActions;
 
     private SessionManager _sessionManager;
+    private InputActionAsset _exitActions;
+    private InputAction _exitAction;
     private bool _isConnecting;
+    private bool _isExiting;
 
     private void Awake()
     {
-        _sessionManager = SessionManager.Instance;
+        _sessionManager = GameManager.Instance.sessionManager;
+        _exitActions = Instantiate(_inputActions);
+        _exitAction = _exitActions.FindAction("UI/ExitSession", true);
     }
 
     private void OnEnable()
@@ -20,6 +27,9 @@ public class NetworkBtn : MonoBehaviour
         _view.MatchmakingRequested += StartMatchmaking;
         _view.RoomCreationRequested += CreateRoom;
         _view.RoomJoinRequested += JoinRoom;
+        _view.ExitRequested += ExitSession;
+        _exitAction.performed += OnExitPerformed;
+        _exitAction.Enable();
     }
 
     private void OnDisable()
@@ -27,6 +37,14 @@ public class NetworkBtn : MonoBehaviour
         _view.MatchmakingRequested -= StartMatchmaking;
         _view.RoomCreationRequested -= CreateRoom;
         _view.RoomJoinRequested -= JoinRoom;
+        _view.ExitRequested -= ExitSession;
+        _exitAction.performed -= OnExitPerformed;
+        _exitAction.Disable();
+    }
+
+    private void OnDestroy()
+    {
+        Destroy(_exitActions);
     }
 
     private void StartMatchmaking()
@@ -51,6 +69,36 @@ public class NetworkBtn : MonoBehaviour
         _ = ConnectAsync(() => _sessionManager.JoinRoomAsync(joinCode), "방 입장 중...", false);
     }
 
+    private void OnExitPerformed(InputAction.CallbackContext context)
+    {
+        ExitSession();
+    }
+
+    private void ExitSession()
+    {
+        if (_isExiting || (!_isConnecting && _sessionManager.CurrentSession == null)) return;
+
+        _isExiting = true;
+        _view.SetConnecting(true, "종료 중...");
+        _sessionManager.RequestMainMenuExit();
+        if (!_isConnecting)
+            _ = ExitSessionAsync();
+    }
+
+    private async Task ExitSessionAsync()
+    {
+        try
+        {
+            await _sessionManager.ExitMainMenuSessionAsync();
+        }
+        finally
+        {
+            if (_view != null)
+                _view.ResetToInitial();
+            _isExiting = false;
+        }
+    }
+
     private async Task ConnectAsync(Func<Task<ISession>> connect, string message, bool isCreatedRoom)
     {
         if (_isConnecting) return;
@@ -60,18 +108,39 @@ public class NetworkBtn : MonoBehaviour
         try
         {
             ISession session = await connect();
+            if (_isExiting)
+            {
+                await _sessionManager.ExitMainMenuSessionAsync();
+                if (_view != null)
+                    _view.ResetToInitial();
+            }
+            else if (_view != null)
+                _view.ShowJoinedSession(session.Code, isCreatedRoom, _sessionManager.IsAutomaticMatch);
+        }
+        catch (OperationCanceledException) when (_isExiting)
+        {
             if (_view != null)
-                _view.ShowJoinedSession(session.Code, isCreatedRoom);
+                _view.ResetToInitial();
         }
         catch (Exception exception)
         {
-            Debug.LogException(exception);
-            if (_view != null)
-                _view.SetConnecting(false, "연결에 실패했습니다. 다시 시도해 주세요.");
+            if (_isExiting)
+            {
+                await _sessionManager.ExitMainMenuSessionAsync();
+                if (_view != null)
+                    _view.ResetToInitial();
+            }
+            else
+            {
+                Debug.LogException(exception);
+                if (_view != null)
+                    _view.SetConnecting(false, "연결에 실패했습니다. 다시 시도해 주세요.");
+            }
         }
         finally
         {
             _isConnecting = false;
+            _isExiting = false;
         }
     }
 }

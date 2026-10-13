@@ -42,7 +42,7 @@ public class UserScrollbar : NetworkBehaviour
         StartBtn.onClick.AddListener(()
             =>
         {
-            NetworkManager.Singleton.SceneManager.LoadScene(SessionManager.GameSceneName,
+            NetworkManager.Singleton.SceneManager.LoadScene(GameManager.Instance.GameData.GameSceneName,
             UnityEngine.SceneManagement.LoadSceneMode.Single);
             
             NetworkManager.Singleton.OnConnectionEvent -= AddUser;
@@ -50,13 +50,13 @@ public class UserScrollbar : NetworkBehaviour
 
         net_uiCount.OnValueChanged += (int pre , int next) =>
         {
-             UserCountUI.text = $"{net_uiCount.Value} / {SessionManager.MaxPlayers}";
+             UserCountUI.text = $"{net_uiCount.Value} / {GameManager.Instance.GameData.MaxPlayers}";
         };
 
         if(IsServer)
             net_uiCount.Value = NetworkManager.Singleton.ConnectedClientsList.Count;
 
-        UserCountUI.text = $"{net_uiCount.Value} / {SessionManager.MaxPlayers}";
+        UserCountUI.text = $"{net_uiCount.Value} / {GameManager.Instance.GameData.MaxPlayers}";
 
     }
     public override void OnNetworkDespawn()
@@ -66,7 +66,7 @@ public class UserScrollbar : NetworkBehaviour
 
     public void AddUser(NetworkManager nm, ConnectionEventData data)
     {
-        if(IsHost == true && !SessionManager.Instance.IsAutomaticMatch && net_uiCount.Value >= 1)
+        if(IsHost == true && !GameManager.Instance.sessionManager.IsAutomaticMatch && net_uiCount.Value >= 1)
         {
             StartBtn.gameObject.SetActive(true);
         }

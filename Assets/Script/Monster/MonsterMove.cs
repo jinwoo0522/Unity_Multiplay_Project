@@ -18,6 +18,21 @@ public class MonsterMove : MonoBehaviour, IEntityMovement
     }
 
 
+    public void ResetMovement()
+    {
+        _fVerticalVelocity = 0f;
+        if (_agent.Warp(transform.position) == false)
+        {
+            Debug.LogError("몬스터 스폰 위치를 NavMesh에 배치하지 못했습니다.", this);
+            return;
+        }
+
+        _agent.ResetPath();
+        _agent.velocity = Vector3.zero;
+        _agent.isStopped = false;
+        _agent.nextPosition = transform.position;
+    }
+
     // 이동 방향은 타게터가 정하므로 인자로 받은 방향은 사용하지 않는다 (인터페이스 호환용)
     public void Move(Vector2 vMoveDir, bool isSprint)
     {

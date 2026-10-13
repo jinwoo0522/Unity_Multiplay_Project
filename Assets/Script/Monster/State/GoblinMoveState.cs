@@ -18,7 +18,6 @@ public class GoblinMoveState : EntityState
         _move = goblin._move;
         _aniController = goblin._aniController;
         _fLeaveRange = goblin._enemyData.fReturnDistance;
-        // 공격 진입 거리는 NavMesh가 멈추는 지점과 같아야 하므로 에이전트 값을 그대로 쓴다
         _fStopDistance = goblin._agent.stoppingDistance;
     }
 

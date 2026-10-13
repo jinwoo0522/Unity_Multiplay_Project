@@ -1,5 +1,6 @@
 using System.Collections;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
@@ -71,6 +72,18 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
     {
         if (_cct.isGrounded)
             verticalVelocity = Mathf.Sqrt(playerData.fJumpAmount * -2f * playerData.fGravity);
+    }
+
+    public void Teleport(Vector3 vPosition)
+    {
+        if (!IsServer)
+            return;
+
+        _cct.enabled = false;
+        verticalVelocity = 0f;
+        _vCharacterPushDirection = Vector3.zero;
+        GetComponent<NetworkTransform>().Teleport(vPosition, transform.rotation, transform.localScale);
+        _cct.enabled = true;
     }
 
     // 앞방향으로 순간 전진 — fDashSpeed 속도로 fDashDistance 거리만큼 이동

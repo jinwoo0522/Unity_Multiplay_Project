@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player_Data
   strName: "\uC5D8\uD504"
   strDesc: "\uC5D8\uD504 \uC785\uB2C8\uB2E4."
-  fAttackDamage: 3
-  fMaxHp: 100
+  fAttackDamage: 7
+  fMaxHp: 70
   fWalkSpeed: 3
   fRunSpeed: 4.5
   fRotateSpeed: 10

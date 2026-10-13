@@ -1,6 +1,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -8,6 +9,10 @@ public class GameManager : MonoBehaviour
     private static GameManager instance;
     private CinemachineCamera PlayerCinemachine;
     private Camera PlayerCamera;
+    [SerializeField] private GameData _gameData;
+
+    public GameData GameData => _gameData;
+    public SessionManager sessionManager {get; private set;}
 
     public CameraManager cameraManager {get; private set;}
     public ObjectPoolManager objectPoolManager {get; private set;}
@@ -16,12 +21,11 @@ public class GameManager : MonoBehaviour
     public DebugManager debugManager {get; private set;}
 
     // 씬에 배치된 엔티티의 OnNetworkSpawn이 Start보다 먼저 돌 수 있어 필드에서 바로 생성한다
-    public EntityRegistry entityRegistry {get; private set;} = new EntityRegistry();
+    public EntityRegistry entityRegistry {get; private set;}
     public static GameManager Instance
     {
         get
         {
-            if (instance == null) instance = new GameManager();
             return instance;
         }
     }
@@ -35,6 +39,8 @@ public class GameManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
+            sessionManager = new SessionManager(_gameData);
+            cameraManager = new CameraManager();
             DontDestroyOnLoad(gameObject);
         }
         // 인스턴스가 이미 할당돼있다면(2개 이상이라면) 파괴합니다.
@@ -48,9 +54,6 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if(cameraManager == null)
-            cameraManager = new CameraManager();
-
         if(objectPoolManager == null)
             objectPoolManager = new ObjectPoolManager(20 , 100);
 
@@ -62,6 +65,9 @@ public class GameManager : MonoBehaviour
 
         if(debugManager == null)
             debugManager = new DebugManager();
+
+        if(entityRegistry == null)
+            entityRegistry = new EntityRegistry();
 
         debugManager.Check();
     }

@@ -49,6 +49,13 @@ public class Stat : NetworkBehaviour
         StatList.OnListChanged += HandleListChanged;
     }
 
+    protected override void OnNetworkPostSpawn()
+    {
+        // 모든 컴포넌트의 스폰 초기화가 끝난 뒤 현재 수치를 전달한다.
+        for (int i = 0; i < (int)STAT_TAG.END; i++)
+            StatChanged?.Invoke((STAT_TAG)i);
+    }
+
     private void Update()
     {
         if(IsServer == false) return;
@@ -75,6 +82,8 @@ public class Stat : NetworkBehaviour
     public float TakeDamage(float fDamage, Transform attacker)
     {
         if (IsServer == false || fDamage <= 0f) return 0f;
+        if (TryGetComponent<PlayerDamage>(out _) && RoundManager.Instance != null &&
+            !RoundManager.Instance.IsCombatActive) return 0f;
 
         float fAppliedDamage = Mathf.Min(Get_Stat(STAT_TAG.HP), fDamage);
         Set_Stat(STAT_TAG.HP, Get_Stat(STAT_TAG.HP) - fAppliedDamage);

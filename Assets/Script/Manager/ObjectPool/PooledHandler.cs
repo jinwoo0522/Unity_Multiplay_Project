@@ -45,6 +45,8 @@ public class PooledHandler : IPoolReturner
 
     public IPoolable Get() => _pool.Get();
 
+    public void Clear() => _pool.Clear();
+
     public IPoolable Get(Vector3 vPosition, Quaternion qRotation)
     {
         _vSpawnPosition = vPosition;

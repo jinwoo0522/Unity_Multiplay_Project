@@ -22,7 +22,7 @@ public abstract class Entity : NetworkBehaviour
 
     protected NetworkVariable<ushort> _State = new(0);
 
-    public override void OnNetworkSpawn()
+    protected virtual void Awake()
     {
        _stat = GetComponent<Stat>();
        //피격 처리 컴포넌트
@@ -31,8 +31,6 @@ public abstract class Entity : NetworkBehaviour
        _effector = GetComponent<EntityEffector>();
        //군중제어 컨트롤러 컴포넌트
        _crowdController = GetComponent<CrowdController>();
-       //상태 머신 생성
-       _stateMachine = new StateMachine();
        //움직임 컴포넌트
        _move = GetComponent<IEntityMovement>();
 
@@ -41,6 +39,15 @@ public abstract class Entity : NetworkBehaviour
        NetworkAnimator _netAnimator = GetComponent<NetworkAnimator>();
  
        _aniController = new EntityAnimator(_animator , _netAnimator , animData, _State);
+    }
+
+    public override void OnNetworkSpawn()
+    {
+       _stateMachine = new StateMachine();
+       _aniController.Bind();
+
+       _aniController._animator.applyRootMotion = false;
+       _aniController._animator.speed = 1f;
 
        if(IsServer == false) return;
        // 타겟 탐색은 서버에서만 하므로 등록도 서버에서만 한다
@@ -50,9 +57,18 @@ public abstract class Entity : NetworkBehaviour
     // 파생이 오버라이드할 경우 반드시 base를 호출해야 등록소에 유령이 남지 않는다
     public override void OnNetworkDespawn()
     {
+        _aniController.Unbind();
+        _aniController._animator.applyRootMotion = false;
         if(IsServer == false) return;
 
         GameManager.Instance.entityRegistry.Remove(this);
+    }
+
+    protected override void OnNetworkPostSpawn()
+    {
+        // 래그돌에서 돌아온 본 자세와 이전 애니메이션 진행도를 복구한다.
+        _aniController._animator.Rebind();
+        _aniController.Refresh();
     }
 
     protected virtual void Update()

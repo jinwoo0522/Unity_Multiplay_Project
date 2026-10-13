@@ -20,9 +20,9 @@ public abstract class Player : Entity
     public SkillCaster          _skillCaster {get; protected set;}
     public override ENTITY.Faction Faction => ENTITY.Faction.PLAYER;
 
-    public override void OnNetworkSpawn()
+    protected override void Awake()
     {
-        base.OnNetworkSpawn();
+        base.Awake();
        //인풋 컴포넌트
        _input = GetComponent<Player_Input>();
        //스킬 생성·마나·쿨타임 관리 컴포넌트
@@ -32,14 +32,30 @@ public abstract class Player : Entity
        // 회전 객체 생성 — 플레이어는 조준 입력을 회전 소스로 쓴다
        _rotate = new PlayerCameraRotate(transform, _input);
 
-       //상체 상태머신 생성
-        _upperStateMachine = new StateMachine();
        // 애니메이션 컨트롤러 생성
        Animator _animator = GetComponent<Animator>();
        NetworkAnimator _netAnimator = GetComponent<NetworkAnimator>();
  
-       _aniController = new EntityAnimator(_animator , _netAnimator , animData, _State);
        _upperAniController = new EntityAnimator(_animator , _netAnimator , upperAnimData, _upperState);
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+        _upperStateMachine = new StateMachine();
+        _upperAniController.Bind();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        _upperAniController.Unbind();
+        base.OnNetworkDespawn();
+    }
+
+    protected override void OnNetworkPostSpawn()
+    {
+        base.OnNetworkPostSpawn();
+        _upperAniController.Refresh();
     }
 
     // Update is called once per frame

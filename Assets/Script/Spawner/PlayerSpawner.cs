@@ -1,0 +1,54 @@
+using System.Collections.Generic;
+using Unity.Netcode;
+using UnityEngine;
+
+public class PlayerSpawner : NetworkBehaviour
+{
+    [SerializeField] private GameObject[] _playerPrefabs;
+    [SerializeField] private Transform[] _spawnPoints;
+    private readonly Dictionary<ulong, int> _occupiedPoints = new();
+
+    public void SpawnPlayers(IReadOnlyList<ulong> clientIds)
+    {
+        if (!IsServer) return;
+
+        List<int> availablePoints = new();
+        for (int i = 0; i < _spawnPoints.Length; i++)
+        {
+            if (!_occupiedPoints.ContainsValue(i))
+                availablePoints.Add(i);
+        }
+
+        foreach (ulong clientId in clientIds)
+        {
+            if (_occupiedPoints.ContainsKey(clientId)) continue;
+
+            int iPoint = Random.Range(0, availablePoints.Count);
+            int iSpawnPoint = availablePoints[iPoint];
+            Transform spawnPoint = _spawnPoints[iSpawnPoint];
+            availablePoints.RemoveAt(iPoint);
+
+            int iCharacter = Random.Range(0, _playerPrefabs.Length);
+            GameObject player = Instantiate(_playerPrefabs[iCharacter], spawnPoint.position, spawnPoint.rotation);
+            player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            _occupiedPoints.Add(clientId, iSpawnPoint);
+            GameManager.Instance.scoreManager.AddPlayer(clientId);
+        }
+    }
+
+    public void DespawnPlayers()
+    {
+        if (!IsServer) return;
+
+        foreach (NetworkClient client in NetworkManager.ConnectedClientsList)
+        {
+            NetworkObject player = client.PlayerObject;
+            if (player != null)
+                player.Despawn(true);
+        }
+
+        _occupiedPoints.Clear();
+    }
+
+    public void ForgetPlayer(ulong clientId) => _occupiedPoints.Remove(clientId);
+}

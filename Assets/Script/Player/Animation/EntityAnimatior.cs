@@ -34,15 +34,31 @@ public class EntityAnimator
         fWeightLerpSpeed = animData.fWeightLerpSpeed;
 
         animState = State;
-        animState.OnValueChanged += (cur , next) => {
-
-            if(ActiveLayer(next) == false)  return;
-
-            _animator.CrossFade(anims[next], fDuration, iLayerNumber);
-             
-        };
-
         LinkAnim(animData);
+    }
+
+    public void Bind()
+    {
+        animState.OnValueChanged += HandleStateChanged;
+        fLayerWeight = 0f;
+        isActvieLayer = false;
+    }
+
+    public void Unbind()
+    {
+        animState.OnValueChanged -= HandleStateChanged;
+    }
+
+    public void Refresh()
+    {
+        if (ActiveLayer(animState.Value) == false) return;
+        _animator.Play(anims[animState.Value], iLayerNumber, 0f);
+    }
+
+    private void HandleStateChanged(ushort cur, ushort next)
+    {
+        if (ActiveLayer(next) == false) return;
+        _animator.CrossFade(anims[next], fDuration, iLayerNumber);
     }
     
     void LinkAnim(AnimData animData)
