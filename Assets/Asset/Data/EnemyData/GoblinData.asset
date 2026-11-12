@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   strName: Goblin Warrior
   strDesc: "\uACE0\uBE14\uB9B0 \uC804\uC0AC\uC785\uB2C8\uB2E4."
-  fAttackDamage: 3
-  fMaxHp: 200
+  fAttackDamage: 10
+  fMaxHp: 100
   fWalkSpeed: 2
   fRunSpeed: 4
   fRotateSpeed: 10

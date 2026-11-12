@@ -31,4 +31,6 @@ public class NetworkPoolHandler : INetworkPrefabInstanceHandler
     public IPoolable Get(Vector3 vPosition, Quaternion qRotation) => _pool.Get(vPosition, qRotation);
 
     public void Prewarm(int iCount) => _pool.Prewarm(iCount);
+
+    public void Clear() => _pool.Clear();
 }

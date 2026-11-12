@@ -9,8 +9,6 @@ public abstract class Monster : Entity, IPoolable
     public MonsterTargeter _targeter {get; protected set;}
     public NavMeshAgent _agent {get; protected set;}
     public EnemyData _enemyData => (EnemyData)_stat._data;
-    [SerializeField] protected Transform _spawnPoint;
-
     public void Active()
     {
         gameObject.SetActive(true);
@@ -26,13 +24,26 @@ public abstract class Monster : Entity, IPoolable
         UnityEngine.Object.Destroy(gameObject);
     }
 
-    public override void OnNetworkSpawn()
+    protected override void Awake()
     {
-        base.OnNetworkSpawn();
+        base.Awake();
 
         _hitter = GetComponent<IHitter>();
         _agent = GetComponent<NavMeshAgent>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
         // 타겟 보관소 — 탐색은 IDLE 상태가 주기적으로 돌린다
         _targeter = new MonsterTargeter(transform);
+    }
+
+    protected override void OnNetworkPostSpawn()
+    {
+        if (IsServer)
+            GetComponent<MonsterMove>().ResetMovement();
+
+        base.OnNetworkPostSpawn();
     }
 }

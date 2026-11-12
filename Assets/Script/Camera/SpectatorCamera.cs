@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 public class SpectatorCamera : MonoBehaviour
 {
     [SerializeField] private InputActionAsset _inputActions;
+    [SerializeField] private GameObject _spectateHint;
 
     private CinemachineCamera _camera;
     private Camera _mainCamera;
@@ -29,6 +30,7 @@ public class SpectatorCamera : MonoBehaviour
     public void StartSpectating()
     {
         _isSpectating = true;
+        _spectateHint.SetActive(true);
         _nextAction.performed += OnNextPerformed;
         _previousAction.performed += OnPreviousPerformed;
         _nextAction.Enable();
@@ -59,6 +61,7 @@ public class SpectatorCamera : MonoBehaviour
         if(_isSpectating == false) return;
 
         _isSpectating = false;
+        _spectateHint.SetActive(false);
         _nextAction.performed -= OnNextPerformed;
         _previousAction.performed -= OnPreviousPerformed;
         _nextAction.Disable();

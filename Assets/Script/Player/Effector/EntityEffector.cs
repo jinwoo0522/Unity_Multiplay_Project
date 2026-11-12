@@ -29,9 +29,31 @@ public class EntityEffector : NetworkBehaviour , IEffector
     private ParticleSystem[][] _pools;  // 이펙트 인덱스별 인스턴스 풀
     private int[] _nextIndex;           // 전부 재생 중일 때 라운드로빈 포인터
 
-    public override void OnNetworkSpawn()
+    private void Awake()
     {
         BuildPools();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        for (int i = 0; i < _pools.Length; i++)
+        {
+            _nextIndex[i] = 0;
+            foreach (var ps in _pools[i])
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ps.gameObject.SetActive(false);
+            }
+        }
+
+        foreach (var group in Trails)
+        {
+            foreach (var trail in group.trailRenderers)
+            {
+                trail.emitting = false;
+                trail.Clear();
+            }
+        }
     }
 
     public void PlayEffect(int iEffectNumber, Vector3 vPos = default) => PlayEffect_ClientRpc(iEffectNumber, vPos);

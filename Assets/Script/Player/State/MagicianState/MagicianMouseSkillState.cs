@@ -46,6 +46,7 @@ public class MagicianMouseSkillState : EntityState
 
     public override void Exit()
     {
+        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
         _player._upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 

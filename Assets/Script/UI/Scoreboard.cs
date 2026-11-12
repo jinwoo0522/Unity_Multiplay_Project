@@ -32,7 +32,11 @@ public class Scoreboard : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (IsServer)
+        {
             GameManager.Instance.scoreManager.Changed += OnScoreChanged;
+            foreach (ulong clientId in GameManager.Instance.scoreManager.GetAllScores().Keys)
+                OnScoreChanged(clientId);
+        }
 
         _scoreList.OnListChanged += OnListChanged;
         _panel.SetActive(false);

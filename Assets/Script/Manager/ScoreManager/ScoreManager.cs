@@ -56,4 +56,9 @@ public class ScoreManager
     }
 
     public IReadOnlyDictionary<ulong, ScoreData> GetAllScores() => _scores;
+
+    public void Reset()
+    {
+        _scores.Clear();
+    }
 }

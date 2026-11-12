@@ -8,14 +8,18 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     PlayerInput _inputAction;
     private InputCommand _input = new();
     private Camera _mainCamera;
+    private bool _isControlsBlocked;
 
     private readonly NetworkVariable<Vector3> _aimDir =
         new(Vector3.forward, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     public Vector3 AimDir => _aimDir.Value;
-    public Vector2 MoveInput => _input.MoveDir;
-    public bool isSprint => (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
-    public ushort inputState => (ushort)_input.InputFlag;
+    public Vector2 MoveInput => IsPreparing ? Vector2.zero : _input.MoveDir;
+    public bool isSprint => !IsPreparing && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
+    public ushort inputState => IsPreparing ? (ushort)0 : (ushort)_input.InputFlag;
+
+    private bool IsPreparing => RoundManager.Instance != null &&
+        RoundManager.Instance.Phase == RoundManager.RoundPhase.PREPARING;
 
     public override void OnNetworkSpawn()
     {
@@ -73,6 +77,18 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     {
         if(IsOwner == false) return;
 
+        bool isPreparing = IsPreparing;
+        if (_isControlsBlocked != isPreparing)
+        {
+            _isControlsBlocked = isPreparing;
+            _input = default;
+            if (isPreparing)
+                _inputAction.DeactivateInput();
+            else
+                _inputAction.ActivateInput();
+        }
+
+        if (isPreparing) return;
         _aimDir.Value = _mainCamera.transform.forward;
     }
 
@@ -182,6 +198,12 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     [ServerRpc]
     void SyncInputData_ServerRpc(InputCommand command)
     {
+        if (IsPreparing)
+        {
+            _input = default;
+            return;
+        }
+
         _input = command;
     }
 

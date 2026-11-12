@@ -38,6 +38,7 @@ public class GolemUpperAttackStartState : EntityState
 
     public override void Exit()
     {
+        _effector.StopTrail((int)GOLEM.GolemTrail.WEAPON_TRAIL);
         _effector.StopEffect((int)GOLEM.GolemEffect.HIT_EFFECT);
     }
 

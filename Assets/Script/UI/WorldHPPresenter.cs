@@ -6,18 +6,16 @@ public class WorldHPPresenter : MonoBehaviour
     [SerializeField] private Stat _stat;
     [SerializeField] private Entity_Data _data;
 
-    void Bind()
+    private void Awake()
     {
         _stat.StatChanged += HPStatEvent;
     }
 
-    void Start()
+    private void Start()
     {
-        Bind();
         if (_data != null)
             SetName(_data.strName);
 
-        _view.SetHp(_stat.Get_Stat(Stat.STAT_TAG.HP), _stat.Get_Stat(Stat.STAT_TAG.MAX_HP));
     }
 
     public void SetName(string strName)
@@ -25,15 +23,15 @@ public class WorldHPPresenter : MonoBehaviour
         _view.SetName(strName);
     }
 
-    void HPStatEvent(Stat.STAT_TAG tag)
+    private void HPStatEvent(Stat.STAT_TAG tag)
     {
-        if (tag == Stat.STAT_TAG.HP)
+        if (tag == Stat.STAT_TAG.HP || tag == Stat.STAT_TAG.MAX_HP)
         {
             _view.SetHp(_stat.Get_Stat(Stat.STAT_TAG.HP), _stat.Get_Stat(Stat.STAT_TAG.MAX_HP));
         }
     }
 
-    void OnDestroy()
+    private void OnDestroy()
     {
         _stat.StatChanged -= HPStatEvent;
     }

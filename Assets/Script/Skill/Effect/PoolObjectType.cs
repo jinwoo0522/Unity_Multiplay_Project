@@ -13,4 +13,5 @@ public enum PoolObjectType
     ELF_MOUSE_SKILL_EFFECT,
     ELF_Q_SKILL_EFFECT,
     COMBAT_TEXT,
+    HEAL_EFFECT,
 }

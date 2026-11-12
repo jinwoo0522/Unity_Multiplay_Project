@@ -43,6 +43,8 @@ public class GolemUpperAttackLastState : EntityState
 
     public override void Exit()
     {
+        _motionTrailer.Stop_Trail();
+        _effector.StopTrail((int)GOLEM.GolemTrail.WEAPON_TRAIL);
         _effector.StopEffect((int)GOLEM.GolemEffect.HIT_EFFECT);
     }
 

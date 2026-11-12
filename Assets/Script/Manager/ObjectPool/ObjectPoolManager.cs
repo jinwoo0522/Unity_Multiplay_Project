@@ -46,6 +46,15 @@ public class ObjectPoolManager
         return (T)_networkPools[type].Get(vPosition, qRotation);
     }
 
+    public void Clear()
+    {
+        foreach (NetworkPoolHandler pool in _networkPools.Values)
+            pool.Clear();
+
+        foreach (PooledHandler pool in _effectPools.Values)
+            pool.Clear();
+    }
+
     private void Init()
     {
         _loader.LoadNetworkPrefabs(_NetworkPrefabs);

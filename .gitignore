@@ -44,3 +44,7 @@ Assets/Readme.asset.meta
 # OS 관련 파일
 .DS_Store
 Thumbs.db
+
+# Unity 자동 복구 씬
+Assets/_Recovery/
+Assets/_Recovery.meta

@@ -7,7 +7,7 @@ public class RegistChinemachine : MonoBehaviour
         [SerializeField]
     private CameraManager.CinemachineTag cinemachineTag;
     private CinemachineCamera cinemachineCamera;
-    private void Start()
+    private void Awake()
     {
         
        cinemachineCamera = gameObject.GetComponent<CinemachineCamera>();

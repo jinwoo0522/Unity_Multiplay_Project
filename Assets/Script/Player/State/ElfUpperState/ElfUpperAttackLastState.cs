@@ -42,6 +42,8 @@ public class ElfUpperAttackLastState : EntityState
 
     public override void Exit()
     {
+        _motionTrailer.Stop_Trail();
+        _effector.StopTrail((int)ELF.ElfTrail.WEAPON_TRAIL);
         _effector.StopEffect((int)ELF.ElfEffect.HIT_EFFECT);
     }
 

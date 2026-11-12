@@ -178,5 +178,13 @@ public class PoolResourceLoader
             return;
         }
         prefabs.Add(combatText);
+
+        GameObject healEffect = Resources.Load<GameObject>("Prefabs/Effect/Heal_Effect");
+        if (healEffect == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Heal_Effect 프리팹 NULL");
+            return;
+        }
+        prefabs.Add(healEffect);
     }
 }
