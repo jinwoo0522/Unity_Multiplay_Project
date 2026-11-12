@@ -23,6 +23,9 @@ public class RoundManager : NetworkBehaviour
     public string Announcement => _announcement.Value.ToString();
     public bool IsCombatActive => IsSpawned && _phase.Value == RoundPhase.PLAYING;
 
+    internal bool CanStartRound => _isInitialLoadComplete &&
+        _readyClients.Count >= GameManager.Instance.GameData.MinimumMatchPlayers;
+
     [SerializeField] private PlayerSpawner _playerSpawner;
     [SerializeField] private MonsterSpawner _monsterSpawner;
     [SerializeField] private RoundData _roundData;
@@ -36,6 +39,7 @@ public class RoundManager : NetworkBehaviour
     private readonly HashSet<ulong> _readyClients = new();
     private readonly HashSet<ulong> _deadPlayers = new();
     private readonly List<ulong> _deathsThisFrame = new();
+    private RoundFSM _fsm;
     private double _initialWaitingEndTime;
     private bool _hasStartedWithMultiplePlayers;
     private bool _isInitialLoadComplete;
@@ -57,8 +61,7 @@ public class RoundManager : NetworkBehaviour
 
         _playerCount.Value = NetworkManager.ConnectedClientsList.Count;
         _hasStartedWithMultiplePlayers = _playerCount.Value >= GameManager.Instance.GameData.MinimumMatchPlayers;
-        _initialWaitingEndTime = NetworkManager.ServerTime.Time + _roundData.WaitingSeconds;
-        _phaseEndTime.Value = _initialWaitingEndTime;
+        _fsm = new RoundFSM(this);
     }
 
     public override void OnNetworkDespawn()
@@ -82,43 +85,97 @@ public class RoundManager : NetworkBehaviour
         _deathsThisFrame.Add(clientId);
     }
 
+    internal void SetPhase(RoundPhase phase)
+    {
+        _phase.Value = phase;
+    }
+
+    internal void BeginWaiting()
+    {
+        _initialWaitingEndTime = NetworkManager.ServerTime.Time + _roundData.WaitingSeconds;
+        _phaseEndTime.Value = _initialWaitingEndTime;
+    }
+
+    internal void StartRound(bool isRespawn)
+    {
+        if (isRespawn)
+            _roundNumber.Value++;
+        else
+            GameManager.Instance.sessionManager.LockCurrentSession();
+    }
+
+    internal void PrepareRound()
+    {
+        foreach (Skill skill in FindObjectsByType<Skill>(FindObjectsSortMode.None))
+        {
+            if (skill.NetworkObject.IsSpawned)
+                skill.NetworkObject.Despawn();
+        }
+        _playerSpawner.DespawnPlayers();
+        _playerSpawner.SpawnPlayers(_readyClients.ToList());
+        _monsterSpawner.RespawnGoblins();
+
+        _deadPlayers.Clear();
+        _deathsThisFrame.Clear();
+        _announcement.Value = default;
+        _phaseEndTime.Value = NetworkManager.ServerTime.Time + _roundData.PreparationSeconds;
+    }
+
+    internal void BeginCombat()
+    {
+        _phaseEndTime.Value = NetworkManager.ServerTime.Time + _roundData.RoundSeconds;
+    }
+
+    internal void ReturnToMainMenu()
+    {
+        GameManager.Instance.sessionManager.ReturnToMainMenu();
+    }
+
+    internal List<ulong> GetSurvivors()
+    {
+        return NetworkManager.ConnectedClientsIds
+            .Where(clientId => !_deadPlayers.Contains(clientId)).ToList();
+    }
+
+    internal bool TryGetRoundWinners(double dServerTime, out List<ulong> winners)
+    {
+        if (_deathsThisFrame.Count > 0)
+        {
+            List<ulong> survivors = GetSurvivors();
+            if (survivors.Count <= 1)
+            {
+                winners = survivors.Count == 1 ? survivors : _deathsThisFrame;
+                return true;
+            }
+        }
+
+        if (dServerTime >= _phaseEndTime.Value)
+        {
+            winners = new List<ulong>();
+            return true;
+        }
+
+        winners = default;
+        return false;
+    }
+
+    internal void ClearDeathsThisFrame()
+    {
+        _deathsThisFrame.Clear();
+    }
+
     private void Update()
     {
-        if (!IsServer) return;
+        if (!IsServer || !IsSpawned) return;
 
-        double dNow = NetworkManager.ServerTime.Time;
-        if (_phase.Value == RoundPhase.WAITING && dNow >= _phaseEndTime.Value)
-            StartRound(false);
-        else if (_phase.Value == RoundPhase.RESULT && dNow >= _phaseEndTime.Value)
-            StartRound(true);
-        else if (_phase.Value == RoundPhase.PREPARING && dNow >= _phaseEndTime.Value)
-        {
-            _phaseEndTime.Value = dNow + _roundData.RoundSeconds;
-            _phase.Value = RoundPhase.PLAYING;
-        }
-        else if (_phase.Value == RoundPhase.GAME_OVER && dNow >= _phaseEndTime.Value)
-            GameManager.Instance.sessionManager.ReturnToMainMenu();
+        _fsm.Update(NetworkManager.ServerTime.Time);
     }
 
     private void LateUpdate()
     {
-        if (!IsServer || _phase.Value != RoundPhase.PLAYING) return;
+        if (!IsServer || !IsSpawned) return;
 
-        if (_deathsThisFrame.Count > 0)
-        {
-            List<ulong> survivors = NetworkManager.ConnectedClientsIds
-                .Where(clientId => !_deadPlayers.Contains(clientId)).ToList();
-
-            if (survivors.Count == 1)
-                EndRound(survivors);
-            else if (survivors.Count == 0)
-                EndRound(_deathsThisFrame);
-        }
-
-        if (_phase.Value == RoundPhase.PLAYING && NetworkManager.ServerTime.Time >= _phaseEndTime.Value)
-            EndRound(new List<ulong>());
-
-        _deathsThisFrame.Clear();
+        _fsm.LateUpdate(NetworkManager.ServerTime.Time);
     }
 
     private void OnClientConnected(ulong clientId)
@@ -191,13 +248,7 @@ public class RoundManager : NetworkBehaviour
         if (_phase.Value == RoundPhase.WAITING && _playerCount.Value < GameManager.Instance.GameData.MaxPlayers)
             _phaseEndTime.Value = _initialWaitingEndTime;
 
-        if (_phase.Value == RoundPhase.PLAYING)
-        {
-            List<ulong> survivors = NetworkManager.ConnectedClientsIds
-                .Where(connectedId => !_deadPlayers.Contains(connectedId)).ToList();
-            if (survivors.Count == 1)
-                EndRound(survivors);
-        }
+        _fsm.OnClientDisconnected();
     }
 
     private void AccelerateIfFull()
@@ -207,32 +258,7 @@ public class RoundManager : NetworkBehaviour
                 NetworkManager.ServerTime.Time + _roundData.FullRoomStartSeconds);
     }
 
-    private void StartRound(bool isRespawn)
-    {
-        if (!_isInitialLoadComplete || _readyClients.Count < GameManager.Instance.GameData.MinimumMatchPlayers) return;
-
-        if (isRespawn)
-            _roundNumber.Value++;
-        else
-            GameManager.Instance.sessionManager.LockCurrentSession();
-
-        _phase.Value = RoundPhase.PREPARING;
-        foreach (Skill skill in FindObjectsByType<Skill>(FindObjectsSortMode.None))
-        {
-            if (skill.NetworkObject.IsSpawned)
-                skill.NetworkObject.Despawn();
-        }
-        _playerSpawner.DespawnPlayers();
-        _playerSpawner.SpawnPlayers(_readyClients.ToList());
-        _monsterSpawner.RespawnGoblins();
-
-        _deadPlayers.Clear();
-        _deathsThisFrame.Clear();
-        _announcement.Value = default;
-        _phaseEndTime.Value = NetworkManager.ServerTime.Time + _roundData.PreparationSeconds;
-    }
-
-    private void EndRound(List<ulong> winners)
+    internal void EndRound(List<ulong> winners)
     {
         if (winners.Count == 0)
         {
@@ -257,7 +283,6 @@ public class RoundManager : NetworkBehaviour
             _announcement.Value = $"{PlayerNames(winners)} 플레이어가 {_roundNumber.Value} 라운드에서 승리했습니다.";
         }
 
-        _phase.Value = RoundPhase.RESULT;
         _phaseEndTime.Value = NetworkManager.ServerTime.Time + _roundData.ResultSeconds;
     }
 
@@ -269,7 +294,7 @@ public class RoundManager : NetworkBehaviour
     private void EndGame(List<ulong> winners)
     {
         _announcement.Value = $"{PlayerNames(winners)} 플레이어가 게임에서 승리했습니다.";
-        _phase.Value = RoundPhase.GAME_OVER;
+        _fsm.RequestGameOver();
         _phaseEndTime.Value = NetworkManager.ServerTime.Time + _roundData.ResultSeconds;
     }
 
