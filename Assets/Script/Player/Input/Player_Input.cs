@@ -14,9 +14,19 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
         new(Vector3.forward, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     public Vector3 AimDir => _aimDir.Value;
-    public Vector2 MoveInput => IsPreparing ? Vector2.zero : _input.MoveDir;
-    public bool isSprint => !IsPreparing && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
-    public ushort inputState => IsPreparing ? (ushort)0 : (ushort)_input.InputFlag;
+    public Vector2 MoveInput => IsMoveBlocked ? Vector2.zero : _input.MoveDir;
+    public bool isSprint => !IsMoveBlocked && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
+    public ushort inputState => IsPreparing ? (ushort)0
+        : IsMoveBlocked ? (ushort)(_input.InputFlag & ~(ENTITY.InputFlagType.MOVE | ENTITY.InputFlagType.SPRINT))
+        : (ushort)_input.InputFlag;
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // 디버그 씬의 정지 버튼 — 이동과 회전(조준 갱신)만 막고 점프·스킬·카메라 입력은 유지한다
+    public bool IsDebugFrozen { get; set; }
+    private bool IsMoveBlocked => IsPreparing || IsDebugFrozen;
+#else
+    private bool IsMoveBlocked => IsPreparing;
+#endif
 
     private bool IsPreparing => RoundManager.Instance != null &&
         RoundManager.Instance.Phase == RoundManager.RoundPhase.PREPARING;
@@ -88,7 +98,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
                 _inputAction.ActivateInput();
         }
 
-        if (isPreparing) return;
+        if (IsMoveBlocked) return;
         _aimDir.Value = _mainCamera.transform.forward;
     }
 

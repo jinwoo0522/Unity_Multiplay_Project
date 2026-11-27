@@ -85,6 +85,11 @@ public class Stat : NetworkBehaviour
         if (TryGetComponent<PlayerDamage>(out _) && RoundManager.Instance != null &&
             !RoundManager.Instance.IsCombatActive) return 0f;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // 디버그 환경에서 RoundManager가 없는 씬(디버그 씬)은 플레이어 피해를 무시한다
+        if (TryGetComponent<PlayerDamage>(out _) && RoundManager.Instance == null) return 0f;
+#endif
+
         float fAppliedDamage = Mathf.Min(Get_Stat(STAT_TAG.HP), fDamage);
         Set_Stat(STAT_TAG.HP, Get_Stat(STAT_TAG.HP) - fAppliedDamage);
 

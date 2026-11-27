@@ -19625,12 +19625,14 @@ MonoBehaviour:
   - {fileID: 4754220212716445872, guid: 8447b0bd7afe13f4496fbd91d2ffa9d3, type: 3}
   - {fileID: 7576251448233022070, guid: fde9f399b6c99fa4dad54f521a5b15e0, type: 3}
   - {fileID: 3448056407326184070, guid: 155645276b2f4844da5a5c6bc4536d67, type: 3}
+  - {fileID: 1328018624116129449, guid: c6eb38acd6ee54c488bff60df026d2c9, type: 3}
   _spawnPoints:
   - {fileID: 1355263745}
   - {fileID: 969622993}
   - {fileID: 933110056}
   - {fileID: 1493105388}
   - {fileID: 1566998626}
+  _iForcedCharacterIndex: 3
 --- !u!4 &345306788
 Transform:
   m_ObjectHideFlags: 0

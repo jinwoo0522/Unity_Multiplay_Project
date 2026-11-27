@@ -7,10 +7,12 @@ public class GameData : ScriptableObject
     public int MinimumMatchPlayers => _iMinimumMatchPlayers;
     public string GameSceneName => _gameSceneName;
     public string MainMenuSceneName => _mainMenuSceneName;
+    public string DebugSceneName => _debugSceneName;
 
     [SerializeField] private int _iMaxPlayers = 5;
     [SerializeField] private int _iMinimumMatchPlayers = 2;
     [SerializeField] private string _gameSceneName = "Dungeon_Level_1";
     [UnityEngine.Serialization.FormerlySerializedAs("_introSceneName")]
     [SerializeField] private string _mainMenuSceneName = "MainMenu";
+    [SerializeField] private string _debugSceneName = "DebugScene";
 }

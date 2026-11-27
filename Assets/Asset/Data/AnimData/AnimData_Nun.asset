@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06443740ab07aa94a95000a86d8fcdbb, type: 3}
+  m_Name: AnimData_Nun
+  m_EditorClassIdentifier: Assembly-CSharp::AnimData
+  iLayerNumber: 0
+  fDuration: 0.15
+  fWeightLerpSpeed: 1
+  animEntries:
+  - key: 1
+    clipName: Idle
+  - key: 2
+    clipName: Walk
+  - key: 4
+    clipName: Jump
+  - key: 32
+    clipName: Death
+  - key: 64
+    clipName: Run
+  - key: 128
+    clipName: Land
+  - key: 256
+    clipName: Airborne
+  - key: 512
+    clipName: Freeze
