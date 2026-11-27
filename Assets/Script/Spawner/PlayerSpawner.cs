@@ -6,6 +6,7 @@ public class PlayerSpawner : NetworkBehaviour
 {
     [SerializeField] private GameObject[] _playerPrefabs;
     [SerializeField] private Transform[] _spawnPoints;
+    [SerializeField] private int _iForcedCharacterIndex = -1;   // 테스트용 — 0 이상이면 해당 캐릭터만 스폰, -1이면 무작위
     private readonly Dictionary<ulong, int> _occupiedPoints = new();
 
     public void SpawnPlayers(IReadOnlyList<ulong> clientIds)
@@ -28,7 +29,7 @@ public class PlayerSpawner : NetworkBehaviour
             Transform spawnPoint = _spawnPoints[iSpawnPoint];
             availablePoints.RemoveAt(iPoint);
 
-            int iCharacter = Random.Range(0, _playerPrefabs.Length);
+            int iCharacter = _iForcedCharacterIndex >= 0 ? _iForcedCharacterIndex : Random.Range(0, _playerPrefabs.Length);
             GameObject player = Instantiate(_playerPrefabs[iCharacter], spawnPoint.position, spawnPoint.rotation);
             player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
             _occupiedPoints.Add(clientId, iSpawnPoint);
