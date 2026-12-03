@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AnyToAirborne_Entity : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.AIRBORNE;
+    public uint NextState => (uint)ENTITY.StateType.AIRBORNE;
 
 
     CrowdController _crowdController;

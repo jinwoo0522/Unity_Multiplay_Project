@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class AnyToJump_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.JUMP;
+    public uint NextState => (uint)ENTITY.StateType.JUMP;
 
     IEntityInputState _inputState;
     IJumpMovement _jump;
@@ -26,9 +26,9 @@ public class AnyToJump_Player : ITransition
             return false;
 
         if(
-            ((_aniController._state.Value & (ushort)ENTITY.StateType.WALK) == 0) && 
-            ((_aniController._state.Value & (ushort)ENTITY.StateType.RUN) == 0 ) &&
-            ((_aniController._state.Value & (ushort)ENTITY.StateType.IDLE) == 0)
+            ((_aniController._state.Value & (uint)ENTITY.StateType.WALK) == 0) && 
+            ((_aniController._state.Value & (uint)ENTITY.StateType.RUN) == 0 ) &&
+            ((_aniController._state.Value & (uint)ENTITY.StateType.IDLE) == 0)
           ) return false;
 
         if(((_inputState.inputState & (ushort)ENTITY.InputFlagType.JUMP) != 0) // 땅에 붙어 있고 점프 인풋이 눌린다면
@@ -40,6 +40,6 @@ public class AnyToJump_Player : ITransition
 
     public void OnTransition()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.JUMP;
+        _aniController._state.Value = (uint)ENTITY.StateType.JUMP;
     }
 }

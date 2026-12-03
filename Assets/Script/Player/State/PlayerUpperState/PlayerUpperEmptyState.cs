@@ -18,14 +18,14 @@ public class PlayerUpperEmptyState : EntityState
     public override void Enter()
     {
         // NONE(0)을 넣으면 EntityAnimator가 상체 레이어 weight를 0으로 내린다
-        _upperAniController._state.Value = (ushort)ENTITY.UpperStateType.NONE;
+        _upperAniController._state.Value = (uint)ENTITY.UpperStateType.NONE;
     }
 
     public override void Exit()
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
     }
 }

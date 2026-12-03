@@ -28,7 +28,7 @@ public class MagicianUpperQSkillState : EntityState
 
     public override void Enter()
     {
-        _upperAniController._state.Value = (ushort)MAGICIAN.UpperStateType.QSKILL;
+        _upperAniController._state.Value = (uint)MAGICIAN.UpperStateType.QSKILL;
         _effector.PlayEffect((int)MAGICIAN.MagicianEffect.QSKILL);      // 캐스팅 이펙트 시전
         _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Right_Hand);    // 오른손 트레일 시작
         _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Left_Hand);     // 왼손 트레일 시작
@@ -40,7 +40,7 @@ public class MagicianUpperQSkillState : EntityState
         _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState) { }
+    protected override void UpdateState(float fTimedelta, uint curState) { }
 
     // 서버 권위 — 상체 상태머신은 서버에서만 돌아가므로 여기서 스킬 스폰
 

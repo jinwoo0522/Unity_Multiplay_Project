@@ -15,7 +15,7 @@ public class Goblin : Monster
 
         if(IsServer == false) return;
        // 시작 시 IDLE 시작
-       _stateMachine.TransitionTo((ushort)ENTITY.StateType.IDLE);
+       _stateMachine.TransitionTo((uint)ENTITY.StateType.IDLE);
     }
 
     protected override void Update()
@@ -25,15 +25,15 @@ public class Goblin : Monster
 
     void CreateState()
     {
-       _stateMachine.CreateState((ushort)ENTITY.StateType.IDLE, new GoblinIdleState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.WALK, new GoblinMoveState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.ATTACK, new GoblinAttackState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.IDLE, new GoblinIdleState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.WALK, new GoblinMoveState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.ATTACK, new GoblinAttackState(this));
 
-       _stateMachine.CreateState((ushort)ENTITY.StateType.AIRBORNE, new EntityAirborneState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.LAND, new GoblinLandState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.FROZEN, new EntityFrozenState(this));
-       _stateMachine.CreateState((ushort)MONSTER.StateType.HIT, new MonsterHitState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.DIE, new MonsterDieState(this, _rc));
+       _stateMachine.CreateState((uint)ENTITY.StateType.AIRBORNE, new EntityAirborneState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.LAND, new GoblinLandState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.FROZEN, new EntityFrozenState(this));
+       _stateMachine.CreateState((uint)MONSTER.StateType.HIT, new MonsterHitState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.DIE, new MonsterDieState(this, _rc));
 
        // 등록 순서가 곧 우선순위 — 사망이 최우선, 그다음 CC, 마지막이 피격 경직
        _stateMachine.CreateAnyTransition(new AnyToDie_Monster(_stat, _damagable));

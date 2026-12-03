@@ -3,7 +3,7 @@ using UnityEngine;
 // 상체 IDLE → 마법사 공격(ATTACK) : 마우스 우클릭 입력 시 전환
 public class IdleToMagicianAttack_Magician : ITransition
 {
-    public ushort NextState => (ushort)MAGICIAN.UpperStateType.ATTACK;
+    public uint NextState => (uint)MAGICIAN.UpperStateType.ATTACK;
 
     IEntityInputState _inputState;
     SkillCaster _skillCaster;

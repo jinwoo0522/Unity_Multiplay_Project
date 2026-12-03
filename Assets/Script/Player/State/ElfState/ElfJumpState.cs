@@ -30,7 +30,7 @@ public class ElfJumpState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.JUMP;
+        _aniController._state.Value = (uint)ENTITY.StateType.JUMP;
         
         fCurTime = Time.time;
         isOnce = false;
@@ -41,7 +41,7 @@ public class ElfJumpState : EntityState
         
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
 
         if(fCurTime + fJumpDelay < Time.time && isOnce == false) // 점프 딜레이 주기

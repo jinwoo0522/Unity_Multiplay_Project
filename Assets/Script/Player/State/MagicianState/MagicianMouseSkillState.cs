@@ -39,18 +39,18 @@ public class MagicianMouseSkillState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)MAGICIAN.StateType.MOUSE_SKILL;
+        _aniController._state.Value = (uint)MAGICIAN.StateType.MOUSE_SKILL;
         _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Left_Hand);     // 왼손 트레일 시작
-        _player._upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
     }
 
     public override void Exit()
     {
         _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
-        _player._upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         // 이동 입력은 무시하고 중력만 적용 (스킬 중 제자리 고정)
         _move.Gravity();

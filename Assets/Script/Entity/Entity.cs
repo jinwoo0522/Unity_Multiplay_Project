@@ -20,7 +20,7 @@ public abstract class Entity : NetworkBehaviour
     [SerializeField]
     protected AnimData animData;
 
-    protected NetworkVariable<ushort> _State = new(0);
+    protected NetworkVariable<uint> _State = new(0);
 
     protected virtual void Awake()
     {

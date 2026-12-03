@@ -23,7 +23,7 @@ public class MonsterHitState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)MONSTER.StateType.HIT;
+        _aniController._state.Value = (uint)MONSTER.StateType.HIT;
         // 뒤로 밀리는 피격 모션의 이동량은 클립이 직접 만든다
         _aniController._animator.applyRootMotion = true;
     }
@@ -33,7 +33,7 @@ public class MonsterHitState : EntityState
         _aniController._animator.applyRootMotion = false;
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _move.Gravity();
     }

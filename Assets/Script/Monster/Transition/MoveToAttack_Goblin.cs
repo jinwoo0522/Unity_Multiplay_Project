@@ -4,7 +4,7 @@ using UnityEngine;
 // 타겟을 놓친 프레임에는 거리 계산이 돌면 안 되므로 MoveToIdle 뒤에 등록해야 한다
 public class MoveToAttack_Goblin : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.ATTACK;
+    public uint NextState => (uint)ENTITY.StateType.ATTACK;
 
     private MonsterTargeter _targeter;
 

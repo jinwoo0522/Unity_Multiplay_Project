@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class LandToIdle_Player  : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     float fLandDuration;
     float fAccTime;

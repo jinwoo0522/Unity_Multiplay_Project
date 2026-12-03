@@ -10,7 +10,7 @@ public abstract class Player : Entity
     AnimData upperAnimData;
 
 
-    NetworkVariable<ushort> _upperState = new(0);
+    NetworkVariable<uint> _upperState = new(0);
 
     public Player_Input         _input {get; protected set;}
     public StateMachine         _upperStateMachine {get; protected set;}

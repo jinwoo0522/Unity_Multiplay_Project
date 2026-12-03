@@ -28,10 +28,10 @@ public class ElfQSkillState : EntityState
     public override void Enter()
     {
         _isManaDepleted = false;
-        _aniController._state.Value = (ushort)ELF.StateType.Q_SKILL;
+        _aniController._state.Value = (uint)ELF.StateType.Q_SKILL;
         _skill = _player._skillCaster.TryCast(
             NetworkObjectType.ELF_Q_SKILL, _player.transform.position, _player.transform.forward);
-        _upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
     }
 
     public override void Exit()
@@ -39,10 +39,10 @@ public class ElfQSkillState : EntityState
         if(_skill.NetworkObject.IsSpawned == true)
             _skill.NetworkObject.Despawn();
 
-        _upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _isManaDepleted = _player._skillCaster.ConsumeManaPerSecond(
             _skill.Data.fManaCostPerSecond, fTimedelta);

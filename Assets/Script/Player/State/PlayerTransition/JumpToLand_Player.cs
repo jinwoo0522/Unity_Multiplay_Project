@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class JumpToLand_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.LAND;
+    public uint NextState => (uint)ENTITY.StateType.LAND;
 
     IJumpMovement _jump;
     float fJumpDelay;

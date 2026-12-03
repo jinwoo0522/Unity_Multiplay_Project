@@ -16,15 +16,15 @@ public abstract class EntityState : IState
     public void AddTransition(ITransition trans) => TransitionList.Add(trans);
     public abstract void Enter();
     public abstract void Exit();
-    public void Update(float fTimedelta, ushort curState)
+    public void Update(float fTimedelta, uint curState)
     {
         UpdateState(fTimedelta , curState);
         CheckEvent(fTimedelta);
     }
 
-    protected abstract void UpdateState(float fTimedelta , ushort curState);
+    protected abstract void UpdateState(float fTimedelta , uint curState);
 
-    public ushort Check_Transition(float fTimedelta, ushort curState)
+    public uint Check_Transition(float fTimedelta, uint curState)
     {
         foreach(var trans in TransitionList)
         {

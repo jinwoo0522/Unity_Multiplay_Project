@@ -3,7 +3,7 @@ using UnityEngine;
 // 타게터가 대상을 잡으면 추격 시작
 public class IdleToMove_Goblin : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.WALK;
+    public uint NextState => (uint)ENTITY.StateType.WALK;
 
     private MonsterTargeter _targeter;
 

@@ -12,7 +12,7 @@ public class StateToIdle_Player : ITransition
         _upperAniController = upperAniController;
         fTransitionDelay = fDelay;
     }
-    public ushort NextState => (ushort)ENTITY.UpperStateType.IDLE;
+    public uint NextState => (uint)ENTITY.UpperStateType.IDLE;
     public bool CheckRule(float fTimeDelta)
     {
         // 내 HIT 애니메이션이 끝까지 재생되면 전환

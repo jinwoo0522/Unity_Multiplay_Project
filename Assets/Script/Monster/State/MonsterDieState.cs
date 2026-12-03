@@ -40,7 +40,7 @@ public class MonsterDieState : EntityState
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
     }
 }

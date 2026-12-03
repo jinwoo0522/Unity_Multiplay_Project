@@ -34,7 +34,7 @@ public class ElfUpperAttackLastState : EntityState
 
     public override void Enter()
     {
-        _upperAniController._state.Value = (ushort)ELF.UpperStateType.ATTACK_LAST;
+        _upperAniController._state.Value = (uint)ELF.UpperStateType.ATTACK_LAST;
         _effector.PlayTrail((int)ELF.ElfTrail.WEAPON_TRAIL);
         _effector.PlayEffect((int)ELF.ElfEffect.WEAPON_PARTICLE);
         _motionTrailer.Play_Trail(0.5f);
@@ -47,7 +47,7 @@ public class ElfUpperAttackLastState : EntityState
         _effector.StopEffect((int)ELF.ElfEffect.HIT_EFFECT);
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
 
     }

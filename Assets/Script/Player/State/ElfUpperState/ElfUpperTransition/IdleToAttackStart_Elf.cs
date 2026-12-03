@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class IdleToAttackStart_Elf : ITransition
 {
-    public ushort NextState => (ushort)ELF.UpperStateType.ATTACK_START;
+    public uint NextState => (uint)ELF.UpperStateType.ATTACK_START;
 
     IEntityInputState _inputState;
 

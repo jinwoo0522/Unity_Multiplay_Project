@@ -23,19 +23,19 @@ public class GolemQSkillState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)GOLEM.StateType.Q_SKILL;
+        _aniController._state.Value = (uint)GOLEM.StateType.Q_SKILL;
         // 서버 권위 — 시전자 위치에 FireBuff 스폰
         _player._skillCaster.TryCast(
             NetworkObjectType.FIRE_BUFF, _bodyTransform.position , Vector2.zero);
-        _player._upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
     }
 
     public override void Exit()
     {
-        _player._upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _move.Gravity();
         _rotate.Rotate();

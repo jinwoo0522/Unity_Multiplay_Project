@@ -20,8 +20,8 @@ public class Golem_Player : Player
 
         if(IsServer == false) return;
 
-        _stateMachine.TransitionTo((ushort)ENTITY.StateType.IDLE);
-        _upperStateMachine.TransitionTo((ushort)ENTITY.UpperStateType.IDLE);
+        _stateMachine.TransitionTo((uint)ENTITY.StateType.IDLE);
+        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);
     }
 
     protected override void Update()
@@ -31,16 +31,16 @@ public class Golem_Player : Player
 
     void CreateState()
     {
-        _stateMachine.CreateState((ushort)ENTITY.StateType.IDLE,     new PlayerIdleState(this));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.WALK,     new PlayerWalkState(this));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.RUN,      new PlayerRunState(this));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.JUMP,     new PlayerJumpState(this, 0.1f));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.LAND,     new PlayerLandState(this));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.AIRBORNE, new EntityAirborneState(this));
-        _stateMachine.CreateState((ushort)GOLEM.StateType.Q_SKILL, new GolemQSkillState(this, _bodyPosition));
-        _stateMachine.CreateState((ushort)GOLEM.StateType.MOUSE_SKILL, new GolemMouseSkillState(this));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.FROZEN, new EntityFrozenState(this, _upperStateMachine));
-        _stateMachine.CreateState((ushort)ENTITY.StateType.DIE, new PlayerDieState(this));
+        _stateMachine.CreateState((uint)ENTITY.StateType.IDLE,     new PlayerIdleState(this));
+        _stateMachine.CreateState((uint)ENTITY.StateType.WALK,     new PlayerWalkState(this));
+        _stateMachine.CreateState((uint)ENTITY.StateType.RUN,      new PlayerRunState(this));
+        _stateMachine.CreateState((uint)ENTITY.StateType.JUMP,     new PlayerJumpState(this, 0.1f));
+        _stateMachine.CreateState((uint)ENTITY.StateType.LAND,     new PlayerLandState(this));
+        _stateMachine.CreateState((uint)ENTITY.StateType.AIRBORNE, new EntityAirborneState(this));
+        _stateMachine.CreateState((uint)GOLEM.StateType.Q_SKILL, new GolemQSkillState(this, _bodyPosition));
+        _stateMachine.CreateState((uint)GOLEM.StateType.MOUSE_SKILL, new GolemMouseSkillState(this));
+        _stateMachine.CreateState((uint)ENTITY.StateType.FROZEN, new EntityFrozenState(this, _upperStateMachine));
+        _stateMachine.CreateState((uint)ENTITY.StateType.DIE, new PlayerDieState(this));
 
 
         // 등록 순서가 곧 우선순위 — 사망이 최우선이다
@@ -50,24 +50,24 @@ public class Golem_Player : Player
         _stateMachine.CreateAnyTransition(new AnyToFrozen_Entity(_crowdController));
 
 
-        _stateMachine.AddTransition((ushort)ENTITY.StateType.IDLE, new StateToMouseAttack_Golem(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.IDLE, new StateToQSkill_Golem(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.WALK, new StateToMouseAttack_Golem(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.WALK, new StateToQSkill_Golem(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.RUN, new StateToMouseAttack_Golem(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.RUN, new StateToQSkill_Golem(this));
+        _stateMachine.AddTransition((uint)ENTITY.StateType.IDLE, new StateToMouseAttack_Golem(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.IDLE, new StateToQSkill_Golem(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.WALK, new StateToMouseAttack_Golem(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.WALK, new StateToQSkill_Golem(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.RUN, new StateToMouseAttack_Golem(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.RUN, new StateToQSkill_Golem(this));
     }
 
     void CreateUpperState()
     {
-        _upperStateMachine.CreateState((ushort)ENTITY.UpperStateType.IDLE, new PlayerUpperIdleState(this));
-        _upperStateMachine.CreateState((ushort)ENTITY.UpperStateType.HIT,  new PlayerHitState(this));
-        _upperStateMachine.CreateState((ushort)ENTITY.UpperStateType.EMPTY, new PlayerUpperEmptyState(this));
-        _upperStateMachine.CreateState((ushort)GOLEM.UpperStateType.ATTACK_START,  new GolemUpperAttackStartState(this));
-        _upperStateMachine.CreateState((ushort)GOLEM.UpperStateType.ATTACK_LAST,  new GolemUpperAttackLastState(this));
+        _upperStateMachine.CreateState((uint)ENTITY.UpperStateType.IDLE, new PlayerUpperIdleState(this));
+        _upperStateMachine.CreateState((uint)ENTITY.UpperStateType.HIT,  new PlayerHitState(this));
+        _upperStateMachine.CreateState((uint)ENTITY.UpperStateType.EMPTY, new PlayerUpperEmptyState(this));
+        _upperStateMachine.CreateState((uint)GOLEM.UpperStateType.ATTACK_START,  new GolemUpperAttackStartState(this));
+        _upperStateMachine.CreateState((uint)GOLEM.UpperStateType.ATTACK_LAST,  new GolemUpperAttackLastState(this));
 
         _upperStateMachine.CreateAnyTransition(new AnyToHit_Player(_upperAniController, _damagable));
 
-        _upperStateMachine.AddTransition((ushort)GOLEM.UpperStateType.IDLE, new IdleToAttackStart_Golem(_input));
+        _upperStateMachine.AddTransition((uint)GOLEM.UpperStateType.IDLE, new IdleToAttackStart_Golem(_input));
     }
 }

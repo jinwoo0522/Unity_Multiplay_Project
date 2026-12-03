@@ -2,7 +2,7 @@ using System;
 
 public class QSkillManaToIdle_Elf : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     private Func<bool> _isManaDepleted;
 

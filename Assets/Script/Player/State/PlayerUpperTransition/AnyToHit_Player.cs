@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AnyToHit_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.UpperStateType.HIT;
+    public uint NextState => (uint)ENTITY.UpperStateType.HIT;
 
     IDamagable _damagable;
     EntityAnimator _upperAniController;

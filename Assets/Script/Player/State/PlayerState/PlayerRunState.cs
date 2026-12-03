@@ -25,7 +25,7 @@ public class PlayerRunState : EntityState
     }
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.RUN;
+        _aniController._state.Value = (uint)ENTITY.StateType.RUN;
     }
 
     public override void Exit()
@@ -33,7 +33,7 @@ public class PlayerRunState : EntityState
         vAnimLerp = Vector2.zero;
     }
 
-    protected override void UpdateState(float fTimedelta , ushort curState)
+    protected override void UpdateState(float fTimedelta , uint curState)
     {
         // 이동 구현
         _playerMove.Move(_moveInput.MoveInput , _moveInput.isSprint);

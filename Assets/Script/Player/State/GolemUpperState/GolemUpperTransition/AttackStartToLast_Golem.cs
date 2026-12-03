@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AttackStartToLast_Golem : ITransition
 {
-    public ushort NextState => (ushort)GOLEM.UpperStateType.ATTACK_LAST;
+    public uint NextState => (uint)GOLEM.UpperStateType.ATTACK_LAST;
 
     EntityAnimator _upperAniController;
     IEntityInputState _inputState;

@@ -18,14 +18,14 @@ public class EntityAirborneState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.AIRBORNE;
+        _aniController._state.Value = (uint)ENTITY.StateType.AIRBORNE;
     }
 
     public override void Exit()
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _move.Gravity();
     }

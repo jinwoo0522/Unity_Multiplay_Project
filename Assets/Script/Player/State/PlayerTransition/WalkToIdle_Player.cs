@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class WalkToIdle_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     IEntityInputState _inputState;
 

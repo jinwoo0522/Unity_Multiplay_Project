@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class WalkToRun_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.RUN;
+    public uint NextState => (uint)ENTITY.StateType.RUN;
     IEntityInputState _inputState;
     public WalkToRun_Player(IEntityInputState input)
     {

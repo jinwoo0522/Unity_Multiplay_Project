@@ -17,14 +17,14 @@ public class PlayerUpperIdleState : EntityState
 
     public override void Enter()
     {
-        _upperAniController._state.Value = (ushort)ENTITY.UpperStateType.IDLE;
+        _upperAniController._state.Value = (uint)ENTITY.UpperStateType.IDLE;
     }
 
     public override void Exit()
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
     }
 }

@@ -9,13 +9,13 @@ public class EntityAnimator
 
     public Animator _animator {get; private set;}
     public NetworkAnimator _networkAnimator {get; private set;}
-    public NetworkVariable<ushort> _state => animState;
+    public NetworkVariable<uint> _state => animState;
 
-    private Dictionary<ushort, string> anims = new();
+    private Dictionary<uint, string> anims = new();
     
     
 
-    NetworkVariable<ushort> animState;
+    NetworkVariable<uint> animState;
     
     private bool isActvieLayer;
     int iLayerNumber = 0;
@@ -24,7 +24,7 @@ public class EntityAnimator
     float fWeightLerpSpeed = 1f;
 
     public EntityAnimator(Animator animator , NetworkAnimator networkAnimator, 
-    AnimData animData, NetworkVariable<ushort> State)
+    AnimData animData, NetworkVariable<uint> State)
     {
         _animator = animator;
         _networkAnimator = networkAnimator;
@@ -55,7 +55,7 @@ public class EntityAnimator
         _animator.Play(anims[animState.Value], iLayerNumber, 0f);
     }
 
-    private void HandleStateChanged(ushort cur, ushort next)
+    private void HandleStateChanged(uint cur, uint next)
     {
         if (ActiveLayer(next) == false) return;
         _animator.CrossFade(anims[next], fDuration, iLayerNumber);
@@ -72,7 +72,7 @@ public class EntityAnimator
         }
     }
 
-    bool ActiveLayer(ushort state)
+    bool ActiveLayer(uint state)
     {
          if(state != 0) // NONE이면 레이어를 비활성화시킴
             return isActvieLayer = true;
