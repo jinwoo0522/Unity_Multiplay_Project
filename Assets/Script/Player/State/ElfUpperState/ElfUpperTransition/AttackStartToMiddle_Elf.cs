@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AttackStartToMiddle_Elf : ITransition
 {
-    public ushort NextState => (ushort)ELF.UpperStateType.ATTACK_MIDDLE;
+    public uint NextState => (uint)ELF.UpperStateType.ATTACK_MIDDLE;
 
     EntityAnimator _upperAniController;
     IEntityInputState _inputState;

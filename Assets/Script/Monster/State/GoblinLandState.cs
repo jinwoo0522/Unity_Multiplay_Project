@@ -19,14 +19,14 @@ public class GoblinLandState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.LAND;
+        _aniController._state.Value = (uint)ENTITY.StateType.LAND;
     }
 
     public override void Exit()
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         // 착지 중에는 이동만 막고 회전은 유지한다
         _move.Gravity();

@@ -24,14 +24,14 @@ public class GoblinIdleState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.IDLE;
+        _aniController._state.Value = (uint)ENTITY.StateType.IDLE;
     }
 
     public override void Exit()
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _targeter.Search(_fDetectRange);
         _move.Gravity();

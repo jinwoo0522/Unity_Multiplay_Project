@@ -3,7 +3,7 @@ using UnityEngine;
 // 어떤 상태에서든 피격되면 즉시 경직으로 전환
 public class AnyToHit_Monster : ITransition
 {
-    public ushort NextState => (ushort)MONSTER.StateType.HIT;
+    public uint NextState => (uint)MONSTER.StateType.HIT;
 
     private IDamagable _damagable;
     private CrowdController _crowdController;

@@ -41,7 +41,7 @@ public class EntityFrozenState : EntityState
         _upperStateMachine.Unlock();
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         // 에어본으로 떠 있을 수 있으므로 낙하는 계속 처리한다
         _move.Gravity();

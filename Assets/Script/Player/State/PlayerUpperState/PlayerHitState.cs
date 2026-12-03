@@ -17,7 +17,7 @@ public class PlayerHitState : EntityState
     public override void Enter()
     {
         Debug.Log($"[HitState] Enter frame={Time.frameCount}");
-        _upperAniController._state.Value = (ushort)ENTITY.UpperStateType.HIT;
+        _upperAniController._state.Value = (uint)ENTITY.UpperStateType.HIT;
     }
 
     public override void Exit()
@@ -25,7 +25,7 @@ public class PlayerHitState : EntityState
         Debug.Log("히트 끝");
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
     }
 }

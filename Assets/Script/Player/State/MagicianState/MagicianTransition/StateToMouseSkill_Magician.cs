@@ -4,7 +4,7 @@ using UnityEngine;
 // (프로젝트 입력 매핑상 물리 우클릭 = MOUSE_LEFT 플래그)
 public class StateToMouseSkill_Magician : ITransition
 {
-    public ushort NextState => (ushort)MAGICIAN.StateType.MOUSE_SKILL;
+    public uint NextState => (uint)MAGICIAN.StateType.MOUSE_SKILL;
 
     private Player_Input _input;
     private Transform _transform;
@@ -28,7 +28,7 @@ public class StateToMouseSkill_Magician : ITransition
     public bool CheckRule(float fTimeDelta)
     {
         // 상체가 공격·피격 중이면 전신 스킬로 넘어가지 않는다
-        if (_upperStateMachine.CurrentState != (ushort)ENTITY.UpperStateType.IDLE)
+        if (_upperStateMachine.CurrentState != (uint)ENTITY.UpperStateType.IDLE)
         {
             return false;
         }

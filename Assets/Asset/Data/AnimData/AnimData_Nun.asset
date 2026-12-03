@@ -32,3 +32,17 @@ MonoBehaviour:
     clipName: Airborne
   - key: 512
     clipName: Freeze
+  - key: 1024
+    clipName: Armature_Sword_Regular_A
+  - key: 2048
+    clipName: Armature_Sword_Regular_A_Rec
+  - key: 4096
+    clipName: Armature_Sword_Regular_B
+  - key: 8192
+    clipName: Armature_Sword_Regular_B_Rec
+  - key: 16384
+    clipName: Armature_Sword_Regular_C
+  - key: 32768
+    clipName: Nun_Sword_Attack
+  - key: 65536
+    clipName: Nun_Sword_Dash

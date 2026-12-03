@@ -3,7 +3,7 @@ using UnityEngine;
 // 빙결 CC가 풀리면 Idle로 복귀 — 애니메이션 속도 복구는 FrozenState의 Exit가 담당
 public class FrozenToIdle_Entity : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
 
     CrowdController _crowdController;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class RunToIdle_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     IEntityInputState _inputState;
     public RunToIdle_Player(IEntityInputState inputState )

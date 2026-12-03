@@ -3,7 +3,7 @@ using UnityEngine;
 // 착지 모션이 끝까지 재생되면 대기로 복귀
 public class LandToIdle_Goblin : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     private EntityAnimator _aniController;
 

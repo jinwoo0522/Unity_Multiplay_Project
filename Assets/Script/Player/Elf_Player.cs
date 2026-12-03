@@ -18,8 +18,8 @@ public class Elf_Player : Player
 
         if(IsServer == false) return;
        // 시작 시 IDLE 시작
-       _stateMachine.TransitionTo((ushort)ENTITY.StateType.IDLE);
-       _upperStateMachine.TransitionTo((ushort)ENTITY.StateType.IDLE);
+       _stateMachine.TransitionTo((uint)ENTITY.StateType.IDLE);
+       _upperStateMachine.TransitionTo((uint)ENTITY.StateType.IDLE);
     }
 
     protected override void Update()
@@ -29,16 +29,16 @@ public class Elf_Player : Player
 
     void CreateState()
     {
-       _stateMachine.CreateState((ushort)ENTITY.StateType.IDLE, new PlayerIdleState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.WALK, new PlayerWalkState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.RUN, new PlayerRunState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.JUMP, new ElfJumpState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.LAND, new PlayerLandState(this));
-       _stateMachine.CreateState((ushort)ELF.StateType.MOUSE_SKILL, new ElfMouseSkillState(this));
-       _stateMachine.CreateState((ushort)ELF.StateType.Q_SKILL, new ElfQSkillState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.AIRBORNE, new EntityAirborneState(this));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.FROZEN, new EntityFrozenState(this, _upperStateMachine));
-       _stateMachine.CreateState((ushort)ENTITY.StateType.DIE, new PlayerDieState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.IDLE, new PlayerIdleState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.WALK, new PlayerWalkState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.RUN, new PlayerRunState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.JUMP, new ElfJumpState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.LAND, new PlayerLandState(this));
+       _stateMachine.CreateState((uint)ELF.StateType.MOUSE_SKILL, new ElfMouseSkillState(this));
+       _stateMachine.CreateState((uint)ELF.StateType.Q_SKILL, new ElfQSkillState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.AIRBORNE, new EntityAirborneState(this));
+       _stateMachine.CreateState((uint)ENTITY.StateType.FROZEN, new EntityFrozenState(this, _upperStateMachine));
+       _stateMachine.CreateState((uint)ENTITY.StateType.DIE, new PlayerDieState(this));
 
        // 등록 순서가 곧 우선순위 — 사망이 최우선이다
        _stateMachine.CreateAnyTransition(new AnyToDie_Player(_stat, _damagable));
@@ -47,27 +47,27 @@ public class Elf_Player : Player
        _stateMachine.CreateAnyTransition(new AnyToFrozen_Entity(_crowdController));
 
        // 공통 상태에서 분리된 Elf 전용 스킬 전환을 외부 주입 (Golem은 등록하지 않음)
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.IDLE, new StateToMouseAttack_Elf(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.IDLE, new StateToQSkill_Elf(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.WALK, new StateToMouseAttack_Elf(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.WALK, new StateToQSkill_Elf(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.RUN, new StateToMouseAttack_Elf(this));
-       _stateMachine.AddTransition((ushort)ENTITY.StateType.RUN, new StateToQSkill_Elf(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.IDLE, new StateToMouseAttack_Elf(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.IDLE, new StateToQSkill_Elf(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.WALK, new StateToMouseAttack_Elf(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.WALK, new StateToQSkill_Elf(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.RUN, new StateToMouseAttack_Elf(this));
+       _stateMachine.AddTransition((uint)ENTITY.StateType.RUN, new StateToQSkill_Elf(this));
     }
 
     void CreateUpperState()
     {
-       _upperStateMachine.CreateState((ushort)ELF.UpperStateType.IDLE, new PlayerUpperIdleState(this));
-       _upperStateMachine.CreateState((ushort)ELF.UpperStateType.HIT, new PlayerHitState(this));
-       _upperStateMachine.CreateState((ushort)ENTITY.UpperStateType.EMPTY, new PlayerUpperEmptyState(this));
-       _upperStateMachine.CreateState((ushort)ELF.UpperStateType.ATTACK_START, new ElfUpperAttackStartState(this));
-       _upperStateMachine.CreateState((ushort)ELF.UpperStateType.ATTACK_MIDDLE, new ElfUpperAttackMiddleState(this));
-       _upperStateMachine.CreateState((ushort)ELF.UpperStateType.ATTACK_LAST, new ElfUpperAttackLastState(this));
+       _upperStateMachine.CreateState((uint)ELF.UpperStateType.IDLE, new PlayerUpperIdleState(this));
+       _upperStateMachine.CreateState((uint)ELF.UpperStateType.HIT, new PlayerHitState(this));
+       _upperStateMachine.CreateState((uint)ENTITY.UpperStateType.EMPTY, new PlayerUpperEmptyState(this));
+       _upperStateMachine.CreateState((uint)ELF.UpperStateType.ATTACK_START, new ElfUpperAttackStartState(this));
+       _upperStateMachine.CreateState((uint)ELF.UpperStateType.ATTACK_MIDDLE, new ElfUpperAttackMiddleState(this));
+       _upperStateMachine.CreateState((uint)ELF.UpperStateType.ATTACK_LAST, new ElfUpperAttackLastState(this));
 
        _upperStateMachine.CreateAnyTransition(new AnyToHit_Player(_upperAniController , _damagable));
 
        // 공통 상체 Idle 상태에서 분리된 Elf 전용 공격 전환을 외부 주입
-       _upperStateMachine.AddTransition((ushort)ELF.UpperStateType.IDLE, new IdleToAttackStart_Elf(_input));
+       _upperStateMachine.AddTransition((uint)ELF.UpperStateType.IDLE, new IdleToAttackStart_Elf(_input));
     }
 
 }

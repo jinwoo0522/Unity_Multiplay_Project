@@ -40,7 +40,7 @@ public class GoblinAttackState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.ATTACK;
+        _aniController._state.Value = (uint)ENTITY.StateType.ATTACK;
         _agent.ResetPath();
         // 앞으로 내딛는 이동량은 클립이 직접 만든다
         _aniController._animator.applyRootMotion = true;
@@ -54,7 +54,7 @@ public class GoblinAttackState : EntityState
         _agent.nextPosition = _transform.transform.position;
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         if(_targeter.Target == null)
             _targeter.Search(_fDetectRange);

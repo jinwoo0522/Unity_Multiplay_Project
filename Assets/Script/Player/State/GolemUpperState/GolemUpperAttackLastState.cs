@@ -37,7 +37,7 @@ public class GolemUpperAttackLastState : EntityState
 
     public override void Enter()
     {
-        _upperAniController._state.Value = (ushort)GOLEM.UpperStateType.ATTACK_LAST;
+        _upperAniController._state.Value = (uint)GOLEM.UpperStateType.ATTACK_LAST;
         _effector.PlayTrail((int)GOLEM.GolemTrail.WEAPON_TRAIL);
     }
 
@@ -48,7 +48,7 @@ public class GolemUpperAttackLastState : EntityState
         _effector.StopEffect((int)GOLEM.GolemEffect.HIT_EFFECT);
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
 
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AttackMiddleToLast_Elf : ITransition
 {
-    public ushort NextState => (ushort)ELF.UpperStateType.ATTACK_LAST;
+    public uint NextState => (uint)ELF.UpperStateType.ATTACK_LAST;
 
     EntityAnimator _upperAniController;
     IEntityInputState _inputState;

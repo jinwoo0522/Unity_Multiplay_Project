@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class IdleToWalk_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.WALK;
+    public uint NextState => (uint)ENTITY.StateType.WALK;
     IEntityInputState _inputState;
     public IdleToWalk_Player(IEntityInputState input)
     {

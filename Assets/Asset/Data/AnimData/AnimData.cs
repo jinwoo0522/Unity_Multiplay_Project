@@ -10,7 +10,7 @@ public class AnimData : ScriptableObject
     [Serializable]
     public struct AnimEntry
     {
-        public ushort key;
+        public uint key;
         public string clipName;
     }
 

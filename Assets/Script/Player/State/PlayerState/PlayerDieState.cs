@@ -38,7 +38,7 @@ public class PlayerDieState : EntityState
         _crowdController.RestoreAll();
         _isDissolveStarted = false;
 
-        _aniController._state.Value = (ushort)ENTITY.StateType.DIE;
+        _aniController._state.Value = (uint)ENTITY.StateType.DIE;
 
         _upperStateMachine.Lock();
         _stateMachine.LockTransition();   // 입력·CC로 사망 상태를 빠져나가는 것만 막는다
@@ -50,7 +50,7 @@ public class PlayerDieState : EntityState
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _move.Gravity();   // 공중에서 사망한 경우 그대로 떨어지도록
 

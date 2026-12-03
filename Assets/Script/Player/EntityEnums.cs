@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ENTITY
 {
     [Flags]
-    public enum StateType : ushort
+    public enum StateType : uint
     {
         NONE,
         IDLE = 1 << 0,
@@ -18,7 +18,7 @@ namespace ENTITY
         FROZEN = 1 << 9,
     }
 
-    public enum UpperStateType : ushort
+    public enum UpperStateType : uint
     {
         NONE,
         IDLE = 1 << 0,
@@ -51,7 +51,7 @@ namespace ENTITY
 // 몬스터 전용 상태 — 상·하체 분리가 없어 ENTITY.StateType의 빈 비트를 이어서 쓴다
 namespace MONSTER
 {
-    public enum StateType : ushort
+    public enum StateType : uint
     {
         HIT = 1 << 4,
     }
@@ -69,12 +69,12 @@ namespace MONSTER
 
 namespace ELF
 {
-    public enum StateType : ushort
+    public enum StateType : uint
     {
         MOUSE_SKILL = 1 << 10,
         Q_SKILL = 1 << 11,
     }
-    public enum UpperStateType : ushort
+    public enum UpperStateType : uint
     {
         NONE = 0,
         IDLE = 1 << 0,
@@ -102,12 +102,12 @@ namespace ELF
 namespace GOLEM
 {
 
-    public enum StateType : ushort
+    public enum StateType : uint
     {
         MOUSE_SKILL = 1 << 10,
         Q_SKILL = 1 << 11,
     }
-    public enum UpperStateType : ushort
+    public enum UpperStateType : uint
     {
         NONE = 0,
         IDLE = 1 << 0,
@@ -132,12 +132,12 @@ namespace GOLEM
 
 namespace MAGICIAN
 {
-    public enum StateType : ushort
+    public enum StateType : uint
     {
         MOUSE_SKILL = 1 << 10,
     }
 
-    public enum UpperStateType : ushort
+    public enum UpperStateType : uint
     {
         NONE = 0,
         IDLE = 1 << 0,
@@ -154,5 +154,20 @@ namespace MAGICIAN
     {
         Right_Hand,
         Left_Hand,
+    }
+}
+
+namespace NUN
+{
+    // 기본공격은 이동 불가 전신 동작이라 하체 상태머신에 둔다 (1 << 10 부터 캐릭터 전용)
+    public enum StateType : uint
+    {
+        ATTACK_A     = 1 << 10,
+        ATTACK_A_REC = 1 << 11,
+        ATTACK_B     = 1 << 12,
+        ATTACK_B_REC = 1 << 13,
+        ATTACK_C     = 1 << 14,
+        Q_SKILL      = 1 << 15,
+        MOUSE_SKILL  = 1 << 16,
     }
 }

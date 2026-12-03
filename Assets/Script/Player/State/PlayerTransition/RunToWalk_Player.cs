@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RunToWalk_Player : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.WALK;
+    public uint NextState => (uint)ENTITY.StateType.WALK;
 
 
     IEntityInputState _inputState;

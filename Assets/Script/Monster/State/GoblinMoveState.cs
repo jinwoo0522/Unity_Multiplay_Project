@@ -30,14 +30,14 @@ public class GoblinMoveState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.WALK;
+        _aniController._state.Value = (uint)ENTITY.StateType.WALK;
     }
 
     public override void Exit()
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         // 추격 중에는 재탐색 없이 잡아둔 타겟만 붙든다 — 놓치면 전환이 대기로 넘긴다
         _targeter.KeepTarget(_fLeaveRange);

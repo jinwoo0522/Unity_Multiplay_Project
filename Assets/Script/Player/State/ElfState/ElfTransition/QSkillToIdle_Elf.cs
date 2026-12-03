@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class QSkillToIdle_Elf : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     IEntityInputState _inputState;
     public QSkillToIdle_Elf(IEntityInputState input)

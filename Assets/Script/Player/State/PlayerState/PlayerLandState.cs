@@ -23,7 +23,7 @@ public class PlayerLandState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.LAND;    
+        _aniController._state.Value = (uint)ENTITY.StateType.LAND;    
     }
 
     public override void Exit()
@@ -31,7 +31,7 @@ public class PlayerLandState : EntityState
         
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _playerMove.Gravity();
         _rotate.Rotate();

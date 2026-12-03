@@ -3,7 +3,7 @@ using UnityEngine;
 // 피격 모션이 끝나거나, 경직 중 다시 맞으면 대기로 복귀
 public class HitToIdle_Monster : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.IDLE;
+    public uint NextState => (uint)ENTITY.StateType.IDLE;
 
     private EntityAnimator _aniController;
     private IDamagable _damagable;

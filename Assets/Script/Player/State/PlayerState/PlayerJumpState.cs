@@ -26,7 +26,7 @@ public class PlayerJumpState : EntityState
 
     public override void Enter()
     {
-        _aniController._state.Value = (ushort)ENTITY.StateType.JUMP;
+        _aniController._state.Value = (uint)ENTITY.StateType.JUMP;
         _jump.Jumping();
     }
 
@@ -34,7 +34,7 @@ public class PlayerJumpState : EntityState
     {
     }
 
-    protected override void UpdateState(float fTimedelta, ushort curState)
+    protected override void UpdateState(float fTimedelta, uint curState)
     {
         _playerMove.Move(_moveInput.MoveInput , _moveInput.isSprint);
         _playerMove.Gravity();

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AnyToFrozen_Entity : ITransition
 {
-    public ushort NextState => (ushort)ENTITY.StateType.FROZEN;
+    public uint NextState => (uint)ENTITY.StateType.FROZEN;
 
 
     CrowdController _crowdController;
