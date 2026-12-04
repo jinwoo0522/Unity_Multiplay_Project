@@ -6,6 +6,8 @@ using UnityEngine;
 [System.Serializable]
 public class ReturnToPoolOnTime : ISkillModule
 {
+    [SerializeField] private bool _isPlayCollisionEffect;   // 수명 종료 시 충돌 이펙트 재생(시간 폭발)
+
     private Skill _skill;
     private float _fTimer;   // 반납까지 남은 시간
 
@@ -28,6 +30,9 @@ public class ReturnToPoolOnTime : ISkillModule
 
         NetworkObject networkObject = _skill.NetworkObject;
         if (networkObject.IsSpawned == false) return;   // 이미 반납됐다면 중복 디스폰 방지
+
+        if (_isPlayCollisionEffect)
+            _skill.Effector.PlayCollisionEffect();
 
         networkObject.Despawn();   // NetworkPoolHandler.Destroy → 풀 반납
     }

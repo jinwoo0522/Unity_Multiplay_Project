@@ -3,6 +3,8 @@ using UnityEngine;
 // 수녀 플레이어 — 기본공격 3단 콤보(A → B → C)는 이동 불가 전신 동작이라 하체 상태머신에 등록
 public class Nun_Player : Player
 {
+    [SerializeField] private Transform _rightHand;   // Q 스킬 투사체 발사 위치
+
     public IHitter _hitter { get; private set; }
 
     public override void OnNetworkSpawn()
@@ -38,8 +40,8 @@ public class Nun_Player : Player
         _stateMachine.CreateState((uint)NUN.StateType.ATTACK_B_REC, new NunAttackRecState(this, NUN.StateType.ATTACK_B_REC, NUN.StateType.ATTACK_C));
         _stateMachine.CreateState((uint)NUN.StateType.ATTACK_C,     new NunAttackCState(this));
 
-        // 스킬 — Q: Sword_Attack, 우클릭: Sword_Dash (현재 애니메이션만 연결)
-        _stateMachine.CreateState((uint)NUN.StateType.Q_SKILL,     new NunSkillState(this, NUN.StateType.Q_SKILL));
+        // 스킬 — Q: Sword_Attack(투사체 발사), 우클릭: Sword_Dash
+        _stateMachine.CreateState((uint)NUN.StateType.Q_SKILL,     new NunQSkillState(this, _rightHand));
         _stateMachine.CreateState((uint)NUN.StateType.MOUSE_SKILL, new NunDashSkillState(this));
 
         // 등록 순서가 곧 우선순위 — 사망이 최우선이다

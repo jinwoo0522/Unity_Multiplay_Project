@@ -14,6 +14,11 @@ public class NunAttackBState : NunAttackBaseState
     protected override float fDashSpeed => 14f;
     protected override float fDashDistance => 1.8f;
 
+    // 검이 정면을 지나는 시점(약 0.23초)에 맞춰 이펙트의 베기 진행이 겹치도록 먼저 재생
+    protected override float fSlashTime => 0.12f;
+    protected override Vector3 vSlashPosition => new Vector3(0.12f, 1.23f, 0.70f);
+    protected override Vector3 vSlashRotation => new Vector3(66.4f, 142.7f, 69.8f);   // 왼쪽 → 오른쪽 수평베기
+
     public NunAttackBState(Nun_Player player) : base(player) { }
 
     protected override void CreateTransition()

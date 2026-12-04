@@ -8,6 +8,7 @@ public enum NetworkObjectType
     FIRE_BUFF,
     ELF_MOUSE_SKILL,
     ELF_Q_SKILL,
-    GOBLIN
+    GOBLIN,
+    NUN_Q_SKILL,
 }
 
