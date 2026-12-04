@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Drakkar.GameUtils;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ public class EntityEffector : NetworkBehaviour , IEffector
     public struct TrailRenderers
     {
         public TrailRenderer[] trailRenderers;
+        public DrakkarTrail[] drakkarTrails;    // 무기 궤적 전용 트레일 (Begin/End로 제어)
     }
 
     [System.Serializable]
@@ -28,6 +30,9 @@ public class EntityEffector : NetworkBehaviour , IEffector
 
     private ParticleSystem[][] _pools;  // 이펙트 인덱스별 인스턴스 풀
     private int[] _nextIndex;           // 전부 재생 중일 때 라운드로빈 포인터
+
+    // 엔티티에 부착된 풀 이펙트 — 디스폰 시 떼어내 엔티티와 함께 파괴되는 것을 막는다
+    private readonly List<EffectView> _attachedEffects = new List<EffectView>();
 
     private void Awake()
     {
@@ -53,7 +58,19 @@ public class EntityEffector : NetworkBehaviour , IEffector
                 trail.emitting = false;
                 trail.Clear();
             }
+            foreach (var trail in group.drakkarTrails)
+            {
+                trail.Clear();
+            }
         }
+
+        // 아직 부착 중인 것만 떼어낸다 (반납·재사용된 것은 부모가 바뀌어 있음)
+        foreach (var effect in _attachedEffects)
+        {
+            if (effect.transform.parent == transform)
+                effect.Stop();
+        }
+        _attachedEffects.Clear();
     }
 
     public void PlayEffect(int iEffectNumber, Vector3 vPos = default) => PlayEffect_ClientRpc(iEffectNumber, vPos);
@@ -62,10 +79,20 @@ public class EntityEffector : NetworkBehaviour , IEffector
 
     public void StopEffect(int iEffectNumber) => StopEffect_ClientRpc(iEffectNumber);
 
-    public void StopTrail(int iTrailtNumber) => StopTrail_ClientRpc(iTrailtNumber);
+    // fFadeDuration > 0 이면 Drakkar 트레일이 점 추가를 멈춘 뒤 그 시간에 맞춰 사라진다
+    public void StopTrail(int iTrailtNumber, float fFadeDuration = 0f) => StopTrail_ClientRpc(iTrailtNumber, fFadeDuration);
 
     // 풀 이펙트를 엔티티 위치에서 1회 재생 — 인스펙터 등록 없이 공용 풀을 쓰는 상태 이펙트용
     public void PlayPoolEffect(PoolObjectType type) => PlayPoolEffect_ClientRpc((int)type);
+
+    // 풀 이펙트를 월드 위치·회전에서 1회 재생 — 엔티티에 부착하지 않는다 (피격 지점, 지나온 경로 등)
+    public void PlayPoolEffect(PoolObjectType type, Vector3 vWorldPos) => PlayPoolEffect(type, vWorldPos, Quaternion.identity);
+    public void PlayPoolEffect(PoolObjectType type, Vector3 vWorldPos, Quaternion qWorldRot)
+        => PlayPoolEffectAt_ClientRpc((int)type, vWorldPos, qWorldRot);
+
+    // 풀 이펙트를 엔티티 기준 로컬 위치·회전으로 재생하고 엔티티에 부착 — 같은 이펙트를 회전만 달리해 쓰는 경우
+    public void PlayAttachedPoolEffect(PoolObjectType type, Vector3 vLocalPos, Quaternion qLocalRot)
+        => PlayAttachedPoolEffect_ClientRpc((int)type, vLocalPos, qLocalRot);
 
     // 인스펙터 설정대로 이펙트별 풀을 구성
     void BuildPools()
@@ -131,11 +158,33 @@ public class EntityEffector : NetworkBehaviour , IEffector
     }
 
     [ClientRpc]
+    void PlayPoolEffectAt_ClientRpc(int iType, Vector3 vWorldPos, Quaternion qWorldRot)
+    {
+        EffectView effect = GameManager.Instance.objectPoolManager.Get<EffectView>((PoolObjectType)iType);
+        effect.Play(vWorldPos, qWorldRot);
+    }
+
+    [ClientRpc]
+    void PlayAttachedPoolEffect_ClientRpc(int iType, Vector3 vLocalPos, Quaternion qLocalRot)
+    {
+        EffectView effect = GameManager.Instance.objectPoolManager.Get<EffectView>((PoolObjectType)iType);
+        effect.Play(transform.TransformPoint(vLocalPos), transform.rotation * qLocalRot);
+        effect.Attach(transform);
+
+        _attachedEffects.RemoveAll(e => e.transform.parent != transform);   // 이미 반납된 것 정리
+        _attachedEffects.Add(effect);
+    }
+
+    [ClientRpc]
     void PlayTrail_ClientRpc(int iTrailtNumber)
     {
         foreach(var trail in Trails[iTrailtNumber].trailRenderers)
         {
             trail.emitting = true;
+        }
+        foreach(var trail in Trails[iTrailtNumber].drakkarTrails)
+        {
+            trail.Begin();
         }
     }
     [ClientRpc]
@@ -147,11 +196,15 @@ public class EntityEffector : NetworkBehaviour , IEffector
         }
     }
     [ClientRpc]
-    void StopTrail_ClientRpc(int iTrailtNumber)
+    void StopTrail_ClientRpc(int iTrailtNumber, float fFadeDuration)
     {
         foreach(var trail in Trails[iTrailtNumber].trailRenderers)
         {
             trail.emitting = false;
+        }
+        foreach(var trail in Trails[iTrailtNumber].drakkarTrails)
+        {
+            trail.End(fFadeDuration);
         }
     }
 

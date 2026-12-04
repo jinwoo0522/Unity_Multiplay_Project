@@ -15,6 +15,7 @@ public class DebugSceneController : MonoBehaviour
     [SerializeField] private GameObject _panel;
     [SerializeField] private TMP_Text _cameraModeText;
     [SerializeField] private TMP_Text _freezeText;
+    [SerializeField] private TMP_Text _aimLockText;
     [SerializeField] private Key _panelToggleKey = Key.F2;
     [SerializeField] private float _fFreeLookSensitivity = 0.1f;
     [SerializeField] private float _fFreeMoveSpeed = 10f;
@@ -22,6 +23,7 @@ public class DebugSceneController : MonoBehaviour
     private const float MaxFreeLookPitch = 89f;
     private bool _isCameraFixed;
     private bool _isPlayerFrozen;
+    private bool _isAimLocked;
     private float _fYaw;
     private float _fPitch;
 
@@ -39,6 +41,7 @@ public class DebugSceneController : MonoBehaviour
         _isCameraFixed = false;
         ApplyCameraMode();
         ApplyPlayerFreeze();
+        ApplyAimLock();
     }
 
     public void ToggleCameraMode()
@@ -51,6 +54,12 @@ public class DebugSceneController : MonoBehaviour
     {
         _isPlayerFrozen = !_isPlayerFrozen;
         ApplyPlayerFreeze();
+    }
+
+    public void ToggleAimLock()
+    {
+        _isAimLocked = !_isAimLocked;
+        ApplyAimLock();
     }
 
     private void Start()
@@ -100,6 +109,15 @@ public class DebugSceneController : MonoBehaviour
         NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<Player_Input>().IsDebugFrozen = _isPlayerFrozen;
 #endif
         _freezeText.text = _isPlayerFrozen ? "플레이어: 정지" : "플레이어: 이동";
+    }
+
+    // 회전을 고정하면 카메라를 돌려도 몸통이 따라오지 않아 캐릭터 정면을 볼 수 있다
+    private void ApplyAimLock()
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<Player_Input>().IsDebugAimLocked = _isAimLocked;
+#endif
+        _aimLockText.text = _isAimLocked ? "회전: 고정" : "회전: 카메라";
     }
 
     // 마우스로 회전하고, WASD로 바라보는 방향 기준 이동한다

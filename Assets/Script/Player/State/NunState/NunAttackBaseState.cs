@@ -14,6 +14,7 @@ public abstract class NunAttackBaseState : EntityState
     protected IHitter _hitter;
     protected Stat _stat;
     protected StateMachine _upperStateMachine;
+    protected EntityEffector _effector;
 
     // 파생 클래스가 지정하는 공격별 값
     protected abstract uint StateType { get; }
@@ -27,6 +28,15 @@ public abstract class NunAttackBaseState : EntityState
     protected virtual float fDashSpeed => 0f;
     protected virtual float fDashDistance => 0f;
 
+    // 피격 대상 넉백 — 기본공격은 작은 넉백
+    protected virtual float fKnockbackPower => 8f;
+    protected const float fKnockbackDecay = 12f;
+
+    // 검기 이펙트 — 공용 풀의 같은 이펙트를 공격마다 위치·회전만 달리해 재생 (재생 시점이 음수면 재생하지 않는다)
+    protected virtual float fSlashTime => -1f;              // 상태 진입 후 이펙트 재생 시점(초)
+    protected virtual Vector3 vSlashPosition => Vector3.zero;   // 캐릭터 기준 로컬 위치
+    protected virtual Vector3 vSlashRotation => Vector3.zero;   // 캐릭터 기준 로컬 회전(Euler) — 검 궤적 평면에 맞춘 값
+
     protected NunAttackBaseState(Nun_Player player)
     {
         _player = player;
@@ -37,6 +47,7 @@ public abstract class NunAttackBaseState : EntityState
         _hitter = player._hitter;
         _stat = player._stat;
         _upperStateMachine = player._upperStateMachine;
+        _effector = player._effector;
     }
 
     public override void Create()
@@ -46,6 +57,10 @@ public abstract class NunAttackBaseState : EntityState
 
         if(fDashDistance > 0f)
             StateEvents.Add((fDashTime, () => _move.Dash(fDashSpeed, fDashDistance)));
+
+        if(fSlashTime >= 0f)
+            StateEvents.Add((fSlashTime, () => _effector.PlayAttachedPoolEffect(
+                PoolObjectType.NUN_SLASH_EFFECT, vSlashPosition, Quaternion.Euler(vSlashRotation))));
     }
 
     // 다음 상태로의 전환은 공격마다 다르므로 파생 클래스가 등록
@@ -78,5 +93,12 @@ public abstract class NunAttackBaseState : EntityState
     {
         hitInfo.Target.Hit(new IDamagable.DamageInfo{
             Damage = _stat.Get_Stat(Stat.STAT_TAG.DAMAGE), Attacker = _stat.transform, Point = hitInfo.Point});
+        _effector.PlayPoolEffect(PoolObjectType.NUN_HIT_EFFECT, hitInfo.Point);
+
+        if(hitInfo.Collider.TryGetComponent(out CrowdController crowdController) == true)
+        {
+            Vector3 vKnockbackDir = Vector3.Normalize(hitInfo.Point - _stat.transform.position);
+            crowdController.Apply(CrowdController.CC_TAG.KNOCKBACK, new ICrowdControl.CCData(fKnockbackPower, fKnockbackDecay, vKnockbackDir));
+        }
     }
 }

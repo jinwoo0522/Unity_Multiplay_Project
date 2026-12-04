@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
 using System;
+using Unity.Cinemachine;
 
 public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputState
 {
@@ -13,6 +14,11 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     private readonly NetworkVariable<Vector3> _aimDir =
         new(Vector3.forward, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
+    // 스킬 구간 동안 카메라 회전 잠금 — 서버(상태머신)가 쓰고, 오너가 시네머신 입력을 끈다
+    private readonly NetworkVariable<bool> _isCameraLocked =
+        new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private CinemachineInputAxisController _cameraInput;
+
     public Vector3 AimDir => _aimDir.Value;
     public Vector2 MoveInput => IsMoveBlocked ? Vector2.zero : _input.MoveDir;
     public bool isSprint => !IsMoveBlocked && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
@@ -23,9 +29,13 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
     // 디버그 씬의 정지 버튼 — 이동과 회전(조준 갱신)만 막고 점프·스킬·카메라 입력은 유지한다
     public bool IsDebugFrozen { get; set; }
+    // 디버그 씬의 회전 고정 버튼 — 조준 갱신만 막아 이동 중에도 몸통 방향을 유지한다
+    public bool IsDebugAimLocked { get; set; }
     private bool IsMoveBlocked => IsPreparing || IsDebugFrozen;
+    private bool IsAimBlocked => IsMoveBlocked || IsDebugAimLocked;
 #else
     private bool IsMoveBlocked => IsPreparing;
+    private bool IsAimBlocked => IsMoveBlocked;
 #endif
 
     private bool IsPreparing => RoundManager.Instance != null &&
@@ -37,6 +47,10 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 
         _inputAction = GetComponent<PlayerInput>();
         _mainCamera = GameManager.Instance.cameraManager.Get_Camera(CameraManager.CameraTag.MAIN);
+        _cameraInput = GameManager.Instance.cameraManager
+            .Get_Cinemachine(CameraManager.CinemachineTag.PLAYER)
+            .GetComponent<CinemachineInputAxisController>();
+        _isCameraLocked.OnValueChanged += OnCameraLockChanged;
 
         _inputAction.actions["Player/Move"].performed += OnMovePerformed;
         _inputAction.actions["Player/Move"].canceled += OnMoveCanceled;
@@ -61,6 +75,10 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     public override void OnNetworkDespawn()
     {
         if(_inputAction == null) return;
+
+        // 카메라는 씬 공용이라 잠긴 채 디스폰되면 다음 플레이어도 카메라를 못 돌린다 — 풀어두고 나간다
+        _isCameraLocked.OnValueChanged -= OnCameraLockChanged;
+        _cameraInput.enabled = true;
 
         _inputAction.actions["Player/Move"].performed -= OnMovePerformed;
         _inputAction.actions["Player/Move"].canceled -= OnMoveCanceled;
@@ -98,7 +116,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
                 _inputAction.ActivateInput();
         }
 
-        if (IsMoveBlocked) return;
+        if (IsAimBlocked) return;
         _aimDir.Value = _mainCamera.transform.forward;
     }
 
@@ -199,6 +217,11 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 
         Debug.Log("Sprint 해제");
     }
+
+    // 서버 전용 — 상태머신이 스킬 구간에 맞춰 호출한다
+    public void SetCameraLock(bool isLocked) => _isCameraLocked.Value = isLocked;
+
+    void OnCameraLockChanged(bool wasLocked, bool isLocked) => _cameraInput.enabled = !isLocked;
 
     private void AddFlag(ENTITY.InputFlagType flag) =>_input.InputFlag |= flag;
     private void ToggleFlag(ENTITY.InputFlagType flag) =>_input.InputFlag ^= flag;

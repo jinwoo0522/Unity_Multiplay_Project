@@ -72,6 +72,14 @@ public class PoolResourceLoader
             return;
         }
         prefabs.Add(goblin);
+
+        GameObject nunQSkill = Resources.Load<GameObject>("Prefabs/Skill/Nun_Q_Skill");
+        if (nunQSkill == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Q_Skill 스킬 NULL");
+            return;
+        }
+        prefabs.Add(nunQSkill);
     }
 
     // 로컬(이펙트) 프리팹 로드 — enum 순서와 로드 순서를 일치시킨다
@@ -186,5 +194,61 @@ public class PoolResourceLoader
             return;
         }
         prefabs.Add(healEffect);
+
+        GameObject nunSlash = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Slash");
+        if (nunSlash == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Slash 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunSlash);
+
+        GameObject nunDash = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Dash");
+        if (nunDash == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Dash 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunDash);
+
+        GameObject nunHit = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Hit");
+        if (nunHit == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Hit 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunHit);
+
+        GameObject nunPierce = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Pierce");
+        if (nunPierce == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Pierce 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunPierce);
+
+        GameObject nunFlare = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Flare");
+        if (nunFlare == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Flare 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunFlare);
+
+        GameObject nunProjectile = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Projectile");
+        if (nunProjectile == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Projectile 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunProjectile);
+
+        GameObject nunProjectileHit = Resources.Load<GameObject>("Prefabs/Effect/Nun/Nun_Projectile_Hit");
+        if (nunProjectileHit == null)
+        {
+            GameManager.Instance.DebugMessage<PoolResourceLoader>("Nun_Projectile_Hit 이펙트 NULL");
+            return;
+        }
+        prefabs.Add(nunProjectileHit);
     }
 }

@@ -170,4 +170,10 @@ namespace NUN
         Q_SKILL      = 1 << 15,
         MOUSE_SKILL  = 1 << 16,
     }
+
+    public enum NunTrail
+    {
+        DASH_TRAIL,
+        Q_TRAIL,
+    }
 }

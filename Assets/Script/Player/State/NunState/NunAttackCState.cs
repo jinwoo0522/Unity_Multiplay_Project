@@ -14,6 +14,17 @@ public class NunAttackCState : NunAttackBaseState
     protected override float fDashSpeed => 14f;
     protected override float fDashDistance => 3.3f;
 
+    protected override float fKnockbackPower => 12f;   // 마무리 타격이라 1·2타보다 강하게
+
+    // 마무리 내려베기 — 검이 정면을 지나는 시점(약 0.66초)에 이펙트의 베기 진행이 겹치도록 먼저 재생
+    protected override float fSlashTime => 0.55f;
+    protected override Vector3 vSlashPosition => new Vector3(0.28f, 1.41f, 0.68f);
+    protected override Vector3 vSlashRotation => new Vector3(327.4f, 313.7f, 122.9f);   // 오른쪽 위 → 왼쪽 아래 내려베기
+
+    readonly Vector3 vDashEffectPosition = new Vector3(0f, 0.99f, 0.2f);   // 캐릭터 기준 로컬 위치
+    readonly Vector3 vDashEffectRotation = new Vector3(0f, -90f, 0f);      // 캐릭터 기준 로컬 회전(Euler)
+    readonly Vector3 vFlareEffectPosition = new Vector3(0f, 1.4f, -0.15f);  // 3타 시작 플레어 — 캐릭터 뒤쪽(카메라 쪽)에서 보이도록
+
     const float fSkillCancelTime = 0.8f;   // 상태 진입 후 스킬 캔슬 가능 시점(초)
     bool _isSkillCancelable;
 
@@ -22,6 +33,9 @@ public class NunAttackCState : NunAttackBaseState
     public override void Create()
     {
         base.Create();
+        // 전진 시작과 함께 대쉬 이펙트 — 진행 방향이 로컬 +X인 이펙트라 Y -90°로 캐릭터 정면에 맞춘다
+        StateEvents.Add((fDashTime, () => _effector.PlayAttachedPoolEffect(
+            PoolObjectType.NUN_DASH_EFFECT, vDashEffectPosition, Quaternion.Euler(vDashEffectRotation))));
         StateEvents.Add((fSkillCancelTime, () => _isSkillCancelable = true));
     }
 
@@ -36,5 +50,7 @@ public class NunAttackCState : NunAttackBaseState
     {
         base.Enter();
         _isSkillCancelable = false;
+        // 0초 시점은 StateEvents로 발생하지 않으므로 진입 시 바로 재생
+        _effector.PlayAttachedPoolEffect(PoolObjectType.NUN_FLARE_EFFECT, vFlareEffectPosition, Quaternion.identity);
     }
 }
