@@ -4,12 +4,14 @@ using UnityEngine;
 public class NunAttackCState : NunAttackBaseState
 {
     protected override uint StateType => (uint)NUN.StateType.ATTACK_C;
-    protected override float fHitTime => 0.3f;       // TODO: 애니메이션에 맞게 조정
-    protected override float fHitDuration => 0.3f;
+    protected override float fAnimSpeed => 1.15f;   // 마무리 타격은 1·2타보다 느리게 — NunAnimator의 Armature_Sword_Regular_C Speed와 같아야 한다
+    // 판정은 내려베기 이펙트가 나오는 시점(fSlashTime)부터 검이 정면을 지나는 구간(약 0.66초)을 덮도록
+    protected override float fHitTime => fSlashTime;
+    protected override float fHitDuration => 0.25f;
     protected override Vector3 vCenter => new Vector3(0f, 1f, 1f);
     protected override Vector3 vHalfExtents => new Vector3(0.75f, 0.25f, 0.75f);
 
-    // 판정 직전 전진 — 1타의 3배 (약 0.13초 동안 54m)
+    // 판정 직전 전진 (1배속 기준 약 0.24초 동안 3.3m)
     protected override float fDashTime => 0.15f;
     protected override float fDashSpeed => 14f;
     protected override float fDashDistance => 3.3f;
@@ -25,7 +27,7 @@ public class NunAttackCState : NunAttackBaseState
     readonly Vector3 vDashEffectRotation = new Vector3(0f, -90f, 0f);      // 캐릭터 기준 로컬 회전(Euler)
     readonly Vector3 vFlareEffectPosition = new Vector3(0f, 1.4f, -0.15f);  // 3타 시작 플레어 — 캐릭터 뒤쪽(카메라 쪽)에서 보이도록
 
-    const float fSkillCancelTime = 0.8f;   // 상태 진입 후 스킬 캔슬 가능 시점(초)
+    const float fSkillCancelTime = 0.8f;   // 상태 진입 후 스킬 캔슬 가능 시점(초, 1배속 기준)
     bool _isSkillCancelable;
 
     public NunAttackCState(Nun_Player player) : base(player) { }
@@ -34,9 +36,9 @@ public class NunAttackCState : NunAttackBaseState
     {
         base.Create();
         // 전진 시작과 함께 대쉬 이펙트 — 진행 방향이 로컬 +X인 이펙트라 Y -90°로 캐릭터 정면에 맞춘다
-        StateEvents.Add((fDashTime, () => _effector.PlayAttachedPoolEffect(
+        StateEvents.Add((ToRealTime(fDashTime), () => _effector.PlayAttachedPoolEffect(
             PoolObjectType.NUN_DASH_EFFECT, vDashEffectPosition, Quaternion.Euler(vDashEffectRotation))));
-        StateEvents.Add((fSkillCancelTime, () => _isSkillCancelable = true));
+        StateEvents.Add((ToRealTime(fSkillCancelTime), () => _isSkillCancelable = true));
     }
 
     protected override void CreateTransition()

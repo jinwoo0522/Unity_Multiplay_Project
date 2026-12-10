@@ -25,3 +25,4 @@ MonoBehaviour:
   fDissolveDuration: 3.5
   fJumpAmount: 5
   fJumpDelay: 0.1
+  _icon: {fileID: 21300000, guid: 3c51fbe8442c35248a8f4e929615b42f, type: 3}

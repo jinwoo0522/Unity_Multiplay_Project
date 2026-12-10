@@ -82,16 +82,22 @@ public class Stat : NetworkBehaviour
     public float TakeDamage(float fDamage, Transform attacker)
     {
         if (IsServer == false || fDamage <= 0f) return 0f;
-        if (TryGetComponent<PlayerDamage>(out _) && RoundManager.Instance != null &&
+
+        bool isPlayer = TryGetComponent<PlayerDamage>(out _);
+        if (isPlayer && RoundManager.Instance != null &&
             !RoundManager.Instance.IsCombatActive) return 0f;
 
+        bool isInvincible = false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // 디버그 환경에서 RoundManager가 없는 씬(디버그 씬)은 플레이어 피해를 무시한다
-        if (TryGetComponent<PlayerDamage>(out _) && RoundManager.Instance == null) return 0f;
+        // RoundManager가 없는 씬(디버그 씬)은 디버그 패널의 무적 토글을 따른다
+        // 무적이어도 피격 반응·데미지 텍스트는 확인할 수 있도록 데미지 값은 그대로 돌려주고 HP만 깎지 않는다
+        if (RoundManager.Instance == null)
+            isInvincible = isPlayer ? DebugCheats.IsPlayerInvincible : DebugCheats.IsMonsterInvincible;
 #endif
 
-        float fAppliedDamage = Mathf.Min(Get_Stat(STAT_TAG.HP), fDamage);
-        Set_Stat(STAT_TAG.HP, Get_Stat(STAT_TAG.HP) - fAppliedDamage);
+        float fAppliedDamage = isInvincible ? fDamage : Mathf.Min(Get_Stat(STAT_TAG.HP), fDamage);
+        if (isInvincible == false)
+            Set_Stat(STAT_TAG.HP, Get_Stat(STAT_TAG.HP) - fAppliedDamage);
 
         if (fAppliedDamage > 0f && attacker != null && attacker.gameObject != gameObject
             && attacker.TryGetComponent(out CombatTextPresenter presenter))

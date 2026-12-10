@@ -19,6 +19,7 @@ public class PlayerHUDBinder : NetworkBehaviour
         _stat.StatChanged += OnStatChanged;
 
         _hud.SetName($"client : {OwnerClientId}");
+        _hud.SetIcon(((Player_Data)_stat._data).Icon);
         RefreshHp();
         RefreshMana();
     }
