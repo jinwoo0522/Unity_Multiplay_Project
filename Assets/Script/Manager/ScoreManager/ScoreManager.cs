@@ -41,7 +41,13 @@ public class ScoreManager
             Changed?.Invoke(killerId);
             Killed?.Invoke(killerId, victimId);
         }
-        
+
+        RegisterDeath(victimId);
+    }
+
+    // 플레이어가 아닌 원인(몬스터·낙사)으로 죽었을 때 — 데스만 집계
+    public void RegisterDeath(ulong victimId)
+    {
         if (_scores.TryGetValue(victimId, out ScoreData victim))
         {
             victim.deaths++;

@@ -51,5 +51,7 @@ public class PlayerSpawner : NetworkBehaviour
         _occupiedPoints.Clear();
     }
 
+    public Vector3 GetSpawnPosition(ulong clientId) => _spawnPoints[_occupiedPoints[clientId]].position;
+
     public void ForgetPlayer(ulong clientId) => _occupiedPoints.Remove(clientId);
 }

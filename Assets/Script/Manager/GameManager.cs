@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         if(objectPoolManager == null)
-            objectPoolManager = new ObjectPoolManager(20 , 100);
+            objectPoolManager = new ObjectPoolManager(_gameData.PoolPrefabTable, 20 , 100);
 
         if(skillFactory == null)
             skillFactory = new SkillFactory();

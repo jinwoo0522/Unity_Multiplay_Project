@@ -85,6 +85,13 @@ public class RoundManager : NetworkBehaviour
         _deathsThisFrame.Add(clientId);
     }
 
+    public void ReturnToSpawn(Player player)
+    {
+        // 넉백·에어본이 남아 있으면 스폰 지점에서 다시 밀려난다
+        player._crowdController.RestoreAll();
+        player.GetComponent<PlayerMovement>().Teleport(_playerSpawner.GetSpawnPosition(player.OwnerClientId));
+    }
+
     internal void SetPhase(RoundPhase phase)
     {
         _phase.Value = phase;

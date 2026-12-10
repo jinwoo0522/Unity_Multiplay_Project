@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -7,9 +8,6 @@ using UnityEngine.SceneManagement;
 // 네트워크 풀과 로컬 풀을 컨테이너부터 분리한다.
 public class ObjectPoolManager
 {
-    private List<GameObject> _NetworkPrefabs = new List<GameObject>();
-    private List<GameObject> _Prefabs = new List<GameObject>();
-
     // 네트워크 풀 — NGO 어댑터 보유
     private Dictionary<NetworkObjectType, NetworkPoolHandler> _networkPools = new();
     // 로컬 풀 — 순수 IPoolable 풀
@@ -18,15 +16,12 @@ public class ObjectPoolManager
     private int _iMaxSize;
     private int _iMinSize;
 
-    // 프리팹 리소스 로드 전담 — 이 매니저가 소유하고 실행
-    private PoolResourceLoader _loader = new PoolResourceLoader();
-
-    public ObjectPoolManager(int iMin, int iMax)
+    public ObjectPoolManager(PoolPrefabTable table, int iMin, int iMax)
     {
         _iMinSize = iMin;
         _iMaxSize = iMax;
 
-        Init();
+        Init(table);
     }
 
     // 로컬 풀 — 이펙트 등 IPoolable을 제네릭 타입으로 획득
@@ -55,29 +50,47 @@ public class ObjectPoolManager
             pool.Clear();
     }
 
-    private void Init()
+    private void Init(PoolPrefabTable table)
     {
-        _loader.LoadNetworkPrefabs(_NetworkPrefabs);
-        _loader.LoadLocalPrefabs(_Prefabs);
-
-        // 네트워크 풀 — 로드된 프리팹마다 NGO 어댑터 생성 및 등록
-        for (int i = 0; i < _NetworkPrefabs.Count; ++i)
+        // 네트워크 풀 — 테이블의 프리팹마다 NGO 어댑터 생성 및 등록
+        foreach (PoolPrefabTable.Entry<NetworkObjectType> entry in table.NetworkPrefabs)
         {
-            NetworkPoolHandler handler = new NetworkPoolHandler(_NetworkPrefabs[i], _iMinSize, _iMaxSize);
-            _networkPools.Add((NetworkObjectType)i, handler);
+            if (IsValidEntry(entry, _networkPools) == false) continue;
+
+            NetworkPoolHandler handler = new NetworkPoolHandler(entry.Prefab, _iMinSize, _iMaxSize);
+            _networkPools.Add(entry.Type, handler);
 
             NetworkManager.Singleton.PrefabHandler.
-                AddHandler(_NetworkPrefabs[i], handler);
+                AddHandler(entry.Prefab, handler);
         }
 
-        // 로컬 풀 — 로드된 이펙트마다 순수 풀 생성
-        for (int i = 0; i < _Prefabs.Count; ++i)
+        // 로컬 풀 — 테이블의 이펙트마다 순수 풀 생성
+        foreach (PoolPrefabTable.Entry<PoolObjectType> entry in table.LocalPrefabs)
         {
-            PooledHandler handler = new PooledHandler(_Prefabs[i], _iMinSize, _iMaxSize);
-            _effectPools.Add((PoolObjectType)i, handler);
+            if (IsValidEntry(entry, _effectPools) == false) continue;
+
+            PooledHandler handler = new PooledHandler(entry.Prefab, _iMinSize, _iMaxSize);
+            _effectPools.Add(entry.Type, handler);
+        }
+
+        // 네트워크 enum에는 프리팹 없이 마나·쿨타임 키로만 쓰는 값(NUN_MOUSE_SKILL)이 있어 누락 검사는 로컬 풀만 한다
+        foreach (PoolObjectType type in Enum.GetValues(typeof(PoolObjectType)))
+        {
+            if (_effectPools.ContainsKey(type) == false)
+                Debug.LogError($"PoolPrefabTable: {type} 항목이 없습니다.");
         }
 
         NetworkManager.Singleton.OnClientStarted += ClientStart;
+    }
+
+    // 테이블은 인스펙터 입력이라 시작할 때 빈 프리팹·중복 키를 검증한다
+    private static bool IsValidEntry<TType, THandler>(PoolPrefabTable.Entry<TType> entry, Dictionary<TType, THandler> pools)
+        where TType : Enum
+    {
+        if (entry.Prefab != null && pools.ContainsKey(entry.Type) == false) return true;
+
+        Debug.LogError($"PoolPrefabTable: {entry.Type} 항목의 프리팹이 비어 있거나 중복입니다.");
+        return false;
     }
 
 

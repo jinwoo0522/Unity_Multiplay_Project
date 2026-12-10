@@ -62,17 +62,13 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
     {
         if(tag != Stat.STAT_TAG.HP) return;
 
-        bool isDead = _stat.Get_Stat(Stat.STAT_TAG.HP) <= 0f;
-
-        bool isJustDied = _isDead == false && isDead == true;
-        _isDead = isDead;
+        // 사망은 단방향 — 되돌리는 것은 리스폰(OnDisable)뿐이다
+        if(_isDead == true || _stat.Get_Stat(Stat.STAT_TAG.HP) > 0f) return;
+        _isDead = true;
 
         // 사망으로 넘어가는 순간에만 CC를 전부 해제한다 — 시체에 빙결 머티리얼·에어본 이동이 남지 않게
-        if(isJustDied == true)
-        {
-            _crowdController.RestoreAll();
-            OnDeath();
-        }
+        _crowdController.RestoreAll();
+        OnDeath();
     }
 
     protected virtual void OnDeath()

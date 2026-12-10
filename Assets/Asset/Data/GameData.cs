@@ -8,6 +8,7 @@ public class GameData : ScriptableObject
     public string GameSceneName => _gameSceneName;
     public string MainMenuSceneName => _mainMenuSceneName;
     public string DebugSceneName => _debugSceneName;
+    public PoolPrefabTable PoolPrefabTable => _poolPrefabTable;
 
     [SerializeField] private int _iMaxPlayers = 5;
     [SerializeField] private int _iMinimumMatchPlayers = 2;
@@ -15,4 +16,5 @@ public class GameData : ScriptableObject
     [UnityEngine.Serialization.FormerlySerializedAs("_introSceneName")]
     [SerializeField] private string _mainMenuSceneName = "MainMenu";
     [SerializeField] private string _debugSceneName = "DebugScene";
+    [SerializeField] private PoolPrefabTable _poolPrefabTable;
 }
