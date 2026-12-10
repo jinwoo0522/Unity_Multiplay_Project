@@ -67,16 +67,30 @@ public class SkillCaster : NetworkBehaviour
     {
         if (CanCast(type) == false) return null;
 
-        SkillData data = _skillData[type];
-
         Skill skill = GameManager.Instance.skillFactory.Create(
             type, position, direction, OwnerClientId, gameObject);
+
+        PayCost(type);
+
+        return skill;
+    }
+
+    // 스킬 오브젝트 없이 상태에서 직접 처리하는 스킬(돌진 등) — 마나 차감·쿨타임 시작만 한다
+    public bool TryConsume(NetworkObjectType type)
+    {
+        if (CanCast(type) == false) return false;
+
+        PayCost(type);
+        return true;
+    }
+
+    private void PayCost(NetworkObjectType type)
+    {
+        SkillData data = _skillData[type];
 
         _stat.Add_Stat(Stat.STAT_TAG.MP, -data.fManaCost);
         if (data.CooldownTiming == CooldownTiming.ON_CAST)
             StartCooldown(type);
-
-        return skill;
     }
 
     public float GetRemainingCooldown(NetworkObjectType type)

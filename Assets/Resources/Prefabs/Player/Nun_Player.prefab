@@ -3814,6 +3814,8 @@ MonoBehaviour:
   _skills:
   - type: 8
     data: {fileID: 11400000, guid: 2b655cdda581e8c459f5c0b88b4fb28f, type: 2}
+  - type: 9
+    data: {fileID: 11400000, guid: 5b7725fd322a42d5ba85132227f77a0e, type: 2}
 --- !u!114 &3728719612544989555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3827,7 +3829,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillCooldownUIBinder
   ShowTopMostFoldoutHeaderGroup: 1
-  _slotBindings: []
+  _slotBindings:
+  - _skillType: 8
+    _slot: 0
+  - _skillType: 9
+    _slot: 1
 --- !u!114 &6736900466456902445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6009,11 +6015,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GameUtils::Drakkar.GameUtils.DrakkarTrail
   Length: 0.7100003
-  Steps: 6
-  StepTime: 1
-  EndingSpeed: 8
+  Steps: 12
+  StepTime: 0
+  EndingSpeed: 16
   Bounds: 2.5
-  Interpolation: 3
+  Interpolation: 9
   Edges: 0
   Edge1: 0.5
   Edge2: 0.666666

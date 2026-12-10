@@ -6,7 +6,7 @@ public class NunDashSkillState : NunSkillState
 {
     const float fDashTime = 0.15f;      // 상태 진입 후 전진 시작 시점(초) — 애니메이션 본 베기(0.32~0.44초)와 겹침
     const float fDashSpeed = 30f;
-    const float fDashDistance = 6f;
+    const float fDashDistance = 9f;     // 기존 6m의 1.5배
     const float fDashEndTime = fDashTime + fDashDistance / fDashSpeed;   // 전진 종료 시점(초)
 
     // 회전 — 돌진 시작 전엔 조준 방향으로 회전, 돌진 후 마무리 동작까지 몸통·카메라 회전 고정, 애니메이션(1.88초) 끝 무렵부터 다시 회전
@@ -17,8 +17,8 @@ public class NunDashSkillState : NunSkillState
     protected override float fTrailStartTime => 0.28f;
     protected override float fTrailEndTime => 0.48f;
 
-    // 공격 판정 — 돌진 시작부터 종료 직후까지
-    const float fHitDuration = 0.25f;
+    // 공격 판정 — 돌진 시작부터 종료 직후까지 (돌진 거리가 바뀌어도 경로 전체를 덮도록 돌진 시간에서 계산)
+    const float fHitDuration = fDashDistance / fDashSpeed + 0.05f;
     readonly Vector3 vHitCenter = new Vector3(0f, 1f, 0.75f);
     readonly Vector3 vHitHalfExtents = new Vector3(0.75f, 0.75f, 1f);
 
@@ -37,14 +37,23 @@ public class NunDashSkillState : NunSkillState
     Stat _stat;
     EntityEffector _effector;
     Player_Input _input;
+    Nun_Player _player;
 
     public NunDashSkillState(Nun_Player player) : base(player, NUN.StateType.MOUSE_SKILL)
     {
+        _player = player;
         _transform = player.transform;
         _input = player._input;
         _hitter = player._hitter;
         _stat = player._stat;
         _effector = player._effector;
+    }
+
+    // 마나는 진입 시 선차감 — 진입 전환(StateToSkill_Nun)에서 이미 마나·쿨타임을 확인했다
+    public override void Enter()
+    {
+        base.Enter();
+        _player._skillCaster.TryConsume(NetworkObjectType.NUN_MOUSE_SKILL);
     }
 
     public override void Create()

@@ -10,6 +10,8 @@ public class StateToSkill_Nun : ITransition
     readonly ushort _inputFlag;
     IEntityInputState _inputState;
     StateMachine _upperStateMachine;
+    SkillCaster _skillCaster;
+    readonly NetworkObjectType _manaKey;   // 마나·쿨타임을 확인할 스킬 키
     Func<bool> _isReady;    // 상태별 추가 진입 조건 (평타 C의 캔슬 가능 시점 등)
 
     public StateToSkill_Nun(Nun_Player player, NUN.StateType skillState, ENTITY.InputFlagType inputFlag)
@@ -21,7 +23,17 @@ public class StateToSkill_Nun : ITransition
         _inputFlag = (ushort)inputFlag;
         _inputState = player._input;
         _upperStateMachine = player._upperStateMachine;
+        _skillCaster = player._skillCaster;
+        _manaKey = ToSkillKey(skillState);
         _isReady = isReady;
+    }
+
+    // 스킬 상태 → SkillCaster에 등록된 스킬 키 (마나 소모량·쿨타임은 SkillData에서 관리)
+    static NetworkObjectType ToSkillKey(NUN.StateType skillState)
+    {
+        return skillState == NUN.StateType.Q_SKILL
+            ? NetworkObjectType.NUN_Q_SKILL
+            : NetworkObjectType.NUN_MOUSE_SKILL;
     }
 
     public bool CheckRule(float fTimeDelta)
@@ -31,6 +43,10 @@ public class StateToSkill_Nun : ITransition
             return false;
 
         if((_inputState.inputState & _inputFlag) == 0)
+            return false;
+
+        // 마나가 부족하거나 쿨타임 중이면 모션 자체를 시작하지 않는다
+        if(_skillCaster.CanCast(_manaKey) == false)
             return false;
 
         return _isReady();

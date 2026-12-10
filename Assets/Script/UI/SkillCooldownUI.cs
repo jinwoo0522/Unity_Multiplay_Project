@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class SkillCooldownUI : MonoBehaviour
 {
     [SerializeField] private Image[] _overlays;
-    [SerializeField] private Image[] _icons;
+    [SerializeField] private Image[] _icons;      // 각 슬롯의 자식 Icon 이미지 (슬롯 프레임 이미지가 아님)
 
     private readonly float[] _remainingTimes = { -1f, -1f };
     private readonly float[] _totalTimes = new float[2];
@@ -26,7 +26,9 @@ public class SkillCooldownUI : MonoBehaviour
     {
         if (IsValidSlot(iSlot) == false || iSlot >= _icons.Length) return;
 
+        // 슬롯 프레임이 아닌 슬롯 안의 Icon 이미지에 스킬 그림을 넣는다 — 그림이 없으면 빈 흰 사각형 대신 숨긴다
         _icons[iSlot].sprite = icon;
+        _icons[iSlot].enabled = icon != null;
     }
 
     private void Update()

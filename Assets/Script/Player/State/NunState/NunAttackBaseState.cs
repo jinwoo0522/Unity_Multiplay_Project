@@ -16,7 +16,11 @@ public abstract class NunAttackBaseState : EntityState
     protected StateMachine _upperStateMachine;
     protected EntityEffector _effector;
 
-    // 파생 클래스가 지정하는 공격별 값
+    // 공격 애니메이션 재생 배속 — NunAnimator의 해당 공격 상태(Armature_Sword_Regular_A·B·C) Speed와 반드시 같은 값이어야 한다
+    // 아래의 시점·지속시간 값은 모두 1배속 애니메이션 기준(초)으로 적고, 이벤트 등록 시 이 배속으로 나눠 실제 시간으로 바꾼다
+    protected virtual float fAnimSpeed => 1.35f;
+
+    // 파생 클래스가 지정하는 공격별 값 (1배속 애니메이션 기준)
     protected abstract uint StateType { get; }
     protected abstract float fHitTime { get; }        // 상태 진입 후 판정 시작 시점(초)
     protected abstract float fHitDuration { get; }    // 판정 지속시간(초)
@@ -50,16 +54,20 @@ public abstract class NunAttackBaseState : EntityState
         _effector = player._effector;
     }
 
+    // 1배속 애니메이션 기준 시간(초) → 실제 재생 시간(초)
+    protected float ToRealTime(float fAnimTime) => fAnimTime / fAnimSpeed;
+
     public override void Create()
     {
         CreateTransition();
-        StateEvents.Add((fHitTime, HitCheck));
+        StateEvents.Add((ToRealTime(fHitTime), HitCheck));
 
+        // 애니메이션이 빨라진 만큼 전진도 같은 거리를 더 빠르게 이동
         if(fDashDistance > 0f)
-            StateEvents.Add((fDashTime, () => _move.Dash(fDashSpeed, fDashDistance)));
+            StateEvents.Add((ToRealTime(fDashTime), () => _move.Dash(fDashSpeed * fAnimSpeed, fDashDistance)));
 
         if(fSlashTime >= 0f)
-            StateEvents.Add((fSlashTime, () => _effector.PlayAttachedPoolEffect(
+            StateEvents.Add((ToRealTime(fSlashTime), () => _effector.PlayAttachedPoolEffect(
                 PoolObjectType.NUN_SLASH_EFFECT, vSlashPosition, Quaternion.Euler(vSlashRotation))));
     }
 
@@ -86,7 +94,7 @@ public abstract class NunAttackBaseState : EntityState
     void HitCheck()
     {
         if(_hitter == null) return;
-        _hitter.DoHitCheck(vCenter, vHalfExtents, fHitDuration, HitHandler);
+        _hitter.DoHitCheck(vCenter, vHalfExtents, ToRealTime(fHitDuration), HitHandler);
     }
 
     protected virtual void HitHandler(IHitter.HitInfo hitInfo)
