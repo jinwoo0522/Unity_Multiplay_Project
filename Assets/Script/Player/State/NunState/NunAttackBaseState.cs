@@ -26,6 +26,8 @@ public abstract class NunAttackBaseState : EntityState
     protected abstract float fHitDuration { get; }    // 판정 지속시간(초)
     protected abstract Vector3 vCenter { get; }
     protected abstract Vector3 vHalfExtents { get; }
+    protected abstract SfxType AttackVoice { get; }   // 공격 기합 소리
+    protected virtual float fVoiceTime => 0f;         // 상태 진입 후 기합 재생 시점(초) — 0이면 진입 즉시
 
     // 공격 중 짧은 전진 — 거리가 0이면 전진하지 않는다 (바라보는 방향으로 이동)
     protected virtual float fDashTime => 0f;        // 상태 진입 후 전진 시작 시점(초)
@@ -69,6 +71,10 @@ public abstract class NunAttackBaseState : EntityState
         if(fSlashTime >= 0f)
             StateEvents.Add((ToRealTime(fSlashTime), () => _effector.PlayAttachedPoolEffect(
                 PoolObjectType.NUN_SLASH_EFFECT, vSlashPosition, Quaternion.Euler(vSlashRotation))));
+
+        // 0초 시점은 StateEvents로 발생하지 않으므로 Enter에서 재생한다
+        if(fVoiceTime > 0f)
+            StateEvents.Add((ToRealTime(fVoiceTime), PlayVoice));
     }
 
     // 다음 상태로의 전환은 공격마다 다르므로 파생 클래스가 등록
@@ -78,6 +84,8 @@ public abstract class NunAttackBaseState : EntityState
     {
         _aniController._state.Value = StateType;
         _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        if(fVoiceTime <= 0f)
+            PlayVoice();
     }
 
     public override void Exit()
@@ -89,6 +97,11 @@ public abstract class NunAttackBaseState : EntityState
     {
         _move.Gravity();
         _rotate.Rotate();
+    }
+
+    void PlayVoice()
+    {
+        _soundNetwork.PlaySfx3D(AttackVoice, _player.transform.position);
     }
 
     void HitCheck()

@@ -8,6 +8,7 @@ public class NunAttackBState : NunAttackBaseState
     protected override float fHitDuration => 0.2f;
     protected override Vector3 vCenter => new Vector3(0f, 1f, 0.9f);
     protected override Vector3 vHalfExtents => new Vector3(0.5f, 0.25f, 0.5f);
+    protected override SfxType AttackVoice => SfxType.NUN_ATTACK_B_VOICE;
 
     // 판정 직전 전진 (약 0.13초 동안 1.8m)
     protected override float fDashTime => 0.1f;

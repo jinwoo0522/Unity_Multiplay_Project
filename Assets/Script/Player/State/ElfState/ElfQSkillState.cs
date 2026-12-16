@@ -10,6 +10,7 @@ public class ElfQSkillState : EntityState
     IEntityInputState _input;
     private StateMachine _upperStateMachine;
     private bool _isManaDepleted;
+    private readonly StatStepTimer _manaStepTimer = new();
     public ElfQSkillState(Elf_Player player)
     {
         _player = player;
@@ -28,6 +29,7 @@ public class ElfQSkillState : EntityState
     public override void Enter()
     {
         _isManaDepleted = false;
+        _manaStepTimer.Reset();
         _aniController._state.Value = (uint)ELF.StateType.Q_SKILL;
         _skill = _player._skillCaster.TryCast(
             NetworkObjectType.ELF_Q_SKILL, _player.transform.position, _player.transform.forward);
@@ -44,8 +46,9 @@ public class ElfQSkillState : EntityState
 
     protected override void UpdateState(float fTimedelta, uint curState)
     {
-        _isManaDepleted = _player._skillCaster.ConsumeManaPerSecond(
-            _skill.Data.fManaCostPerSecond, fTimedelta);
+        if (_manaStepTimer.Tick(fTimedelta, out float fStepTime) == true)
+            _isManaDepleted = _player._skillCaster.ConsumeManaPerSecond(
+                _skill.Data.fManaCostPerSecond, fStepTime);
         _move.Gravity();
         _rotate.Rotate();
     }
