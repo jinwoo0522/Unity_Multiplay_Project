@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -26,6 +27,8 @@ public class AttackHitbox : MonoBehaviour , IHitter
     private Vector3    _curCenter;
     private Vector3    _curHalfExtents;
     private Quaternion _fixedRotation;
+    // 판정 1회 동안 이미 처리한 대상 — CC·0 데미지로 _isHit가 켜지지 않아도 같은 대상에 CC·이펙트가 반복되지 않게 한다
+    private readonly HashSet<IDamagable> _hitTargets = new();
 
     public void DoHitCheck(Vector3 center, Vector3 halfExtents, float duration, Action<IHitter.HitInfo> HitInfo)
     {
@@ -34,6 +37,7 @@ public class AttackHitbox : MonoBehaviour , IHitter
         _hitTimer         = duration;
         _HitInfo          = HitInfo;
         _fixedRotation    = transform.rotation;   // 호출 시점 회전 스냅샷
+        _hitTargets.Clear();
     }
 
     void Update()
@@ -55,6 +59,7 @@ public class AttackHitbox : MonoBehaviour , IHitter
             if (!col.TryGetComponent(out IDamagable target)) continue;
             if (ReferenceEquals(col.gameObject, gameObject)) continue;   // 자기 자신 제외
             if (target._isHit == true) continue; // 피격중이라면 피격시키지 않음
+            if (_hitTargets.Add(target) == false) continue;
 
             IHitter.HitInfo hitInfo = new IHitter.HitInfo();
 

@@ -4,12 +4,14 @@ using UnityEngine;
 public class NunAttackCState : NunAttackBaseState
 {
     protected override uint StateType => (uint)NUN.StateType.ATTACK_C;
-    protected override float fAnimSpeed => 1.15f;   // 마무리 타격은 1·2타보다 느리게 — NunAnimator의 Armature_Sword_Regular_C Speed와 같아야 한다
+    protected override float fAnimSpeed => 1.0f;   // 마무리 타격은 1·2타보다 느리게 — NunAnimator의 Armature_Sword_Regular_C Speed와 같아야 한다
     // 판정은 내려베기 이펙트가 나오는 시점(fSlashTime)부터 검이 정면을 지나는 구간(약 0.66초)을 덮도록
     protected override float fHitTime => fSlashTime;
     protected override float fHitDuration => 0.25f;
     protected override Vector3 vCenter => new Vector3(0f, 1f, 1f);
     protected override Vector3 vHalfExtents => new Vector3(0.75f, 0.25f, 0.75f);
+    protected override SfxType AttackVoice => SfxType.NUN_ATTACK_C_VOICE;
+    protected override float fVoiceTime => fSlashTime;   // 내려베기 이펙트와 함께
 
     // 판정 직전 전진 (1배속 기준 약 0.24초 동안 3.3m)
     protected override float fDashTime => 0.15f;

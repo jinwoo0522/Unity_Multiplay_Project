@@ -8,6 +8,8 @@ public abstract class EntityState : IState
 
     protected List<ITransition> TransitionList = new();
     protected List<(float , Action)> StateEvents = new();
+    // 상태는 서버에서만 갱신되므로 사운드는 SoundNetwork로 모든 클라에 전파한다
+    protected SoundNetwork _soundNetwork = GameManager.Instance.soundNetwork;
 
     float fAccTime;
 

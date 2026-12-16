@@ -174,7 +174,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4620147078737463234}
-  - component: {fileID: 1785934303369070337}
+  - component: {fileID: 5291319891737836249}
   m_Layer: 11
   m_Name: RIGMahiaRLeg1
   m_TagString: Untagged
@@ -198,29 +198,26 @@ Transform:
   - {fileID: 3873690999202632518}
   m_Father: {fileID: 3802285455323297024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &1785934303369070337
-CapsuleCollider:
+--- !u!114 &5291319891737836249
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 342352026121550451}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.08
-  m_Height: 0.67
-  m_Direction: 0
-  m_Center: {x: -0.18, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.2819993, y: 0.02321197, z: -0.008381374}
+  size: {x: 0.10877839, y: 0.10877839, z: 0.47817856}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &391025132796047266
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,6 +540,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2116722432318796673}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1200689859093852107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4955822453978357436}
+  - component: {fileID: 1591164783472581454}
+  m_Layer: 0
+  m_Name: MagicaCollider_ShoulderR
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4955822453978357436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200689859093852107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.23096582, y: 0.92158854, z: 0.28962952, w: -0.11594857}
+  m_LocalPosition: {x: -0.15209752, y: 0.025658444, z: 0.061188094}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2445859073720488796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1591164783472581454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200689859093852107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: 0, y: 0, z: 0}
+  size: {x: 0.1, y: 0.1, z: 0.2933}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &1224808315940179531
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,7 +665,6 @@ GameObject:
   m_Component:
   - component: {fileID: 420975833294201476}
   - component: {fileID: 278355067801985938}
-  - component: {fileID: 2373597302266491635}
   m_Layer: 7
   m_Name: mahia_cap
   m_TagString: Untagged
@@ -702,449 +750,6 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.11533444, y: -0.7182576, z: -0.28344813}
     m_Extent: {x: 0.428688, y: 0.90380347, z: 0.35975376}
   m_DirtyAABB: 0
---- !u!183 &2373597302266491635
-Cloth:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1280434951046210311}
-  m_Enabled: 1
-  m_StretchingStiffness: 1
-  m_BendingStiffness: 0.2
-  m_UseTethers: 1
-  m_UseGravity: 1
-  m_Damping: 0
-  m_ExternalAcceleration: {x: 0, y: 0, z: 0}
-  m_RandomAcceleration: {x: 0, y: 0, z: 0}
-  m_WorldVelocityScale: 0.5
-  m_WorldAccelerationScale: 1
-  m_Friction: 0.5
-  m_CollisionMassScale: 0
-  m_UseContinuousCollision: 1
-  m_UseVirtualParticles: 1
-  m_SolverFrequency: 120
-  m_SleepThreshold: 0.1
-  m_Coefficients:
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.2
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.2
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.2
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.2
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.2
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.1
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0.5
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 0
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  - maxDistance: 3.4028235e+38
-    collisionSphereDistance: 3.4028235e+38
-  m_CapsuleColliders:
-  - {fileID: 4122870333024567482}
-  - {fileID: 2099599819921442458}
-  - {fileID: 6537036263878600309}
-  - {fileID: 2583819081521298515}
-  - {fileID: 6175590418277193520}
-  - {fileID: 6190196600254146443}
-  - {fileID: 4077305419916675003}
-  - {fileID: 1785934303369070337}
-  - {fileID: 2647981437997666101}
-  - {fileID: 1356318869531512202}
-  m_SphereColliders: []
-  m_SelfCollisionDistance: 0
-  m_SelfCollisionStiffness: 1
-  m_SelfAndInterCollisionIndices: 
-  m_VirtualParticleWeights:
-  - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
-  - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
-  - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
-  - {x: 0.5, y: 0.5, z: 0}
-  m_VirtualParticleIndices: 
 --- !u!1 &1310879003611293820
 GameObject:
   m_ObjectHideFlags: 0
@@ -1267,6 +872,887 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1797498015360980687
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1360465889679797040}
+  - component: {fileID: 6086565492629216958}
+  m_Layer: 0
+  m_Name: Cap_MagicaCloth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1360465889679797040
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797498015360980687}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7466325755576991294}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6086565492629216958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797498015360980687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdbd3ce05f5b45942b56ede5c9b38364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCloth
+  serializeData:
+    clothType: 0
+    sourceRenderers:
+    - {fileID: 278355067801985938}
+    meshWriteMode: 0
+    paintMode: 0
+    paintMaps: []
+    paintMapUvChannel: 0
+    rootBones: []
+    connectionMode: 0
+    rotationalInterpolation: 0.5
+    rootRotation: 0.5
+    updateMode: 10
+    disableMode: 0
+    animationPoseRatio: 0
+    reductionSetting:
+      simpleDistance: 0
+      shapeDistance: 0
+    customSkinningSetting:
+      enable: 0
+      skinningBones: []
+    normalAlignmentSetting:
+      alignmentMode: 1
+      adjustmentTransform: {fileID: 0}
+    cullingSettings:
+      cameraCullingMode: 30
+      cameraCullingMethod: 0
+      cameraCullingRenderers: []
+      distanceCullingLength:
+        value: 30
+        use: 0
+      distanceCullingFadeRatio: 0.2
+      distanceCullingReferenceObject: {fileID: 0}
+    normalAxis: 1
+    gravity: 5
+    gravityDirection:
+      x: 0
+      y: -1
+      z: 0
+    gravityFalloff: 0
+    stablizationTimeAfterReset: 0.1
+    blendWeight: 1
+    damping:
+      value: 0.2
+      useCurve: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0.5
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    radius:
+      value: 0.015
+      useCurve: 0
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    inertiaConstraint:
+      anchor: {fileID: 0}
+      anchorInertia: 0
+      worldInertia: 1
+      movementInertiaSmoothing: 0.4
+      movementSpeedLimit:
+        value: 10
+        use: 1
+      rotationSpeedLimit:
+        value: 720
+        use: 1
+      localInertia: 0.6
+      localMovementSpeedLimit:
+        value: 3
+        use: 1
+      localRotationSpeedLimit:
+        value: 360
+        use: 1
+      depthInertia: 0.85
+      centrifualAcceleration: 0.1
+      particleSpeedLimit:
+        value: 4
+        use: 1
+      teleportMode: 0
+      teleportDistance: 0.5
+      teleportRotation: 90
+    tetherConstraint:
+      distanceCompression: 0.35
+    distanceConstraint:
+      stiffness:
+        value: 1
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+    triangleBendingConstraint:
+      stiffness: 0.25
+    angleRestorationConstraint:
+      useAngleRestoration: 1
+      stiffness:
+        value: 0.12
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      velocityAttenuation: 0.8
+      gravityFalloff: 0
+    angleLimitConstraint:
+      useAngleLimit: 1
+      limitAngle:
+        value: 70
+        useCurve: 1
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0.3
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      stiffness: 1
+    motionConstraint:
+      useMaxDistance: 1
+      maxDistance:
+        value: 0.4
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0.15
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      useBackstop: 1
+      backstopRadius: 10
+      backstopDistance:
+        value: 0.01
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      stiffness: 1
+    colliderCollisionConstraint:
+      mode: 2
+      friction: 0
+      colliderList:
+      - {fileID: 2929169224799205815}
+      - {fileID: 5118638183358176761}
+      - {fileID: 4402589123536648015}
+      - {fileID: 3071944438697599375}
+      - {fileID: 5792698073551481320}
+      - {fileID: 8385038275181205445}
+      - {fileID: 4033251395819413391}
+      - {fileID: 5686940384081293701}
+      - {fileID: 5291319891737836249}
+      - {fileID: 7961076913307240587}
+      - {fileID: 2186967826054074742}
+      - {fileID: 7276455631628925780}
+      collisionBones: []
+      limitDistance:
+        value: 0.05
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+    selfCollisionConstraint:
+      selfMode: 0
+      surfaceThickness:
+        value: 0.005
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0.5
+            inSlope: 0
+            outSlope: 0.5
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0.5
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      syncMode: 0
+      syncPartner: {fileID: 0}
+      clothMass: 0
+    wind:
+      influence: 0.1
+      frequency: 1
+      turbulence: 1
+      blend: 0.7
+      synchronization: 0.7
+      depthWeight: 0
+      movingWind: 0
+    springConstraint:
+      useSpring: 0
+      springPower: 0.03
+      limitDistance: 0.05
+      normalLimitRatio: 1
+      springNoise: 0
+  serializeData2:
+    initData:
+      initVersion: 2
+      localHash: 27713
+      globalHash: -153539388
+      clothType: 0
+      clothTransformRecord:
+        transform: {fileID: 1360465889679797040}
+        localPosition: {x: 0, y: 0, z: 0}
+        localRotation: {x: 0, y: 0, z: 0, w: 1}
+        position: {x: 0, y: 0, z: 0}
+        rotation: {x: -0, y: -0, z: -0, w: 1}
+        scale: {x: 0.75, y: 0.75, z: 0.75}
+        localToWorldMatrix:
+          e00: 0.75
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 0.75
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0.75
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+        worldToLocalMatrix:
+          e00: 1.3333334
+          e01: 0
+          e02: 0
+          e03: -0
+          e10: 0
+          e11: 1.3333334
+          e12: 0
+          e13: -0
+          e20: 0
+          e21: 0
+          e22: 1.3333334
+          e23: -0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+      normalAdjustmentTransformRecord:
+        transform: {fileID: 1360465889679797040}
+        localPosition: {x: 0, y: 0, z: 0}
+        localRotation: {x: 0, y: 0, z: 0, w: 1}
+        position: {x: 0, y: 0, z: 0}
+        rotation: {x: -0, y: -0, z: -0, w: 1}
+        scale: {x: 0.75, y: 0.75, z: 0.75}
+        localToWorldMatrix:
+          e00: 0.75
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 0.75
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0.75
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+        worldToLocalMatrix:
+          e00: 1.3333334
+          e01: 0
+          e02: 0
+          e03: -0
+          e10: 0
+          e11: 1.3333334
+          e12: 0
+          e13: -0
+          e20: 0
+          e21: 0
+          e22: 1.3333334
+          e23: -0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+      customSkinningBoneRecords: []
+      clothSetupDataList:
+      - setupType: 0
+        vertexCount: 322
+        hasSkinnedMesh: 1
+        hasBoneWeight: 1
+        skinRootBoneIndex: 3
+        renderTransformIndex: 4
+        skinBoneCount: 3
+        transformCount: 5
+        useTransformCount: 5
+        useTransformIndexArray: 0000000001000000020000000300000004000000
+        transformArray:
+        - {fileID: 7167434664808846035}
+        - {fileID: 3803821443327885532}
+        - {fileID: 5132196953627558366}
+        - {fileID: 5132196953627558366}
+        - {fileID: 420975833294201476}
+        transformPositions:
+        - x: -0.0000003961966
+          y: 1.3872683
+          z: 0.029110923
+        - x: -0.00000011897815
+          y: 1.2558887
+          z: 0.10376519
+        - x: 0.000000003858355
+          y: 1.0151829
+          z: 0.079561606
+        - x: 0.000000003858355
+          y: 1.0151829
+          z: 0.079561606
+        - x: -0.06050525
+          y: 1.2807306
+          z: 0.17006484
+        transformRotations:
+        - value:
+            x: 0.21263117
+            y: -0.67437977
+            z: -0.21263114
+            w: 0.67437977
+        - value:
+            x: 0.35565418
+            y: -0.611155
+            z: -0.35565257
+            w: 0.61115545
+        - value:
+            x: 0.52774584
+            y: -0.47061992
+            z: -0.52774733
+            w: 0.47062084
+        - value:
+            x: 0.52774584
+            y: -0.47061992
+            z: -0.52774733
+            w: 0.47062084
+        - value:
+            x: 0.04116355
+            y: 0.8491687
+            z: 0.41549134
+            w: -0.32339606
+        transformLocalPositions:
+        - x: -0.20147836
+          y: -0.00000010681152
+          z: 0
+        - x: -0.14930435
+          y: -0.00000001335144
+          z: 0
+        - x: -0.05858441
+          y: 0.034070283
+          z: -0.000000005144428
+        - x: -0.05858441
+          y: 0.034070283
+          z: -0.000000005144428
+        - x: -0.080673665
+          y: 1.7076408
+          z: 0.22675312
+        transformLocalRotations:
+        - value:
+            x: -0.0000009250874
+            y: -0.0000007189232
+            z: 0.21978946
+            w: 0.9755473
+        - value:
+            x: 0.0000020845835
+            y: -0.00000041221185
+            z: 0.29579958
+            w: 0.95525
+        - value:
+            x: -0.0000012296282
+            y: -0.00000018583377
+            z: -0.14392221
+            w: 0.98958904
+        - value:
+            x: -0.0000012296282
+            y: -0.00000018583377
+            z: -0.14392221
+            w: 0.98958904
+        - value:
+            x: 0.04116355
+            y: 0.8491687
+            z: 0.41549134
+            w: -0.32339606
+        transformScales:
+        - x: 0.7499997
+          y: 0.74999994
+          z: 0.75
+        - x: 0.75
+          y: 0.7500002
+          z: 0.7500001
+        - x: 0.7500001
+          y: 0.7500001
+          z: 0.75
+        - x: 0.7500001
+          y: 0.7500001
+          z: 0.75
+        - x: 0.75
+          y: 0.75000036
+          z: 0.7499999
+        initRenderLocalToWorld:
+          c0:
+            x: -0.5905808
+            y: -0.14912018
+            z: 0.4375814
+            w: 0
+          c1:
+            x: 0.25398472
+            y: 0.488509
+            z: 0.5092654
+            w: 0
+          c2:
+            x: -0.386272
+            y: 0.5492015
+            z: -0.33417287
+            w: 0
+          c3:
+            x: -0.06050525
+            y: 1.2807306
+            z: 0.17006484
+            w: 1
+        initRenderWorldtoLocal:
+          c0:
+            x: -1.0499215
+            y: 0.45152795
+            z: -0.686706
+            w: 0
+          c1:
+            x: -0.26510254
+            y: 0.8684596
+            z: 0.97635835
+            w: -0
+          c2:
+            x: 0.77792245
+            y: 0.90535975
+            z: -0.59408516
+            w: -0
+          c3:
+            x: 0.14370194
+            y: -1.2389128
+            z: -1.1909684
+            w: 0.99999994
+        initRenderRotation:
+          value:
+            x: 0.04116355
+            y: 0.8491687
+            z: 0.41549134
+            w: -0.32339606
+        initRenderScale:
+          x: 0.75
+          y: 0.75000036
+          z: 0.7499999
+        originalMesh: {fileID: 4300028, guid: 50c561459ed778a4ba81abad6e604ec0, type: 3}
+    selectionData:
+      positions:
+      - x: -0.029187027
+        y: 1.8986292
+        z: -0.04545793
+      - x: -0.15009682
+        y: 1.8618541
+        z: -0.04564763
+      - x: -0.031350352
+        y: 1.8154912
+        z: -0.058254696
+      - x: -0.12600264
+        y: 1.6365794
+        z: -0.035377506
+      - x: -0.07403448
+        y: 1.7433164
+        z: -0.043855503
+      - x: -0.14503743
+        y: 1.3319659
+        z: -0.12015417
+      - x: -0.17022447
+        y: 1.0441431
+        z: -0.21444143
+      - x: 0.0024383664
+        y: 1.6409173
+        z: -0.027097031
+      - x: -0.052670885
+        y: 1.3400059
+        z: -0.12014128
+      - x: -0.37999
+        y: 0.24841797
+        z: -0.16621862
+      - x: -0.09367181
+        y: 0.6930618
+        z: -0.37468952
+      - x: 0.12095931
+        y: 0.39228582
+        z: -0.488988
+      - x: 0.02929676
+        y: 1.0499058
+        z: -0.24650347
+      - x: 0.1937874
+        y: 0.68765295
+        z: -0.2838507
+      - x: 0.29483843
+        y: 0.6893276
+        z: -0.23883663
+      - x: 0.029571688
+        y: 1.3386487
+        z: -0.13167623
+      - x: 0.14935683
+        y: 1.331768
+        z: -0.120429255
+      - x: 0.029726394
+        y: 1.5064688
+        z: -0.0515597
+      - x: 0.12820336
+        y: 1.4997654
+        z: -0.041783117
+      - x: 0.13085783
+        y: 1.6364081
+        z: -0.035616018
+      - x: 0.07901253
+        y: 1.743219
+        z: -0.044007167
+      - x: 0.15524799
+        y: 1.8617404
+        z: -0.045898817
+      - x: -0.12254201
+        y: 1.9398153
+        z: -0.018481364
+      - x: -0.15527202
+        y: 1.7365252
+        z: -0.033478297
+      - x: -0.08797355
+        y: 1.5035589
+        z: -0.050586164
+      - x: 0.002488345
+        y: 1.7415593
+        z: -0.043504924
+      - x: -0.29160374
+        y: 0.6897217
+        z: -0.23828864
+      - x: -0.19063939
+        y: 0.6879115
+        z: -0.28349143
+      - x: -0.27198657
+        y: 0.34425908
+        z: -0.39484146
+      - x: -0.05303508
+        y: 1.050914
+        z: -0.24526507
+      - x: -0.11859195
+        y: 0.392447
+        z: -0.48876417
+      - x: 0.0011844784
+        y: 0.4133187
+        z: -0.50308275
+      - x: 0.0014910027
+        y: 0.70395994
+        z: -0.3841354
+      - x: 0.0966566
+        y: 0.69293404
+        z: -0.37486726
+      - x: 0.2744642
+        y: 0.34389174
+        z: -0.39535204
+      - x: 0.3827658
+        y: 0.2479052
+        z: -0.16693148
+      - x: 0.1739806
+        y: 1.0439117
+        z: -0.21476305
+      - x: 0.16026099
+        y: 1.7363958
+        z: -0.03391789
+      - x: 0.07028844
+        y: 1.8196428
+        z: -0.059302583
+      - x: 0.09702908
+        y: 1.92078
+        z: -0.028979216
+      - x: 0.08276385
+        y: 1.9568964
+        z: 0.06529826
+      - x: 0.002772064
+        y: 1.955609
+        z: 0.09943293
+      - x: -0.07727505
+        y: 1.9570181
+        z: 0.065437265
+      attributes:
+      - Value: 1
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 1
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 1
+      - Value: 1
+      - Value: 1
+      - Value: 1
+      maxConnectionDistance: 0.49270797
+      userEdit: 1
+    preBuildData:
+      enabled: 0
+      buildId: 91fb190d
+      preBuildScriptableObject: {fileID: 0}
+      uniquePreBuildData:
+        version: 0
+        buildResult:
+          result: 0
+          warning: 0
+        renderSetupDataList: []
+        proxyMesh:
+          transformData:
+            transformArray: []
+        renderMeshList: []
+  gizmoSerializeData:
+    always: 0
+    clothDebugSettings:
+      enable: 1
+      ztest: 0
+      position: 1
+      axis: 0
+      shape: 1
+      baseLine: 0
+      depth: 0
+      collider: 1
+      animatedPosition: 0
+      animatedAxis: 0
+      animatedShape: 0
+      inertiaCenter: 1
+      customSkinningBone: 1
+  animationPoseRatioProperty: 0
+  gravityProperty: 0
+  dampingProperty: 0
+  worldInertiaProperty: 0
+  localInertiaProperty: 0
+  windInfluenceProperty: 0
+  blendWeightProperty: 0
 --- !u!1 &1854185751600456051
 GameObject:
   m_ObjectHideFlags: 0
@@ -1537,6 +2023,7 @@ Transform:
   - {fileID: 1170654218016348040}
   - {fileID: 26121761398535068}
   - {fileID: 7683381691549117821}
+  - {fileID: 1488794603126770212}
   m_Father: {fileID: 7167434664808846035}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2002757061137678052
@@ -1930,6 +2417,872 @@ Transform:
   - {fileID: 7319487947682893480}
   m_Father: {fileID: 4251013227990297883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2984407308693585394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 334341650628569453}
+  - component: {fileID: 5419605563809285938}
+  m_Layer: 0
+  m_Name: Ear_MagicaCloth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &334341650628569453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2984407308693585394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7466325755576991294}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5419605563809285938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2984407308693585394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdbd3ce05f5b45942b56ede5c9b38364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCloth
+  serializeData:
+    clothType: 1
+    sourceRenderers: []
+    meshWriteMode: 0
+    paintMode: 0
+    paintMaps: []
+    paintMapUvChannel: 0
+    rootBones:
+    - {fileID: 2756739777572090538}
+    - {fileID: 4251013227990297883}
+    connectionMode: 0
+    rotationalInterpolation: 0.5
+    rootRotation: 0.5
+    updateMode: 10
+    disableMode: 0
+    animationPoseRatio: 0
+    reductionSetting:
+      simpleDistance: 0
+      shapeDistance: 0
+    customSkinningSetting:
+      enable: 0
+      skinningBones: []
+    normalAlignmentSetting:
+      alignmentMode: 0
+      adjustmentTransform: {fileID: 0}
+    cullingSettings:
+      cameraCullingMode: 30
+      cameraCullingMethod: 0
+      cameraCullingRenderers: []
+      distanceCullingLength:
+        value: 30
+        use: 0
+      distanceCullingFadeRatio: 0.2
+      distanceCullingReferenceObject: {fileID: 0}
+    normalAxis: 1
+    gravity: 4
+    gravityDirection:
+      x: 0
+      y: -1
+      z: 0
+    gravityFalloff: 0
+    stablizationTimeAfterReset: 0.1
+    blendWeight: 1
+    damping:
+      value: 0.05
+      useCurve: 0
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    radius:
+      value: 0.04
+      useCurve: 0
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    inertiaConstraint:
+      anchor: {fileID: 0}
+      anchorInertia: 0
+      worldInertia: 1
+      movementInertiaSmoothing: 0.4
+      movementSpeedLimit:
+        value: 5
+        use: 1
+      rotationSpeedLimit:
+        value: 720
+        use: 1
+      localInertia: 1
+      localMovementSpeedLimit:
+        value: 5
+        use: 0
+      localRotationSpeedLimit:
+        value: 720
+        use: 0
+      depthInertia: 0
+      centrifualAcceleration: 0
+      particleSpeedLimit:
+        value: 4
+        use: 1
+      teleportMode: 0
+      teleportDistance: 0.5
+      teleportRotation: 90
+    tetherConstraint:
+      distanceCompression: 0.4
+    distanceConstraint:
+      stiffness:
+        value: 1
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: -0.5
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0.5
+            inSlope: -0.5
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+    triangleBendingConstraint:
+      stiffness: 1
+    angleRestorationConstraint:
+      useAngleRestoration: 1
+      stiffness:
+        value: 0.5
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      velocityAttenuation: 0.8
+      gravityFalloff: 0
+    angleLimitConstraint:
+      useAngleLimit: 1
+      limitAngle:
+        value: 45
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      stiffness: 1
+    motionConstraint:
+      useMaxDistance: 0
+      maxDistance:
+        value: 0.3
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      useBackstop: 0
+      backstopRadius: 10
+      backstopDistance:
+        value: 0
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      stiffness: 1
+    colliderCollisionConstraint:
+      mode: 2
+      friction: 0.05
+      colliderList:
+      - {fileID: 1473083892635956721}
+      - {fileID: 1529990568526808305}
+      - {fileID: 2929169224799205815}
+      - {fileID: 5118638183358176761}
+      - {fileID: 8385038275181205445}
+      - {fileID: 4033251395819413391}
+      - {fileID: 8048609222562691374}
+      - {fileID: 1591164783472581454}
+      collisionBones: []
+      limitDistance:
+        value: 0.05
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+    selfCollisionConstraint:
+      selfMode: 0
+      surfaceThickness:
+        value: 0.005
+        useCurve: 0
+        curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0.5
+            inSlope: 0
+            outSlope: 0.5
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0.5
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+      syncMode: 0
+      syncPartner: {fileID: 0}
+      clothMass: 0
+    wind:
+      influence: 1
+      frequency: 1
+      turbulence: 1
+      blend: 0.7
+      synchronization: 0.7
+      depthWeight: 0
+      movingWind: 0
+    springConstraint:
+      useSpring: 1
+      springPower: 0.04
+      limitDistance: 0.1
+      normalLimitRatio: 1
+      springNoise: 0
+  serializeData2:
+    initData:
+      initVersion: 2
+      localHash: 37201
+      globalHash: 282960659
+      clothType: 1
+      clothTransformRecord:
+        transform: {fileID: 334341650628569453}
+        localPosition: {x: 0, y: 0, z: 0}
+        localRotation: {x: 0, y: 0, z: 0, w: 1}
+        position: {x: 0, y: 0, z: 0}
+        rotation: {x: -0, y: -0, z: -0, w: 1}
+        scale: {x: 0.75, y: 0.75, z: 0.75}
+        localToWorldMatrix:
+          e00: 0.75
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 0.75
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0.75
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+        worldToLocalMatrix:
+          e00: 1.3333334
+          e01: 0
+          e02: 0
+          e03: -0
+          e10: 0
+          e11: 1.3333334
+          e12: 0
+          e13: -0
+          e20: 0
+          e21: 0
+          e22: 1.3333334
+          e23: -0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+      normalAdjustmentTransformRecord:
+        transform: {fileID: 334341650628569453}
+        localPosition: {x: 0, y: 0, z: 0}
+        localRotation: {x: 0, y: 0, z: 0, w: 1}
+        position: {x: 0, y: 0, z: 0}
+        rotation: {x: -0, y: -0, z: -0, w: 1}
+        scale: {x: 0.75, y: 0.75, z: 0.75}
+        localToWorldMatrix:
+          e00: 0.75
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: 0
+          e11: 0.75
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0.75
+          e23: 0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+        worldToLocalMatrix:
+          e00: 1.3333334
+          e01: 0
+          e02: 0
+          e03: -0
+          e10: 0
+          e11: 1.3333334
+          e12: 0
+          e13: -0
+          e20: 0
+          e21: 0
+          e22: 1.3333334
+          e23: -0
+          e30: 0
+          e31: 0
+          e32: 0
+          e33: 1
+      customSkinningBoneRecords: []
+      clothSetupDataList:
+      - setupType: 1
+        vertexCount: 0
+        hasSkinnedMesh: 0
+        hasBoneWeight: 0
+        skinRootBoneIndex: 0
+        renderTransformIndex: 10
+        skinBoneCount: 10
+        transformCount: 11
+        useTransformCount: 11
+        useTransformIndexArray: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a000000
+        transformArray:
+        - {fileID: 4251013227990297883}
+        - {fileID: 8164248770594760647}
+        - {fileID: 7319487947682893480}
+        - {fileID: 2094122635753409910}
+        - {fileID: 4180012749324307769}
+        - {fileID: 2756739777572090538}
+        - {fileID: 5489314683558479699}
+        - {fileID: 1541502047315239505}
+        - {fileID: 2116722432318796673}
+        - {fileID: 7878472016097339614}
+        - {fileID: 334341650628569453}
+        transformPositions:
+        - x: 0.07535526
+          y: 1.6223786
+          z: 0.021521576
+        - x: 0.09041816
+          y: 1.564299
+          z: -0.014775876
+        - x: 0.09300786
+          y: 1.5023441
+          z: -0.037487347
+        - x: 0.08267524
+          y: 1.439731
+          z: -0.05575661
+        - x: 0.070880935
+          y: 1.3748918
+          z: -0.05154951
+        - x: -0.063342355
+          y: 1.6268874
+          z: 0.034983605
+        - x: -0.08113612
+          y: 1.574379
+          z: -0.007212471
+        - x: -0.08966816
+          y: 1.5133796
+          z: -0.04180472
+        - x: -0.08348285
+          y: 1.445699
+          z: -0.059202544
+        - x: -0.081370026
+          y: 1.3870392
+          z: -0.062160697
+        - x: 0
+          y: 0
+          z: 0
+        transformRotations:
+        - value:
+            x: 0.35022438
+            y: 0.17803416
+            z: 0.7753103
+            w: 0.49451077
+        - value:
+            x: 0.40667292
+            y: 0.1962003
+            z: 0.6936232
+            w: 0.56125724
+        - value:
+            x: 0.54650694
+            y: 0.32157713
+            z: 0.5642298
+            w: 0.5287376
+        - value:
+            x: 0.50006396
+            y: 0.4480725
+            z: 0.45818248
+            w: 0.5824399
+        - value:
+            x: 0.43602267
+            y: 0.51514703
+            z: 0.32773575
+            w: 0.6611334
+        - value:
+            x: 0.78385013
+            y: 0.31820711
+            z: 0.46244484
+            w: 0.26545852
+        - value:
+            x: 0.6714828
+            y: 0.32303175
+            z: 0.5469891
+            w: 0.38152942
+        - value:
+            x: 0.5037065
+            y: 0.36781347
+            z: 0.6163852
+            w: 0.48068923
+        - value:
+            x: 0.36935464
+            y: 0.32970965
+            z: 0.633981
+            w: 0.59408516
+        - value:
+            x: 0.18984583
+            y: 0.3220604
+            z: 0.6544136
+            w: 0.6572509
+        - value:
+            x: -0
+            y: -0
+            z: -0
+            w: 1
+        transformLocalPositions:
+        - x: -0.024604674
+          y: -0.022906331
+          z: -0.10047457
+        - x: -0.09213263
+          y: -0.008363662
+          z: -0.013567827
+        - x: -0.08804965
+          y: -0.00000005340576
+          z: 0
+        - x: -0.08804965
+          y: 0
+          z: -0.00000002670288
+        - x: -0.088049866
+          y: 0
+          z: -0.00000002670288
+        - x: -0.032157958
+          y: -0.005549179
+          z: 0.084455594
+        - x: -0.09217065
+          y: -0.000016128539
+          z: 0.011591453
+        - x: -0.093937635
+          y: 0.00056140136
+          z: 0.0068658977
+        - x: -0.09336502
+          y: 0.0005388641
+          z: 0.0056693684
+        - x: -0.07832766
+          y: 0.0011839656
+          z: 0.0020390453
+        - x: 0
+          y: 0
+          z: 0
+        transformLocalRotations:
+        - value:
+            x: 0.18706402
+            y: 0.90806353
+            z: 0.36805955
+            w: -0.070426255
+        - value:
+            x: 0.03316567
+            y: -0.07527371
+            z: -0.08845692
+            w: 0.9926778
+        - value:
+            x: 0.20405897
+            y: -0.072863884
+            z: -0.07361852
+            w: 0.9734635
+        - value:
+            x: 0.05157001
+            y: 0.017862298
+            z: -0.17043707
+            w: 0.983856
+        - value:
+            x: 0.01252994
+            y: -0.032082602
+            z: -0.17427014
+            w: 0.98409534
+        - value:
+            x: 0.29108852
+            y: 0.92856103
+            z: -0.18103968
+            w: 0.14236063
+        - value:
+            x: -0.14548244
+            y: 0.08257985
+            z: -0.070771135
+            w: 0.98336506
+        - value:
+            x: -0.1285177
+            y: 0.12342395
+            z: -0.112029955
+            w: 0.9775986
+        - value:
+            x: -0.15165837
+            y: 0.031650953
+            z: -0.091660686
+            w: 0.98366475
+        - value:
+            x: -0.1415604
+            y: 0.09598144
+            z: -0.08426771
+            w: 0.98165536
+        - value:
+            x: 0
+            y: 0
+            z: 0
+            w: 1
+        transformScales:
+        - x: 0.75000036
+          y: 0.7499991
+          z: 0.74999934
+        - x: 0.7500004
+          y: 0.7499993
+          z: 0.7499995
+        - x: 0.7500002
+          y: 0.7499986
+          z: 0.74999994
+        - x: 0.75000024
+          y: 0.7499993
+          z: 0.75000006
+        - x: 0.7499995
+          y: 0.7500002
+          z: 0.75
+        - x: 0.7500005
+          y: 0.7499989
+          z: 0.74999976
+        - x: 0.7500006
+          y: 0.7499983
+          z: 0.74999976
+        - x: 0.7500011
+          y: 0.74999905
+          z: 0.7500003
+        - x: 0.75000036
+          y: 0.7499988
+          z: 0.74999994
+        - x: 0.7500002
+          y: 0.7499994
+          z: 0.74999964
+        - x: 0.75
+          y: 0.75
+          z: 0.75
+        initRenderLocalToWorld:
+          c0:
+            x: 0.75
+            y: 0
+            z: 0
+            w: 0
+          c1:
+            x: 0
+            y: 0.75
+            z: 0
+            w: 0
+          c2:
+            x: 0
+            y: 0
+            z: 0.75
+            w: 0
+          c3:
+            x: 0
+            y: 0
+            z: 0
+            w: 1
+        initRenderWorldtoLocal:
+          c0:
+            x: 1.3333334
+            y: 0
+            z: -0
+            w: -0
+          c1:
+            x: 0
+            y: 1.3333334
+            z: -0
+            w: -0
+          c2:
+            x: 0
+            y: 0
+            z: 1.3333334
+            w: -0
+          c3:
+            x: 0
+            y: 0
+            z: -0
+            w: 1
+        initRenderRotation:
+          value:
+            x: -0
+            y: -0
+            z: -0
+            w: 1
+        initRenderScale:
+          x: 0.75
+          y: 0.75
+          z: 0.75
+        originalMesh: {fileID: 0}
+    selectionData:
+      positions:
+      - x: 0.10047369
+        y: 2.1631715
+        z: 0.028695434
+      - x: 0.12055755
+        y: 2.085732
+        z: -0.019701168
+      - x: 0.12401049
+        y: 2.0031257
+        z: -0.04998313
+      - x: 0.11023366
+        y: 1.9196414
+        z: -0.07434215
+      - x: 0.09450792
+        y: 1.833189
+        z: -0.06873268
+      - x: -0.08445647
+        y: 2.1691833
+        z: 0.046644807
+      - x: -0.1081815
+        y: 2.099172
+        z: -0.009616628
+      - x: -0.11955755
+        y: 2.0178394
+        z: -0.055739626
+      - x: -0.11131047
+        y: 1.9275987
+        z: -0.078936726
+      - x: -0.10849337
+        y: 1.8493856
+        z: -0.08288093
+      attributes:
+      - Value: 1
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 1
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      - Value: 2
+      maxConnectionDistance: 0.09418997
+      userEdit: 0
+    preBuildData:
+      enabled: 0
+      buildId: 8a644aec
+      preBuildScriptableObject: {fileID: 0}
+      uniquePreBuildData:
+        version: 0
+        buildResult:
+          result: 0
+          warning: 0
+        renderSetupDataList: []
+        proxyMesh:
+          transformData:
+            transformArray: []
+        renderMeshList: []
+  gizmoSerializeData:
+    always: 0
+    clothDebugSettings:
+      enable: 1
+      ztest: 0
+      position: 1
+      axis: 0
+      shape: 1
+      baseLine: 0
+      depth: 0
+      collider: 1
+      animatedPosition: 0
+      animatedAxis: 0
+      animatedShape: 0
+      inertiaCenter: 1
+      customSkinningBone: 1
+  animationPoseRatioProperty: 0
+  gravityProperty: 0
+  dampingProperty: 0
+  worldInertiaProperty: 0
+  localInertiaProperty: 0
+  windInfluenceProperty: 0
+  blendWeightProperty: 0
 --- !u!1 &3013430008716782790
 GameObject:
   m_ObjectHideFlags: 0
@@ -2046,7 +3399,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6205148743197953472}
-  - component: {fileID: 1356318869531512202}
+  - component: {fileID: 7961076913307240587}
   m_Layer: 11
   m_Name: RIGMahiaLLeg2
   m_TagString: Untagged
@@ -2070,29 +3423,26 @@ Transform:
   - {fileID: 3472027684116917466}
   m_Father: {fileID: 516862454717555642}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &1356318869531512202
-CapsuleCollider:
+--- !u!114 &7961076913307240587
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3403784945718950641}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.08
-  m_Height: 0.67
-  m_Direction: 0
-  m_Center: {x: -0.18, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.3696576, y: -0.03106378, z: -0.008453548}
+  size: {x: 0.08377855, y: 0.08377855, z: 0.49694294}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &3448056407326184070
 GameObject:
   m_ObjectHideFlags: 0
@@ -2148,6 +3498,8 @@ Transform:
   - {fileID: 4486814332861962283}
   - {fileID: 4384077678458411990}
   - {fileID: 1143290577269000970}
+  - {fileID: 1360465889679797040}
+  - {fileID: 334341650628569453}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &474556175673503717
@@ -2162,7 +3514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1491011233
+  GlobalObjectIdHash: 3901262420
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -2462,7 +3814,9 @@ MonoBehaviour:
     - {fileID: 1321807063599939360}
     - {fileID: 5283075921309849506}
     - {fileID: 8409890666454974778}
+    drakkarTrails: []
   - trailRenderers: []
+    drakkarTrails: []
 --- !u!114 &6531188162290506021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2777,7 +4131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7683381691549117821}
-  - component: {fileID: 2099599819921442458}
+  - component: {fileID: 8385038275181205445}
   m_Layer: 11
   m_Name: RIGMahiaLArm1
   m_TagString: Untagged
@@ -2801,29 +4155,26 @@ Transform:
   - {fileID: 728462863258239570}
   m_Father: {fileID: 3320233044094745322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2099599819921442458
-CapsuleCollider:
+--- !u!114 &8385038275181205445
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4454562425203140066}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.06
-  m_Height: 0.35
-  m_Direction: 0
-  m_Center: {x: -0.16, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.1666224, y: -0.0019575208, z: -0.0016595125}
+  size: {x: 0.05, y: 0.05, z: 0.21354547}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &4512122811536877375
 GameObject:
   m_ObjectHideFlags: 0
@@ -2833,6 +4184,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 803063581356720600}
+  - component: {fileID: 1529990568526808305}
   m_Layer: 7
   m_Name: RIGMahiaNeck2
   m_TagString: Untagged
@@ -2856,6 +4208,26 @@ Transform:
   - {fileID: 3183909280930176003}
   m_Father: {fileID: 2439757843355715798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1529990568526808305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4512122811536877375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.03, y: 0.01, z: 0}
+  size: {x: 0.06, y: 0.06, z: 0.12}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &4540544437713750033
 GameObject:
   m_ObjectHideFlags: 0
@@ -3027,6 +4399,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3183909280930176003}
+  - component: {fileID: 1473083892635956721}
   m_Layer: 7
   m_Name: RIGMahiaHead
   m_TagString: Untagged
@@ -3055,6 +4428,22 @@ Transform:
   - {fileID: 4251013227990297883}
   m_Father: {fileID: 803063581356720600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1473083892635956721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5061667057932259064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2b68b2c7953ebb479b78627f19a6ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaSphereCollider
+  center: {x: -0.027704738, y: -0.0035769641, z: -0.007977501}
+  size: {x: 0.11784498, y: 0, z: 0}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
 --- !u!1 &5088641157201274512
 GameObject:
   m_ObjectHideFlags: 0
@@ -3635,7 +5024,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3873690999202632518}
-  - component: {fileID: 2647981437997666101}
+  - component: {fileID: 2186967826054074742}
   m_Layer: 11
   m_Name: RIGMahiaRLeg2
   m_TagString: Untagged
@@ -3659,29 +5048,26 @@ Transform:
   - {fileID: 939747468460365220}
   m_Father: {fileID: 4620147078737463234}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2647981437997666101
-CapsuleCollider:
+--- !u!114 &2186967826054074742
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5812933375842531163}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.08
-  m_Height: 0.67
-  m_Direction: 0
-  m_Center: {x: -0.18, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.3264991, y: -0.03223274, z: 0.011281274}
+  size: {x: 0.08185091, y: 0.08185091, z: 0.40004224}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &5994961675628180604
 GameObject:
   m_ObjectHideFlags: 0
@@ -3713,6 +5099,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7222221607494415344}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6046470339710094296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4684032921396269676}
+  - component: {fileID: 7276455631628925780}
+  m_Layer: 0
+  m_Name: MagicaCollider_Hip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4684032921396269676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6046470339710094296}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.4545195, y: 0.5416752, z: 0.4545195, w: 0.5416752}
+  m_LocalPosition: {x: 0.039873518, y: -0.13839571, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3802285455323297024}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7276455631628925780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6046470339710094296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: 0, y: 0, z: 0}
+  size: {x: 0.120000005, y: 0.120000005, z: 0.4}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &6136389200391132142
 GameObject:
   m_ObjectHideFlags: 0
@@ -3971,6 +5409,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3802285455323297024}
+  - component: {fileID: 5792698073551481320}
   m_Layer: 7
   m_Name: RIGMahiaPelvis
   m_TagString: Untagged
@@ -3994,8 +5433,29 @@ Transform:
   - {fileID: 516862454717555642}
   - {fileID: 4620147078737463234}
   - {fileID: 5132196953627558366}
+  - {fileID: 4684032921396269676}
   m_Father: {fileID: 3364133133294604896}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5792698073551481320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6276541791386334888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: 0.026873276, y: 0.0022244602, z: -0.014102519}
+  size: {x: 0.1433465, y: 0.1433465, z: 0.12928912}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 2
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &6306208919410510235
 GameObject:
   m_ObjectHideFlags: 0
@@ -4160,7 +5620,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3803821443327885532}
-  - component: {fileID: 6175590418277193520}
+  - component: {fileID: 5118638183358176761}
   m_Layer: 11
   m_Name: RIGMahiaSpineChest
   m_TagString: Untagged
@@ -4184,29 +5644,26 @@ Transform:
   - {fileID: 7167434664808846035}
   m_Father: {fileID: 8033780097755897083}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &6175590418277193520
-CapsuleCollider:
+--- !u!114 &5118638183358176761
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6327443414134761028}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.06
-  m_Height: 0.28
-  m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.078897715, y: 0.01842475, z: 0.00020706654}
+  size: {x: 0.15182868, y: 0.15182868, z: 0.07611689}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 2
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &6510259864954812636
 GameObject:
   m_ObjectHideFlags: 0
@@ -4370,7 +5827,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5132196953627558366}
-  - component: {fileID: 6537036263878600309}
+  - component: {fileID: 3071944438697599375}
   m_Layer: 11
   m_Name: RIGMahiaSpineBelly
   m_TagString: Untagged
@@ -4394,29 +5851,26 @@ Transform:
   - {fileID: 8033780097755897083}
   m_Father: {fileID: 3802285455323297024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &6537036263878600309
-CapsuleCollider:
+--- !u!114 &3071944438697599375
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6810239064918926510}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.11
-  m_Height: 0.35
-  m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.108273454, y: 0.0035241172, z: -0.0037781596}
+  size: {x: 0.11526467, y: 0.11526467, z: 0.08772275}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 2
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &6986594064174975202
 GameObject:
   m_ObjectHideFlags: 0
@@ -4461,7 +5915,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6467010527595146751}
-  - component: {fileID: 4122870333024567482}
+  - component: {fileID: 4033251395819413391}
   m_Layer: 11
   m_Name: RIGMahiaRArm1
   m_TagString: Untagged
@@ -4485,29 +5939,26 @@ Transform:
   - {fileID: 8635064844703485737}
   m_Father: {fileID: 2445859073720488796}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &4122870333024567482
-CapsuleCollider:
+--- !u!114 &4033251395819413391
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7007059774800030455}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.06
-  m_Height: 0.35
-  m_Direction: 0
-  m_Center: {x: -0.17, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.12726486, y: -0.0019801892, z: 0.0026177987}
+  size: {x: 0.05, y: 0.05, z: 0.2323812}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &7213116121595737884
 GameObject:
   m_ObjectHideFlags: 0
@@ -4549,7 +6000,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8033780097755897083}
-  - component: {fileID: 2583819081521298515}
+  - component: {fileID: 4402589123536648015}
   m_Layer: 11
   m_Name: RIGMahiaSpineAbs
   m_TagString: Untagged
@@ -4573,29 +6024,26 @@ Transform:
   - {fileID: 3803821443327885532}
   m_Father: {fileID: 5132196953627558366}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2583819081521298515
-CapsuleCollider:
+--- !u!114 &4402589123536648015
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7398556802580760524}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.06
-  m_Height: 0.25
-  m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.090863556, y: 0.012006149, z: -0.0030975938}
+  size: {x: 0.104191646, y: 0.104191646, z: 0.09398791}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 2
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &7487767882507120253
 GameObject:
   m_ObjectHideFlags: 0
@@ -4854,7 +6302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 516862454717555642}
-  - component: {fileID: 4077305419916675003}
+  - component: {fileID: 5686940384081293701}
   m_Layer: 11
   m_Name: RIGMahiaLLeg1
   m_TagString: Untagged
@@ -4878,29 +6326,26 @@ Transform:
   - {fileID: 6205148743197953472}
   m_Father: {fileID: 3802285455323297024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &4077305419916675003
-CapsuleCollider:
+--- !u!114 &5686940384081293701
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7690519982526709860}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.08
-  m_Height: 0.67
-  m_Direction: 0
-  m_Center: {x: -0.18, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: -0.2608082, y: 0.017808795, z: 0.017042242}
+  size: {x: 0.11261491, y: 0.11261491, z: 0.51334333}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &7703392100916293305
 GameObject:
   m_ObjectHideFlags: 0
@@ -5217,6 +6662,58 @@ Transform:
   - {fileID: 53221862334895680}
   m_Father: {fileID: 5618798578539696024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8544986257986060321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1488794603126770212}
+  - component: {fileID: 8048609222562691374}
+  m_Layer: 0
+  m_Name: MagicaCollider_ShoulderL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1488794603126770212
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8544986257986060321}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.2896295, y: -0.11594845, z: -0.2309659, w: 0.92158854}
+  m_LocalPosition: {x: -0.15209663, y: 0.025657898, z: -0.061187617}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3320233044094745322}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8048609222562691374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8544986257986060321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: 0, y: 0, z: 0}
+  size: {x: 0.1, y: 0.1, z: 0.2933}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 0
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &8820101314054005681
 GameObject:
   m_ObjectHideFlags: 0
@@ -5280,6 +6777,7 @@ Transform:
   - {fileID: 7448024841172517093}
   - {fileID: 166332251157331026}
   - {fileID: 6467010527595146751}
+  - {fileID: 4955822453978357436}
   m_Father: {fileID: 7167434664808846035}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8979745306616831464
@@ -5291,7 +6789,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7167434664808846035}
-  - component: {fileID: 6190196600254146443}
+  - component: {fileID: 2929169224799205815}
   m_Layer: 11
   m_Name: RIGMahiaHub002
   m_TagString: Untagged
@@ -5317,29 +6815,26 @@ Transform:
   - {fileID: 2445859073720488796}
   m_Father: {fileID: 3803821443327885532}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &6190196600254146443
-CapsuleCollider:
+--- !u!114 &2929169224799205815
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8979745306616831464}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.06
-  m_Height: 0.45
-  m_Direction: 2
-  m_Center: {x: 0, y: 0.06, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5338a96461264fb9a1132c8509672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MagicaClothV2::MagicaCloth2.MagicaCapsuleCollider
+  center: {x: 0, y: 0.01, z: 0.002}
+  size: {x: 0.085, y: 0.085, z: 0.22500001}
+  symmetryMode: 0
+  symmetryTarget: {fileID: 0}
+  direction: 2
+  reverseDirection: 0
+  radiusSeparation: 0
+  alignedOnCenter: 1
 --- !u!1 &9131991600937053298
 GameObject:
   m_ObjectHideFlags: 0

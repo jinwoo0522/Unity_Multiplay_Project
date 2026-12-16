@@ -10,6 +10,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     private InputCommand _input = new();
     private Camera _mainCamera;
     private bool _isControlsBlocked;
+    private const float fMaxMoveInput = 1f;
 
     private readonly NetworkVariable<Vector3> _aimDir =
         new(Vector3.forward, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
@@ -19,7 +20,8 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
         new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     private CinemachineInputAxisController _cameraInput;
 
-    public Vector3 AimDir => _aimDir.Value;
+    // 오너가 쓰는 값이라 서버가 받기 전에 검증할 수 없다 — 읽는 시점에 유한성 검사·정규화한다
+    public Vector3 AimDir => SanitizeAimDir(_aimDir.Value);
     public Vector2 MoveInput => IsMoveBlocked ? Vector2.zero : _input.MoveDir;
     public bool isSprint => !IsMoveBlocked && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
     public ushort inputState => IsPreparing ? (ushort)0
@@ -238,6 +240,24 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
         }
 
         _input = command;
+        _input.MoveDir = SanitizeMoveDir(command.MoveDir);
+    }
+
+    // 이동량이 MoveDir × 속도라 벡터 길이가 곧 속도 배율이 된다 — 길이를 입력 장치 최대값 이하로 자른다
+    private static Vector2 SanitizeMoveDir(Vector2 vMoveDir)
+    {
+        if (float.IsFinite(vMoveDir.x) == false || float.IsFinite(vMoveDir.y) == false)
+            return Vector2.zero;
+
+        return Vector2.ClampMagnitude(vMoveDir, fMaxMoveInput);
+    }
+
+    private Vector3 SanitizeAimDir(Vector3 vAimDir)
+    {
+        bool isFinite = float.IsFinite(vAimDir.x) && float.IsFinite(vAimDir.y) && float.IsFinite(vAimDir.z);
+        Vector3 vNormalized = isFinite ? vAimDir.normalized : Vector3.zero;
+
+        return vNormalized == Vector3.zero ? transform.forward : vNormalized;
     }
 
 

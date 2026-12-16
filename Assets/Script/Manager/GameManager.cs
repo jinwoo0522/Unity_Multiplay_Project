@@ -10,9 +10,13 @@ public class GameManager : MonoBehaviour
     private CinemachineCamera PlayerCinemachine;
     private Camera PlayerCamera;
     [SerializeField] private GameData _gameData;
+    [SerializeField] private SoundData _soundData;
 
     public GameData GameData => _gameData;
     public SessionManager sessionManager {get; private set;}
+    public SoundManager soundManager {get; private set;}
+    // 게임 씬의 SoundNetwork가 스폰·디스폰될 때 등록·해제한다
+    public SoundNetwork soundNetwork {get; private set;}
 
     public CameraManager cameraManager {get; private set;}
     public ObjectPoolManager objectPoolManager {get; private set;}
@@ -41,6 +45,7 @@ public class GameManager : MonoBehaviour
             instance = this;
             sessionManager = new SessionManager(_gameData);
             cameraManager = new CameraManager();
+            soundManager = new SoundManager(_soundData, this);
             DontDestroyOnLoad(gameObject);
         }
         // 인스턴스가 이미 할당돼있다면(2개 이상이라면) 파괴합니다.
@@ -55,7 +60,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         if(objectPoolManager == null)
-            objectPoolManager = new ObjectPoolManager(20 , 100);
+            objectPoolManager = new ObjectPoolManager(_gameData.PoolPrefabTable, 20 , 100);
 
         if(skillFactory == null)
             skillFactory = new SkillFactory();
@@ -70,6 +75,11 @@ public class GameManager : MonoBehaviour
             entityRegistry = new EntityRegistry();
 
         debugManager.Check();
+    }
+
+    public void RegisterSoundNetwork(SoundNetwork network)
+    {
+        soundNetwork = network;
     }
 
     public void DebugMessage<T>(string message)

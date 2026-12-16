@@ -3,6 +3,7 @@ public class ManaRegenerator
 {
     private readonly Stat _stat;
     private readonly float _manaPerSecond;
+    private readonly StatStepTimer _stepTimer = new();
 
     public ManaRegenerator(Stat stat, float manaPerSecond)
     {
@@ -17,6 +18,8 @@ public class ManaRegenerator
 
         if(currentMana >= maxMana) return;
 
-        _stat.RecoverMana(_manaPerSecond * deltaTime, false);
+        if (_stepTimer.Tick(deltaTime, out float fStepTime) == false) return;
+
+        _stat.RecoverMana(_manaPerSecond * fStepTime, false);
     }
 }

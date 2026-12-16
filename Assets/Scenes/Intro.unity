@@ -208,6 +208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _gameData: {fileID: 11400000, guid: 96a079f68e08e9443a0779cdfd8e2c70, type: 2}
+  _soundData: {fileID: 11400000, guid: 107f7fdfb3824df40a041bcc914f53b0, type: 2}
 --- !u!1 &2300894466997794053
 GameObject:
   m_ObjectHideFlags: 0

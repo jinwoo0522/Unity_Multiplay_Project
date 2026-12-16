@@ -74,6 +74,8 @@ public class Stat : NetworkBehaviour
         StatChanged?.Invoke((STAT_TAG)e.Index);
     }
 
+    private bool IsDead => Get_Stat(STAT_TAG.HP) <= 0f;
+
     public float Get_Stat(STAT_TAG tag)
     {
         return StatList[(int)tag];
@@ -106,9 +108,10 @@ public class Stat : NetworkBehaviour
         return fAppliedDamage;
     }
 
+    // 죽은 뒤 회복이 들어오면 시체가 되살아나 킬·데스가 다시 집계된다 — HP가 0이면 회복하지 않는다
     public float Heal(float fAmount)
     {
-        if (IsServer == false || fAmount <= 0f) return 0f;
+        if (IsServer == false || fAmount <= 0f || IsDead) return 0f;
 
         float fCurrentHp = Get_Stat(STAT_TAG.HP);
         float fAppliedHeal = Mathf.Min(fAmount, Get_Stat(STAT_TAG.MAX_HP) - fCurrentHp);
@@ -123,7 +126,7 @@ public class Stat : NetworkBehaviour
 
     public float RecoverMana(float fAmount, bool isTextVisible = true)
     {
-        if (IsServer == false || fAmount <= 0f) return 0f;
+        if (IsServer == false || fAmount <= 0f || IsDead) return 0f;
 
         float fCurrentMana = Get_Stat(STAT_TAG.MP);
         float fRecoveredMana = Mathf.Min(fAmount, Get_Stat(STAT_TAG.MAX_MP) - fCurrentMana);

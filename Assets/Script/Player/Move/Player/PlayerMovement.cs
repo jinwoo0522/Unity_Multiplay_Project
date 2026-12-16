@@ -12,6 +12,9 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
     private CharacterController               _cct;
     private Animator                          _animator;
     private Stat                              _stat;
+    private CrowdController                   _crowdController;
+    private IDamagable                        _damagable;
+    private Coroutine                         _dashRoutine;
     private Vector3                           _vCharacterPushDirection;
 
 
@@ -24,6 +27,8 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
         _cct         = GetComponent<CharacterController>();
         _animator    = GetComponent<Animator>();
         _stat       = GetComponent<Stat>();
+        _crowdController = GetComponent<CrowdController>();
+        _damagable  = GetComponent<IDamagable>();
 
         if(IsOwner == false)
             return;
@@ -89,14 +94,22 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
     // 앞방향으로 순간 전진 — fDashSpeed 속도로 fDashDistance 거리만큼 이동
     public void Dash(float fDashSpeed, float fDashDistance)
     {
-        StartCoroutine(DashRoutine(fDashSpeed, fDashDistance));
+        if (_dashRoutine != null)
+            StopCoroutine(_dashRoutine);
+
+        _dashRoutine = StartCoroutine(DashRoutine(fDashSpeed, fDashDistance));
     }
+
+    // 빙결·에어본·사망은 상태머신과 별개로 걸리므로 대시가 직접 확인해 멈춘다
+    private bool IsDashBlocked => _damagable._isDead
+        || _crowdController.IsApply(CrowdController.CC_TAG.FREEZE)
+        || _crowdController.IsApply(CrowdController.CC_TAG.AIRBORNE);
 
     private IEnumerator DashRoutine(float fDashSpeed, float fDashDistance)
     {
         float fMoved = 0f;
 
-        while (fMoved < fDashDistance)
+        while (fMoved < fDashDistance && IsDashBlocked == false)
         {
             float fStep = fDashSpeed * Time.deltaTime;
             // 이번 프레임 이동량이 남은 거리를 넘지 않도록 보정
@@ -107,6 +120,8 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
 
             yield return null;
         }
+
+        _dashRoutine = null;
     }
 
     private void OnAnimatorMove()

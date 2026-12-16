@@ -5,6 +5,7 @@ public class RecoveryModule : ISkillModule
 {
     private Skill _skill;
     private Stat _stat;
+    private readonly StatStepTimer _stepTimer = new();
 
     public void Bind(Skill skill)
     {
@@ -14,13 +15,16 @@ public class RecoveryModule : ISkillModule
     public void Enter()
     {
         _stat = _skill.Owner.GetComponent<Stat>();
+        _stepTimer.Reset();
     }
 
     public void ServerTick(float fTimeDelta)
     {
         _skill.transform.position = _skill.Owner.transform.position;
 
-        float fHealAmount = _skill.Data.fHealAmountPerSecond * fTimeDelta;
+        if (_stepTimer.Tick(fTimeDelta, out float fStepTime) == false) return;
+
+        float fHealAmount = _skill.Data.fHealAmountPerSecond * fStepTime;
         _stat.Heal(fHealAmount);
     }
 }
