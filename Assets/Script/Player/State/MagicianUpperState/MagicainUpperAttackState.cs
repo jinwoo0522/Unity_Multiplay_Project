@@ -45,8 +45,8 @@ public class MagicainUpperAttackState : EntityState
 
     void FireElectric()
     {
-        // 조준 방향은 입력이 서버로 동기화 — 카메라를 직접 읽지 않고 소비만 한다 (상하 포함)
-        Vector3 vDir = _player._input.AimDir;
+        // 조준점은 입력이 서버로 동기화 — 발사 위치에서 조준점으로 향하게 해 숄더 카메라 시차를 보정한다
+        Vector3 vDir = _player._input.GetAimDirFrom(_shootPos.position);
 
         _player._skillCaster.TryCast(
             NetworkObjectType.ELECTRONIC_SKILL, _shootPos.position, vDir);

@@ -800,6 +800,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   ShowTopMostFoldoutHeaderGroup: 1
   canvas: {fileID: 4073698129115108413}
+  _fHitShakeForce: 0.5
+  _fHitShakeDuration: 0.2
 --- !u!114 &1088455814805586593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -840,6 +842,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Input
   ShowTopMostFoldoutHeaderGroup: 1
+  _aimMask:
+    serializedVersion: 2
+    m_Bits: 961
 --- !u!114 &3986771494508981848
 MonoBehaviour:
   m_ObjectHideFlags: 0

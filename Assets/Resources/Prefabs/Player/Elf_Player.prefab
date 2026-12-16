@@ -3514,7 +3514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3901262420
+  GlobalObjectIdHash: 1491011233
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -3710,6 +3710,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   ShowTopMostFoldoutHeaderGroup: 1
   canvas: {fileID: 326980205101692998}
+  _fHitShakeForce: 0.5
+  _fHitShakeDuration: 0.2
 --- !u!114 &67922901575824775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3739,6 +3741,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Input
   ShowTopMostFoldoutHeaderGroup: 1
+  _aimMask:
+    serializedVersion: 2
+    m_Bits: 961
 --- !u!114 &1870520348488181551
 MonoBehaviour:
   m_ObjectHideFlags: 0

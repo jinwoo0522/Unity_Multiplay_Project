@@ -60,7 +60,8 @@ public class MagicianMouseSkillState : EntityState
     // 카메라 포워드 방향으로 그라운드 레이를 다시 쏘아 첫 히트 지점에 Storm 시전
     void CastStorm()
     {
-        if (Physics.Raycast(_headPos.position, _input.AimDir, out RaycastHit hit, _fMaxRayDistance, _groundMask) == false)
+        Vector3 vHeadPos = _headPos.position;
+        if (Physics.Raycast(vHeadPos, _input.GetAimDirFrom(vHeadPos), out RaycastHit hit, _fMaxRayDistance, _groundMask) == false)
             return;
 
         Vector3 vSkillPos = new Vector3(0f , _fSkillHeight , 0f) + hit.point;

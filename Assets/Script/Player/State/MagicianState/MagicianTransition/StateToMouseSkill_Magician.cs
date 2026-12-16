@@ -38,10 +38,12 @@ public class StateToMouseSkill_Magician : ITransition
             return false;
         }
 
-        bool isHit = Physics.Raycast(_headPos.position, _input.AimDir, out RaycastHit hit, fMaxRayDistance, _groundMask);
+        Vector3 vHeadPos = _headPos.position;
+        Vector3 vAimDir = _input.GetAimDirFrom(vHeadPos);
+        bool isHit = Physics.Raycast(vHeadPos, vAimDir, out RaycastHit hit, fMaxRayDistance, _groundMask);
 
             // [디버그] Scene 뷰 + Gizmos 켠 상태에서 Host 실행 시 조준선이 보임 (노란선=전체, 빨간선=히트)
-        Debug.DrawRay(_headPos.position, _input.AimDir * fMaxRayDistance, Color.yellow);
+        Debug.DrawRay(vHeadPos, vAimDir * fMaxRayDistance, Color.yellow);
         if (isHit)
             Debug.DrawLine(_headPos.position, hit.point, Color.red);
 

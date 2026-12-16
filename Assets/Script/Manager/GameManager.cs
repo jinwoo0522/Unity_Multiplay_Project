@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
         {
             instance = this;
             sessionManager = new SessionManager(_gameData);
-            cameraManager = new CameraManager();
+            cameraManager = new CameraManager(this);
             soundManager = new SoundManager(_soundData, this);
             DontDestroyOnLoad(gameObject);
         }
