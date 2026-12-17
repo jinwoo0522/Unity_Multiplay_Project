@@ -14,22 +14,33 @@ public class ScoreManager
     private readonly Dictionary<ulong, ScoreData> _scores = new();
 
     // 스폰 시 1회 호출 — 이름은 내부에서 생성하므로 호출부는 이름 불필요
-    public void AddPlayer(ulong clientId)
+    public void AddPlayer(ulong clientId) => AddPlayer(clientId, PlayerNameStorage.Fallback(clientId));
+
+    // 디버그 씬 더미처럼 접속 클라이언트가 아닌 항목은 이름을 직접 넘긴다
+    public void AddPlayer(ulong clientId, string name)
     {
         if (_scores.ContainsKey(clientId)) return;
         _scores[clientId] = new ScoreData
         {
             clientId = clientId,
-            name     = $"client : {clientId}"
+            name     = name
         };
         Changed?.Invoke(clientId);
     }
 
-    public void AddDamage(ulong attackerId, float amount)
+    // 오너가 보낸 이름을 서버가 검증한 뒤 반영 — 점수판·킬로그가 이 이름을 쓴다
+    public void SetName(ulong clientId, string name)
     {
-        if (!_scores.TryGetValue(attackerId, out ScoreData data)) return;
-        data.damageDealt += amount;
-        Changed?.Invoke(attackerId);
+        if (!_scores.TryGetValue(clientId, out ScoreData data)) return;
+        data.name = name;
+        Changed?.Invoke(clientId);
+    }
+
+    public void AddRoundWin(ulong clientId)
+    {
+        if (!_scores.TryGetValue(clientId, out ScoreData data)) return;
+        data.roundWins++;
+        Changed?.Invoke(clientId);
     }
 
     // killerId == victimId(자해) 시 킬 미집계, 데스는 정상 집계

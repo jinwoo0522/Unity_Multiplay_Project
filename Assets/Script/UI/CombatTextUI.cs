@@ -18,6 +18,7 @@ public class CombatTextUI : MonoBehaviour
     [SerializeField] private Color _airborneColor = new Color(0.75f, 0.45f, 1f);
     [SerializeField] private Color _healColor = new Color(0.35f, 1f, 0.45f);
     [SerializeField] private Color _manaColor = new Color(0.25f, 0.55f, 1f);
+    [SerializeField] private HitMarker _hitMarker;
 
     private RectTransform _canvasRect;
     private Camera _camera;
@@ -35,6 +36,10 @@ public class CombatTextUI : MonoBehaviour
 
     public void Show(TextType type, float fAmount, Vector3 vWorldPosition)
     {
+        // 맞은 위치가 화면 밖이어도 히트마커는 보여야 하므로 위치 계산보다 먼저 재생한다
+        if (type == TextType.DAMAGE)
+            _hitMarker.Play();
+
         if (_camera == null)
             _camera = Camera.main;
 

@@ -5,5 +5,5 @@ public class ScoreData
     public string name;
     public int    kills;
     public int    deaths;
-    public float  damageDealt;
+    public int    roundWins;
 }

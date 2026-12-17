@@ -19,9 +19,12 @@ public class RoundManager : NetworkBehaviour
     public RoundPhase Phase => _phase.Value;
     public int RoundNumber => _roundNumber.Value;
     public int PlayerCount => _playerCount.Value;
+    public int SurvivorCount => _survivorCount.Value;
     public double PhaseEndTime => _phaseEndTime.Value;
     public string Announcement => _announcement.Value.ToString();
     public bool IsCombatActive => IsSpawned && _phase.Value == RoundPhase.PLAYING;
+    public int LeaderPoints => _leaderPoints.Value;
+    public int WinningPoints => _roundData.WinningPoints;
 
     internal bool CanStartRound => _isInitialLoadComplete &&
         _readyClients.Count >= GameManager.Instance.GameData.MinimumMatchPlayers;
@@ -33,8 +36,10 @@ public class RoundManager : NetworkBehaviour
     private readonly NetworkVariable<RoundPhase> _phase = new();
     private readonly NetworkVariable<int> _roundNumber = new(1);
     private readonly NetworkVariable<int> _playerCount = new();
+    private readonly NetworkVariable<int> _survivorCount = new();
     private readonly NetworkVariable<double> _phaseEndTime = new();
     private readonly NetworkVariable<FixedString512Bytes> _announcement = new();
+    private readonly NetworkVariable<int> _leaderPoints = new();   // 선두 플레이어 승점 — 점수판 "우승까지 N승" 표시용
     private readonly Dictionary<ulong, int> _roundPoints = new();
     private readonly HashSet<ulong> _readyClients = new();
     private readonly HashSet<ulong> _deadPlayers = new();
@@ -83,6 +88,7 @@ public class RoundManager : NetworkBehaviour
     {
         if (!IsServer || _phase.Value != RoundPhase.PLAYING || !_deadPlayers.Add(clientId)) return;
         _deathsThisFrame.Add(clientId);
+        RefreshSurvivorCount();
     }
 
     public void ReturnToSpawn(Player player)
@@ -124,6 +130,7 @@ public class RoundManager : NetworkBehaviour
 
         _deadPlayers.Clear();
         _deathsThisFrame.Clear();
+        RefreshSurvivorCount();
         _announcement.Value = default;
         _phaseEndTime.Value = NetworkManager.ServerTime.Time + _roundData.PreparationSeconds;
     }
@@ -142,6 +149,11 @@ public class RoundManager : NetworkBehaviour
     {
         return NetworkManager.ConnectedClientsIds
             .Where(clientId => !_deadPlayers.Contains(clientId)).ToList();
+    }
+
+    private void RefreshSurvivorCount()
+    {
+        _survivorCount.Value = GetSurvivors().Count;
     }
 
     internal bool TryGetRoundWinners(double dServerTime, out List<ulong> winners)
@@ -245,6 +257,7 @@ public class RoundManager : NetworkBehaviour
         _deadPlayers.Remove(clientId);
         _deathsThisFrame.Remove(clientId);
         _playerCount.Value = NetworkManager.ConnectedClientsList.Count;
+        RefreshSurvivorCount();
 
         if (_playerCount.Value == 1 && _hasStartedWithMultiplePlayers)
         {
@@ -277,7 +290,9 @@ public class RoundManager : NetworkBehaviour
             {
                 _roundPoints.TryGetValue(clientId, out int iPoints);
                 _roundPoints[clientId] = iPoints + 1;
+                GameManager.Instance.scoreManager.AddRoundWin(clientId);
             }
+            _leaderPoints.Value = _roundPoints.Values.Max();
 
             List<ulong> gameWinners = winners
                 .Where(clientId => _roundPoints[clientId] >= _roundData.WinningPoints).ToList();
@@ -307,6 +322,6 @@ public class RoundManager : NetworkBehaviour
 
     private static string PlayerNames(List<ulong> clientIds)
     {
-        return string.Join(", ", clientIds.Select(clientId => $"client : {clientId}"));
+        return string.Join(", ", clientIds.Select(clientId => GameManager.Instance.scoreManager.GetScore(clientId).name));
     }
 }

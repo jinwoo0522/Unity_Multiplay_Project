@@ -22,7 +22,11 @@ public class Scoreboard : NetworkBehaviour
         _scoreList = new NetworkList<ScoreEntry>();
 
         _scoreboardAction = new InputAction("Scoreboard", InputActionType.Button, "<Keyboard>/tab");
-        _scoreboardAction.performed += _ => _panel.SetActive(true);  // Tab 누름
+        _scoreboardAction.performed += _ =>                           // Tab 누름
+        {
+            RefreshFaces();
+            _panel.SetActive(true);
+        };
         _scoreboardAction.canceled  += _ => _panel.SetActive(false); // Tab 뗌
     }
 
@@ -67,7 +71,7 @@ public class Scoreboard : NetworkBehaviour
             name        = data.name,
             kills       = data.kills,
             deaths      = data.deaths,
-            damageDealt = data.damageDealt
+            roundWins   = data.roundWins
         };
 
         for (int i = 0; i < _scoreList.Count; i++)
@@ -101,7 +105,7 @@ public class Scoreboard : NetworkBehaviour
             ui = Instantiate(_entryPrefab, _entryContainer);
             _entryInstances[entry.clientId] = ui;
         }
-        ui.SetData(entry.name.ToString(), entry.kills, entry.deaths, entry.damageDealt);
+        ui.SetData(entry.name.ToString(), entry.kills, entry.deaths, entry.roundWins);
     }
 
     // 킬 내림차순으로 sibling index만 재배치 — Update 금지, 킬 변동 시에만 호출
@@ -111,6 +115,23 @@ public class Scoreboard : NetworkBehaviour
         sorted.Sort((a, b) => b.Kills.CompareTo(a.Kills));
         for (int i = 0; i < sorted.Count; i++)
             sorted[i].transform.SetSiblingIndex(i);
+    }
+
+    // Tab 누를 때만 호출 — 클라는 타인 플레이어 조회 API를 못 쓰므로 복제된 스폰 목록에서 소유자별 캐릭터 데이터 수집
+    private void RefreshFaces()
+    {
+        Dictionary<ulong, Player_Data> characters = new();
+        foreach (NetworkObject obj in NetworkManager.SpawnManager.SpawnedObjectsList)
+        {
+            if (obj.IsPlayerObject)
+                characters[obj.OwnerClientId] = (Player_Data)obj.GetComponent<Stat>()._data;
+        }
+
+        foreach (var (clientId, ui) in _entryInstances)
+        {
+            characters.TryGetValue(clientId, out Player_Data data);
+            ui.SetFace(data);
+        }
     }
 
     public override void OnDestroy()

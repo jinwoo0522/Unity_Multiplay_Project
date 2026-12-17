@@ -31,9 +31,10 @@ public class PlayerSpawner : NetworkBehaviour
 
             int iCharacter = _iForcedCharacterIndex >= 0 ? _iForcedCharacterIndex : Random.Range(0, _playerPrefabs.Length);
             GameObject player = Instantiate(_playerPrefabs[iCharacter], spawnPoint.position, spawnPoint.rotation);
+            // 호스트 자신의 이름 ServerRpc는 스폰 도중 바로 실행될 수 있어 점수 항목을 먼저 만든다
+            GameManager.Instance.scoreManager.AddPlayer(clientId);
             player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
             _occupiedPoints.Add(clientId, iSpawnPoint);
-            GameManager.Instance.scoreManager.AddPlayer(clientId);
         }
     }
 

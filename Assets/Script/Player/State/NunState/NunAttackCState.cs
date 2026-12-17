@@ -18,7 +18,7 @@ public class NunAttackCState : NunAttackBaseState
     protected override float fDashSpeed => 14f;
     protected override float fDashDistance => 3.3f;
 
-    protected override float fKnockbackPower => 12f;   // 마무리 타격이라 1·2타보다 강하게
+    protected override float fKnockbackPower => 18f;   // 마무리 타격이라 1·2타보다 강하게
 
     // 마무리 내려베기 — 검이 정면을 지나는 시점(약 0.66초)에 이펙트의 베기 진행이 겹치도록 먼저 재생
     protected override float fSlashTime => 0.55f;

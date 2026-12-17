@@ -2,23 +2,29 @@ using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
-// 플레이어의 머리 위 UI, 사망 완료 신호, 오너 화면의 피격 쉐이크를 담당한다.
+// 플레이어의 머리 위 UI, 사망 완료 신호, 오너 화면의 피격 쉐이크·대쉬 연출을 담당한다.
 public class PlayerCamera : NetworkBehaviour
 {
     [SerializeField] private Canvas canvas;
     [SerializeField] private float _fHitShakeForce = 0.5f;
     [SerializeField] private float _fHitShakeDuration = 0.2f;
+    [SerializeField] private float _fDashShakeForce = 0.2f;
+    [SerializeField] private float _fDashEffectDuration = 0.6f;
 
     private SpectatorCamera _spectatorCamera;
+    private WorldHPPresenter _worldHpPresenter;
+    private Player _player;
     private Stat _stat;
     private float _fLastHp;
 
     public override void OnNetworkSpawn()
     {
-        WorldHPPresenter worldHpPresenter = canvas.GetComponent<WorldHPPresenter>();
-        worldHpPresenter.SetName($"client : {OwnerClientId}");
+        _worldHpPresenter = canvas.GetComponent<WorldHPPresenter>();
+        _player = GetComponent<Player>();
+        _worldHpPresenter.SetName(_player.DisplayName);
+        _player.DisplayNameChanged += _worldHpPresenter.SetName;
 
-        if(IsOwner == false) return;
+        if(DebugDummies.IsLocalControlled(NetworkObject) == false) return;
 
         _spectatorCamera = GameManager.Instance.cameraManager
             .Get_Cinemachine(CameraManager.CinemachineTag.PLAYER)
@@ -35,6 +41,8 @@ public class PlayerCamera : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        _player.DisplayNameChanged -= _worldHpPresenter.SetName;
+
         if(_stat == null) return;
 
         _stat.StatChanged -= OnStatChanged;
@@ -53,6 +61,29 @@ public class PlayerCamera : NetworkBehaviour
         _fLastHp = fHp;
     }
 
+    // 서버 전용 — 대쉬 상태가 호출하면 오너 화면에만 쉐이크·대쉬 볼륨·방사형 블러를 재생한다
+    // fStrength: 1이 스킬 대쉬 기준, 평타 전진처럼 약하게 줄 때 낮춘다
+    public void PlayDashEffect(float fStrength = 1f)
+    {
+        PlayDashEffect_ClientRpc(fStrength, new ClientRpcParams
+        {
+            Send = new ClientRpcSendParams
+            {
+                TargetClientIds = new[] { OwnerClientId },
+            },
+        });
+    }
+
+    [ClientRpc]
+    private void PlayDashEffect_ClientRpc(float fStrength, ClientRpcParams clientRpcParams = default)
+    {
+        if(IsOwner == false) return;
+
+        CameraManager cameraManager = GameManager.Instance.cameraManager;
+        cameraManager.Shake(_fDashShakeForce * fStrength, _fDashEffectDuration);
+        cameraManager.PulseDashScreen(_fDashEffectDuration, fStrength);
+    }
+
     public void BeginSpectatingAfterDissolve()
     {
         StartCoroutine(SpectateAfterDissolve());
@@ -67,7 +98,7 @@ public class PlayerCamera : NetworkBehaviour
     [ClientRpc]
     private void FinishDeath_ClientRpc()
     {
-        if(IsOwner == true)
+        if(DebugDummies.IsLocalControlled(NetworkObject) == true)
             _spectatorCamera.StartSpectating();
         gameObject.SetActive(false);
     }

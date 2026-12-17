@@ -15,7 +15,7 @@ public class MagicianMouseSkillState : EntityState
     private const float _fMaxRayDistance = 15f;   // 전환 조건과 동일한 사거리
     private const float _fSkillHeight = 3.5f;    // 레이 원점 눈높이 오프셋 (전환과 동일해야 함)
 
-    private const float _fSkillTime = 0.7f;
+    private const float _fSkillTime = 0.73f;   // Attack03 오른손 속도 최고점 — TODO: 애니메이션에 맞게 조정
 
     public MagicianMouseSkillState(Magician_Player player, LayerMask groundMask , Transform headPos)
     {
@@ -34,19 +34,19 @@ public class MagicianMouseSkillState : EntityState
         // 마우스 스킬 애니메이션이 끝까지 재생되면 IDLE로 복귀
         TransitionList.Add(new StateToIdle_Player(_aniController));
         StateEvents.Add((_fSkillTime, CastStorm));
-        StateEvents.Add((_fSkillTime + 0.1f, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand)));
+        StateEvents.Add((_fSkillTime + 0.1f, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand)));
     }
 
     public override void Enter()
     {
         _aniController._state.Value = (uint)MAGICIAN.StateType.MOUSE_SKILL;
-        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Left_Hand);     // 왼손 트레일 시작
+        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Right_Hand);     // 오른손 트레일 시작
         _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
     }
 
     public override void Exit()
     {
-        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
+        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand);
         _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 

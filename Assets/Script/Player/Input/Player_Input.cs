@@ -28,6 +28,8 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 
     // 오너가 쓰는 값이라 서버가 받기 전에 검증할 수 없다 — 읽는 시점에 유한성 검사·정규화한다
     public Vector3 AimDir => SanitizeAimDir(_aimDir.Value);
+    // 화면 중앙이 가리키는 월드 지점 — 오너가 쓰는 값이라 사용하는 쪽에서 거리 등을 검증한다
+    public Vector3 AimPoint => _aimPoint.Value;
     public Vector2 MoveInput => IsMoveBlocked ? Vector2.zero : _input.MoveDir;
     public bool isSprint => !IsMoveBlocked && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
     public ushort inputState => IsPreparing ? (ushort)0
@@ -51,7 +53,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 
     public override void OnNetworkSpawn()
     {
-        if(IsOwner == false) return;
+        if(DebugDummies.IsLocalControlled(NetworkObject) == false) return;
 
         _inputAction = GetComponent<PlayerInput>();
         _mainCamera = GameManager.Instance.cameraManager.Get_Camera(CameraManager.CameraTag.MAIN);
@@ -111,7 +113,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     // 조준 방향은 로컬 카메라(시네머신)에만 존재 → Owner가 서버로 동기화
     private void Update()
     {
-        if(IsOwner == false) return;
+        if(DebugDummies.IsLocalControlled(NetworkObject) == false) return;
 
         bool isPreparing = IsPreparing;
         if (_isControlsBlocked != isPreparing)
@@ -237,12 +239,17 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     }
 
     // 발사 위치에서 조준점으로 향하는 방향 — 조준점이 비정상이거나 조준 방향 뒤쪽이면 카메라 방향을 쓴다
-    public Vector3 GetAimDirFrom(Vector3 vOrigin)
+    // fMinDistance: 조준점이 이보다 가까우면 조준선을 따라 밀어내 방향이 급격히 꺾이지 않게 한다
+    public Vector3 GetAimDirFrom(Vector3 vOrigin, float fMinDistance = 0f)
     {
         Vector3 vAimDir = AimDir;
         Vector3 vAimPoint = _aimPoint.Value;
         bool isFinite = float.IsFinite(vAimPoint.x) && float.IsFinite(vAimPoint.y) && float.IsFinite(vAimPoint.z);
         if (isFinite == false) return vAimDir;
+
+        float fAlong = Vector3.Dot(vAimPoint - vOrigin, vAimDir);
+        if (fAlong < fMinDistance)
+            vAimPoint += vAimDir * (fMinDistance - fAlong);
 
         Vector3 vToPoint = vAimPoint - vOrigin;
         if (vToPoint.sqrMagnitude < 0.0001f || Vector3.Dot(vToPoint, vAimDir) <= 0f) return vAimDir;

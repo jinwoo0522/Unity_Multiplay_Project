@@ -34,3 +34,11 @@ MonoBehaviour:
     clipName: Freeze
   - key: 1024
     clipName: MouseSkill
+  - key: 2048
+    clipName: Attack1
+  - key: 4096
+    clipName: Attack2
+  - key: 8192
+    clipName: Attack3
+  - key: 16384
+    clipName: QSkill

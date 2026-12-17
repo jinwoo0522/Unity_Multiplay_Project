@@ -19,10 +19,16 @@ MonoBehaviour:
   fWalkSpeed: 2
   fRunSpeed: 4.5
   fRotateSpeed: 10
-  fGravity: -9.8
+  fGravity: -25
   fMaxMana: 100
   fManaRegen: 1
   fDissolveDuration: 3.5
   fJumpAmount: 3
   fJumpDelay: 0.1
-  _icon: {fileID: 21300000, guid: a5be6788121cd80408794c81fc755621, type: 3}
+  _icon: {fileID: 21300000, guid: 249ba29716906914ba69fa3ef0d5db70, type: 3}
+  _faceUV:
+    serializedVersion: 2
+    x: 0.36
+    y: 0.59
+    width: 0.28
+    height: 0.28
