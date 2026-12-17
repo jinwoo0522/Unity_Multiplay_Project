@@ -93,7 +93,8 @@ public class Stat : NetworkBehaviour
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // RoundManager가 없는 씬(디버그 씬)은 디버그 패널의 무적 토글을 따른다
         // 무적이어도 피격 반응·데미지 텍스트는 확인할 수 있도록 데미지 값은 그대로 돌려주고 HP만 깎지 않는다
-        if (RoundManager.Instance == null)
+        // 소환한 더미 플레이어는 처치 확인용이라 무적 토글과 관계없이 피해를 받는다
+        if (RoundManager.Instance == null && DebugDummies.IsDummy(NetworkObject) == false)
             isInvincible = isPlayer ? DebugCheats.IsPlayerInvincible : DebugCheats.IsMonsterInvincible;
 #endif
 

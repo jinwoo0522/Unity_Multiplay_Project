@@ -34,6 +34,13 @@ public abstract class NunAttackBaseState : EntityState
     protected virtual float fDashSpeed => 0f;
     protected virtual float fDashDistance => 0f;
 
+    // 근접 조준 보정 — 공격 시작 시 사거리 안의 적 중 조준 방향에 가장 가까운 대상을 바라보고 바로 앞까지만 전진한다
+    // 조준점이 대상에 닿아 있지 않아도 항상 걸린다
+    private const float fAimAssistRange = 4f;          // 보정이 걸리는 대상까지의 수평 거리
+    private const float fAimAssistStopDistance = 1f;   // 전진 후 대상 중심까지 남길 거리 — 판정 박스 안에 들어오도록
+    private const float fAimAssistMaxAngle = 90f;      // 조준 방향 기준 보정 허용 각도 — 등 뒤 대상으로는 돌지 않는다
+    private Transform _aimTarget;
+
     // 피격 대상 넉백 — 기본공격은 작은 넉백
     protected virtual float fKnockbackPower => 8f;
     protected const float fKnockbackDecay = 12f;
@@ -66,7 +73,7 @@ public abstract class NunAttackBaseState : EntityState
 
         // 애니메이션이 빨라진 만큼 전진도 같은 거리를 더 빠르게 이동
         if(fDashDistance > 0f)
-            StateEvents.Add((ToRealTime(fDashTime), () => _move.Dash(fDashSpeed * fAnimSpeed, fDashDistance)));
+            StateEvents.Add((ToRealTime(fDashTime), Dash));
 
         if(fSlashTime >= 0f)
             StateEvents.Add((ToRealTime(fSlashTime), () => _effector.PlayAttachedPoolEffect(
@@ -84,19 +91,79 @@ public abstract class NunAttackBaseState : EntityState
     {
         _aniController._state.Value = StateType;
         _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _aimTarget = FindAimTarget();
         if(fVoiceTime <= 0f)
             PlayVoice();
     }
 
     public override void Exit()
     {
-        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        // 피격 중이면 HIT이 스스로 IDLE로 돌아가도록 둔다 (같은 프레임 IDLE→HIT 재진입으로 HIT이 끝나지 않는 문제 방지)
+        if(_upperStateMachine.CurrentState == (uint)ENTITY.UpperStateType.EMPTY)
+            _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)
     {
         _move.Gravity();
-        _rotate.Rotate();
+
+        if(_aimTarget != null)
+            FaceAimTarget();
+        else
+            _rotate.Rotate();
+    }
+
+    // 조준 대상이 있으면 대상 바로 앞까지만 전진한다 (최대 거리는 공격별 전진 거리)
+    void Dash()
+    {
+        float fDistance = fDashDistance;
+        if(_aimTarget != null)
+            fDistance = Mathf.Clamp(GetFlatToAimTarget().magnitude - fAimAssistStopDistance, 0f, fDashDistance);
+
+        _move.Dash(fDashSpeed * fAnimSpeed, fDistance);
+    }
+
+    // 서버 권위 — 서버 위치 기준으로 주변 대상을 찾고, 오너가 보낸 조준 방향은 대상 선택(각도 비교)에만 쓴다
+    Transform FindAimTarget()
+    {
+        Vector3 vAimFlat = _player._input.AimDir;
+        vAimFlat.y = 0f;
+        if(vAimFlat.sqrMagnitude < 0.0001f) return null;
+
+        Transform bestTarget = null;
+        float fBestAngle = fAimAssistMaxAngle;
+        Collider[] cols = Physics.OverlapSphere(_player.transform.position, fAimAssistRange, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+        foreach(Collider col in cols)
+        {
+            if(col.gameObject == _player.gameObject) continue;
+            if(col.TryGetComponent(out IDamagable target) == false || target._isDead) continue;
+
+            Vector3 vToTarget = col.transform.position - _player.transform.position;
+            vToTarget.y = 0f;
+            if(vToTarget.magnitude > fAimAssistRange) continue;
+
+            float fAngle = Vector3.Angle(vAimFlat, vToTarget);
+            if(fAngle > fBestAngle) continue;
+
+            fBestAngle = fAngle;
+            bestTarget = col.transform;
+        }
+        return bestTarget;
+    }
+
+    Vector3 GetFlatToAimTarget()
+    {
+        Vector3 vToTarget = _aimTarget.position - _player.transform.position;
+        vToTarget.y = 0f;
+        return vToTarget;
+    }
+
+    void FaceAimTarget()
+    {
+        Vector3 vToTarget = GetFlatToAimTarget();
+        if(vToTarget.sqrMagnitude < 0.0001f) return;
+
+        _player.transform.rotation = Quaternion.LookRotation(vToTarget);
     }
 
     void PlayVoice()

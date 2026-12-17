@@ -15,6 +15,12 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     private readonly NetworkVariable<Vector3> _aimDir =
         new(Vector3.forward, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
+    // 숄더 카메라 시차 보정 — 화면 중앙이 가리키는 월드 지점, 발사 방향은 발사 위치에서 이 지점으로 계산한다
+    private readonly NetworkVariable<Vector3> _aimPoint =
+        new(Vector3.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    [SerializeField] private LayerMask _aimMask;
+    private const float fMaxAimDistance = 100f;
+
     // 스킬 구간 동안 카메라 회전 잠금 — 서버(상태머신)가 쓰고, 오너가 시네머신 입력을 끈다
     private readonly NetworkVariable<bool> _isCameraLocked =
         new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
@@ -22,6 +28,8 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 
     // 오너가 쓰는 값이라 서버가 받기 전에 검증할 수 없다 — 읽는 시점에 유한성 검사·정규화한다
     public Vector3 AimDir => SanitizeAimDir(_aimDir.Value);
+    // 화면 중앙이 가리키는 월드 지점 — 오너가 쓰는 값이라 사용하는 쪽에서 거리 등을 검증한다
+    public Vector3 AimPoint => _aimPoint.Value;
     public Vector2 MoveInput => IsMoveBlocked ? Vector2.zero : _input.MoveDir;
     public bool isSprint => !IsMoveBlocked && (_input.InputFlag & ENTITY.InputFlagType.SPRINT) == ENTITY.InputFlagType.SPRINT;
     public ushort inputState => IsPreparing ? (ushort)0
@@ -45,7 +53,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
 
     public override void OnNetworkSpawn()
     {
-        if(IsOwner == false) return;
+        if(DebugDummies.IsLocalControlled(NetworkObject) == false) return;
 
         _inputAction = GetComponent<PlayerInput>();
         _mainCamera = GameManager.Instance.cameraManager.Get_Camera(CameraManager.CameraTag.MAIN);
@@ -105,7 +113,7 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
     // 조준 방향은 로컬 카메라(시네머신)에만 존재 → Owner가 서버로 동기화
     private void Update()
     {
-        if(IsOwner == false) return;
+        if(DebugDummies.IsLocalControlled(NetworkObject) == false) return;
 
         bool isPreparing = IsPreparing;
         if (_isControlsBlocked != isPreparing)
@@ -119,7 +127,17 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
         }
 
         if (IsAimBlocked) return;
-        _aimDir.Value = _mainCamera.transform.forward;
+
+        Transform camTransform = _mainCamera.transform;
+        Vector3 vForward = camTransform.forward;
+        _aimDir.Value = vForward;
+
+        // 레이를 플레이어 깊이부터 쏴서 자기 콜라이더와 카메라~캐릭터 사이 물체를 무시한다
+        Vector3 vOrigin = camTransform.position
+            + vForward * Vector3.Dot(transform.position - camTransform.position, vForward);
+        _aimPoint.Value = Physics.Raycast(vOrigin, vForward, out RaycastHit hit, fMaxAimDistance, _aimMask, QueryTriggerInteraction.Ignore)
+            ? hit.point
+            : vOrigin + vForward * fMaxAimDistance;
     }
 
     // Inpu처리는 클라에서 행하는 것이기 때문에 서버가 모름
@@ -218,6 +236,25 @@ public class Player_Input : NetworkBehaviour , IEntityMoveInput , IEntityInputSt
         SyncInputData_ServerRpc(_input);
 
         Debug.Log("Sprint 해제");
+    }
+
+    // 발사 위치에서 조준점으로 향하는 방향 — 조준점이 비정상이거나 조준 방향 뒤쪽이면 카메라 방향을 쓴다
+    // fMinDistance: 조준점이 이보다 가까우면 조준선을 따라 밀어내 방향이 급격히 꺾이지 않게 한다
+    public Vector3 GetAimDirFrom(Vector3 vOrigin, float fMinDistance = 0f)
+    {
+        Vector3 vAimDir = AimDir;
+        Vector3 vAimPoint = _aimPoint.Value;
+        bool isFinite = float.IsFinite(vAimPoint.x) && float.IsFinite(vAimPoint.y) && float.IsFinite(vAimPoint.z);
+        if (isFinite == false) return vAimDir;
+
+        float fAlong = Vector3.Dot(vAimPoint - vOrigin, vAimDir);
+        if (fAlong < fMinDistance)
+            vAimPoint += vAimDir * (fMinDistance - fAlong);
+
+        Vector3 vToPoint = vAimPoint - vOrigin;
+        if (vToPoint.sqrMagnitude < 0.0001f || Vector3.Dot(vToPoint, vAimDir) <= 0f) return vAimDir;
+
+        return vToPoint.normalized;
     }
 
     // 서버 전용 — 상태머신이 스킬 구간에 맞춰 호출한다

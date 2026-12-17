@@ -135,15 +135,11 @@ namespace MAGICIAN
     public enum StateType : uint
     {
         MOUSE_SKILL = 1 << 10,
-    }
-
-    public enum UpperStateType : uint
-    {
-        NONE = 0,
-        IDLE = 1 << 0,
-        HIT = 1 << 1,
-        ATTACK = 1 << 2,
-        QSKILL = 1 << 3,
+        // 기본공격 3단 콤보·Q스킬은 이동 불가 전신 동작이라 하체 상태머신에 둔다
+        ATTACK_1    = 1 << 11,
+        ATTACK_2    = 1 << 12,
+        ATTACK_3    = 1 << 13,
+        Q_SKILL     = 1 << 14,
     }
 
     public enum MagicianEffect

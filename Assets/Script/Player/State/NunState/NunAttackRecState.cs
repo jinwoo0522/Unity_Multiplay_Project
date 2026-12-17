@@ -44,7 +44,9 @@ public class NunAttackRecState : EntityState
 
     public override void Exit()
     {
-        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        // 피격 중이면 HIT이 스스로 IDLE로 돌아가도록 둔다 (같은 프레임 IDLE→HIT 재진입으로 HIT이 끝나지 않는 문제 방지)
+        if(_upperStateMachine.CurrentState == (uint)ENTITY.UpperStateType.EMPTY)
+            _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

@@ -4,11 +4,13 @@ using UnityEngine;
 public class PlayerHUDBinder : NetworkBehaviour
 {
     private Stat _stat;
+    private Player _player;
     private PlayerHUD _hud;
 
     private void Awake()
     {
         _stat = GetComponent<Stat>();
+        _player = GetComponent<Player>();
     }
 
     public void Bind(PlayerHUD hud)
@@ -17,8 +19,9 @@ public class PlayerHUDBinder : NetworkBehaviour
 
         _hud = hud;
         _stat.StatChanged += OnStatChanged;
+        _player.DisplayNameChanged += _hud.SetName;
 
-        _hud.SetName($"client : {OwnerClientId}");
+        _hud.SetName(_player.DisplayName);
         _hud.SetIcon(((Player_Data)_stat._data).Icon);
         RefreshHp();
         RefreshMana();
@@ -29,6 +32,7 @@ public class PlayerHUDBinder : NetworkBehaviour
         if (_hud == null) return;
 
         _stat.StatChanged -= OnStatChanged;
+        _player.DisplayNameChanged -= _hud.SetName;
         _hud = null;
     }
 

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 
 // 디버그 씬에서 로컬 호스트를 띄우고 캐릭터 교체와 카메라 추적/고정 전환을 담당한다
-// 무적 토글(플레이어·고블린)과 고블린 재소환 버튼은 씬 수정 없이 기존 버튼을 복제해 런타임에 패널에 추가한다
+// 무적 토글(플레이어·고블린)·고블린 재소환·더미 플레이어 소환 버튼은 씬 수정 없이 기존 버튼을 복제해 런타임에 패널에 추가한다
 public class DebugSceneController : MonoBehaviour
 {
     [SerializeField] private GameObject[] _playerPrefabs;
@@ -27,10 +27,14 @@ public class DebugSceneController : MonoBehaviour
     [SerializeField] private Transform _goblinSpawnPoint;          // 비우면 씬에 배치된 고블린의 처음 위치, 그것도 없으면 플레이어 스폰 지점 앞
     [SerializeField] private float _fGoblinFallbackDistance = 5f;   // 위 둘 다 없을 때 플레이어 스폰 지점에서 떨어뜨릴 거리
 
+    [Header("더미 플레이어")]
+    [SerializeField] private float _fDummySpawnDistance = 4f;       // 내 플레이어 앞 몇 m에 소환할지
+
     private const float MaxFreeLookPitch = 89f;
     private bool _isCameraFixed;
     private bool _isPlayerFrozen;
     private bool _isAimLocked;
+    private int _iPlayerIndex;
     private float _fYaw;
     private float _fPitch;
 
@@ -46,7 +50,10 @@ public class DebugSceneController : MonoBehaviour
         if(current != null)
             current.Despawn(true);
 
+        _iPlayerIndex = iIndex;
         GameObject player = Instantiate(_playerPrefabs[iIndex], _spawnPoint.position, _spawnPoint.rotation);
+        // 이름 ServerRpc가 스폰 도중 바로 실행될 수 있어 점수 항목을 먼저 만든다
+        GameManager.Instance.scoreManager.AddPlayer(networkManager.LocalClientId);
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(networkManager.LocalClientId);
 
         // 스폰 시 PlayerMovement가 커서를 잠그므로 카메라 모드 적용과 함께 커서 상태도 다시 맞춘다
@@ -102,10 +109,32 @@ public class DebugSceneController : MonoBehaviour
         newGoblin.GetComponent<NetworkObject>().Spawn();
     }
 
+    // 현재 캐릭터와 같은 종류의 조작 없는 더미를 내 플레이어 앞에 나를 바라보게 소환한다
+    // 점수판·킬로그에는 가짜 ID로 별도 플레이어처럼 집계된다
+    public void SpawnDummy()
+    {
+        Transform player = NetworkManager.Singleton.LocalClient.PlayerObject.transform;
+        Vector3 vPosition = player.position + player.forward * _fDummySpawnDistance;
+        GameObject dummy = Instantiate(_playerPrefabs[_iPlayerIndex], vPosition, Quaternion.LookRotation(-player.forward));
+
+        // 호스트의 키보드·마우스를 같이 잡지 않게 입력 컴포넌트를 끈다
+        dummy.GetComponent<PlayerInput>().enabled = false;
+
+        NetworkObject networkObject = dummy.GetComponent<NetworkObject>();
+        ulong scoreId = DebugDummies.Register(networkObject);
+        networkObject.Spawn();
+        GameManager.Instance.scoreManager.AddPlayer(scoreId, DebugDummies.GetDisplayName(networkObject));
+
+        // 스폰 시 PlayerMovement가 커서를 잠그므로 패널 상태에 맞춰 되돌린다
+        ApplyPanelState();
+    }
+
     private void Start()
     {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         DebugCheats.Reset();
+        DebugDummies.Clear();
+        GameManager.Instance.scoreManager.Reset();
         CacheGoblinSpawnPose();
         CreateCheatButtons();
 
@@ -120,6 +149,7 @@ public class DebugSceneController : MonoBehaviour
     private void OnDestroy()
     {
         DebugCheats.Reset();
+        DebugDummies.Clear();
     }
 
     private void Update()
@@ -169,6 +199,7 @@ public class DebugSceneController : MonoBehaviour
         _playerInvincibleText = CreateButton(template, "PlayerInvincibleButton", TogglePlayerInvincible);
         _goblinInvincibleText = CreateButton(template, "GoblinInvincibleButton", ToggleGoblinInvincible);
         CreateButton(template, "GoblinRespawnButton", RespawnGoblin).text = "고블린 재소환";
+        CreateButton(template, "DummySpawnButton", SpawnDummy).text = "더미 플레이어 소환";
 
         ApplyCheatTexts();
     }

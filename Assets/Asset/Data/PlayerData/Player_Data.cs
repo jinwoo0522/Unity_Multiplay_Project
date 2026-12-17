@@ -9,6 +9,8 @@ public class Player_Data : Entity_Data
 
     [Header("UI")]
     [SerializeField] private Sprite _icon;   // HUD 좌측 캐릭터 슬롯에 표시할 초상화
+    [SerializeField] private Rect   _faceUV = new Rect(0.35f, 0.55f, 0.3f, 0.3f);   // 킬로그용 얼굴 영역 (초상화 텍스처 UV, 좌하단 기준)
 
-    public Sprite Icon => _icon;
+    public Sprite Icon   => _icon;
+    public Rect   FaceUV => _faceUV;
 }

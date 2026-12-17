@@ -25,9 +25,10 @@ public class NunQSkillState : NunSkillState
         StateEvents.Add((fFireTime, FireProjectile));
     }
 
-    // 서버 권위 — 조준 방향은 입력으로 동기화된 값만 소비한다 (상하 포함)
+    // 서버 권위 — 입력으로 동기화된 조준점을 향해 발사한다 (상하 포함)
     void FireProjectile()
     {
-        _player._skillCaster.TryCast(NetworkObjectType.NUN_Q_SKILL, _shootPos.position, _player._input.AimDir);
+        Vector3 vShootPos = _shootPos.position;
+        _player._skillCaster.TryCast(NetworkObjectType.NUN_Q_SKILL, vShootPos, _player._input.GetAimDirFrom(vShootPos));
     }
 }

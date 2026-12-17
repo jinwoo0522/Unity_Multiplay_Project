@@ -1,5 +1,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 [DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
@@ -11,6 +13,8 @@ public class GameManager : MonoBehaviour
     private Camera PlayerCamera;
     [SerializeField] private GameData _gameData;
     [SerializeField] private SoundData _soundData;
+    [SerializeField] private VolumeProfile _dashVolumeProfile;
+    [SerializeField] private ScriptableRendererFeature _dashBlurFeature;
 
     public GameData GameData => _gameData;
     public SessionManager sessionManager {get; private set;}
@@ -44,7 +48,7 @@ public class GameManager : MonoBehaviour
         {
             instance = this;
             sessionManager = new SessionManager(_gameData);
-            cameraManager = new CameraManager();
+            cameraManager = new CameraManager(this, _dashVolumeProfile, _dashBlurFeature);
             soundManager = new SoundManager(_soundData, this);
             DontDestroyOnLoad(gameObject);
         }

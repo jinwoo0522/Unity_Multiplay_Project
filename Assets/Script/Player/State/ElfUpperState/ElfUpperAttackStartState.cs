@@ -9,6 +9,7 @@ public class ElfUpperAttackStartState : EntityState
     IEffector _effector;
     Stat _stat;
     MotionTrailer _motionTrailer;
+    PlayerCamera _playerCamera;
     Vector3 vCentor = new Vector3(0f,1f,0.9f);
     Vector3 vHalfExtents = new Vector3(0.25f,0.25f,0.5f);
 
@@ -17,6 +18,7 @@ public class ElfUpperAttackStartState : EntityState
     const float fHitDuration = 0.2f;   // 판정 지속시간(초)
     const float fKnockbackPower = 15f;
     const float fKnockbackDecay = 12f;
+    const float fDashEffectStrength = 0.35f;   // 스킬 대쉬보다 약한 화면 연출
 
     public ElfUpperAttackStartState(Elf_Player player)
     {
@@ -27,6 +29,7 @@ public class ElfUpperAttackStartState : EntityState
         _effector = player._effector;
         _stat = player._stat;
         _motionTrailer = player._MotionTrailer;
+        _playerCamera = player.GetComponent<PlayerCamera>();
     }
     public override void Create()
     {
@@ -60,6 +63,7 @@ public class ElfUpperAttackStartState : EntityState
     void EventFunc()
     {
         _move.Dash(fDashSpeed , fDashDistance);
+        _playerCamera.PlayDashEffect(fDashEffectStrength);
         _hitter.DoHitCheck(vCentor , vHalfExtents , fHitDuration, HitHandler);
     }
 

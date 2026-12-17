@@ -6,6 +6,7 @@ public class ElfMouseSkillState : EntityState
     EntityAnimator _aniController;
     IEntityMovement _move;
     IEntityRotate _rotate;
+    PlayerCamera _playerCamera;
     private StateMachine _upperStateMachine;
 
     const float fDashSpeed = 10f;
@@ -17,6 +18,7 @@ public class ElfMouseSkillState : EntityState
         _aniController = player._aniController;
         _move = player._move;
         _rotate = player._rotate;
+        _playerCamera = player.GetComponent<PlayerCamera>();
         _upperStateMachine = player._upperStateMachine;
     }
     public override void Create()
@@ -47,6 +49,7 @@ public class ElfMouseSkillState : EntityState
     void EventFunc()
     {
         _move.Dash(fDashSpeed , fDashDistance);
+        _playerCamera.PlayDashEffect();
     }
 
     void CastSkill()

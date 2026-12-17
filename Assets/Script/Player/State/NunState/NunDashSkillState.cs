@@ -37,6 +37,7 @@ public class NunDashSkillState : NunSkillState
     Stat _stat;
     EntityEffector _effector;
     Player_Input _input;
+    PlayerCamera _playerCamera;
     Nun_Player _player;
 
     public NunDashSkillState(Nun_Player player) : base(player, NUN.StateType.MOUSE_SKILL)
@@ -44,6 +45,7 @@ public class NunDashSkillState : NunSkillState
         _player = player;
         _transform = player.transform;
         _input = player._input;
+        _playerCamera = player.GetComponent<PlayerCamera>();
         _hitter = player._hitter;
         _stat = player._stat;
         _effector = player._effector;
@@ -83,6 +85,7 @@ public class NunDashSkillState : NunSkillState
         _input.SetCameraLock(true);
         _qDashRotation = _transform.rotation;
         _move.Dash(fDashSpeed, fDashDistance);
+        _playerCamera.PlayDashEffect();
         _hitter.DoHitCheck(vHitCenter, vHitHalfExtents, fHitDuration, HitHandler);
     }
 

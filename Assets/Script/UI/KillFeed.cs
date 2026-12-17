@@ -39,23 +39,26 @@ public class KillFeed : NetworkBehaviour
             GameManager.Instance.scoreManager.Killed -= OnKilled;
     }
 
-    // 서버 전용 — 이름 조회 후 전 클라로 브로드캐스트
+    // 서버 전용 — 이름·플레이어 오브젝트 조회 후 전 클라로 브로드캐스트
     private void OnKilled(ulong killerId, ulong victimId)
     {
         string killerName = GameManager.Instance.scoreManager.GetScore(killerId).name;
         string victimName  = GameManager.Instance.scoreManager.GetScore(victimId).name;
-        AddKillLogClientRpc(killerName, victimName);
+        NetworkObject killerObject = DebugDummies.GetPlayerObject(killerId);
+        NetworkObject victimObject = DebugDummies.GetPlayerObject(victimId);
+        AddKillLogClientRpc(killerName, killerObject, victimName, victimObject);
     }
 
     [ClientRpc]
-    private void AddKillLogClientRpc(FixedString64Bytes killer, FixedString64Bytes victim)
+    private void AddKillLogClientRpc(FixedString64Bytes killer, NetworkObjectReference killerObject,
+        FixedString64Bytes victim, NetworkObjectReference victimObject)
     {
         // 활성 10개 모두 소진 시 가장 오래된 항목 강제 만료
         if (_pool.Count == 0)
             ExpireOldest();
 
         KillLogEntry entry = _pool.Dequeue();
-        entry.SetData(killer.ToString(), victim.ToString());
+        entry.SetData(killer.ToString(), GetPlayerData(killerObject), victim.ToString(), GetPlayerData(victimObject));
         entry.gameObject.SetActive(true);
         _active.Enqueue((entry, Time.time + _duration));
 
@@ -79,6 +82,14 @@ public class KillFeed : NetworkBehaviour
 
         // 삭제 시점에만 위치 보정
         Reposition();
+    }
+
+    // RPC 도착 전에 디스폰됐으면 null — 아이콘만 숨긴다
+    private static Player_Data GetPlayerData(NetworkObjectReference reference)
+    {
+        return reference.TryGet(out NetworkObject player)
+            ? (Player_Data)player.GetComponent<Stat>()._data
+            : null;
     }
 
     // 활성 Queue 순서(FIFO)대로 sibling index 재배치 — 최신이 위(index 0)
