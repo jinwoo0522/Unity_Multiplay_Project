@@ -127,6 +127,10 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 5960367280854925413
+      type: {class: KnockdownOnCollision, ns: , asm: Assembly-CSharp}
+      data:
+        _timing: 0
     - rid: 8331586036160790624
       type: {class: SkillBoxCast, ns: , asm: Assembly-CSharp}
       data:
@@ -137,9 +141,11 @@ MonoBehaviour:
           m_Bits: 640
         _onHit:
         - rid: 8331586036160790626
+        - rid: 5960367280854925413
     - rid: 8331586036160790625
       type: {class: ReturnToPoolOnTime, ns: , asm: Assembly-CSharp}
-      data: 
+      data:
+        _isPlayCollisionEffect: 0
     - rid: 8331586036160790626
       type: {class: DamageOnCollision, ns: , asm: Assembly-CSharp}
       data:
@@ -162,3 +168,4 @@ MonoBehaviour:
     _startTiming: 0
     _endTiming: 0
     _bFollow: 0
+    _vPositionOffset: {x: 0, y: 0, z: 0}

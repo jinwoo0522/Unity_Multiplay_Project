@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 
 // 디버그 씬에서 로컬 호스트를 띄우고 캐릭터 교체와 카메라 추적/고정 전환을 담당한다
-// 무적 토글(플레이어·고블린)·고블린 재소환·더미 플레이어 소환 버튼은 씬 수정 없이 기존 버튼을 복제해 런타임에 패널에 추가한다
+// 무적 토글(플레이어·고블린)·고블린 재소환·더미 플레이어 소환·넘어뜨리기 버튼은 씬 수정 없이 기존 버튼을 복제해 런타임에 패널에 추가한다
 public class DebugSceneController : MonoBehaviour
 {
     [SerializeField] private GameObject[] _playerPrefabs;
@@ -129,6 +129,13 @@ public class DebugSceneController : MonoBehaviour
         ApplyPanelState();
     }
 
+    // 내 플레이어·더미·고블린을 모두 넘어뜨린다
+    public void KnockdownAll()
+    {
+        foreach(CrowdController crowdController in FindObjectsByType<CrowdController>(FindObjectsSortMode.None))
+            crowdController.Apply(CrowdController.CC_TAG.KNOCKDOWN, default);
+    }
+
     private void Start()
     {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -200,6 +207,7 @@ public class DebugSceneController : MonoBehaviour
         _goblinInvincibleText = CreateButton(template, "GoblinInvincibleButton", ToggleGoblinInvincible);
         CreateButton(template, "GoblinRespawnButton", RespawnGoblin).text = "고블린 재소환";
         CreateButton(template, "DummySpawnButton", SpawnDummy).text = "더미 플레이어 소환";
+        CreateButton(template, "KnockdownButton", KnockdownAll).text = "모두 넘어뜨리기";
 
         ApplyCheatTexts();
     }

@@ -30,3 +30,7 @@ MonoBehaviour:
     clipName: Frozen
   - key: 8
     clipName: Attack
+  - key: 131072
+    clipName: Knockdown
+  - key: 262144
+    clipName: Getup

@@ -46,3 +46,7 @@ MonoBehaviour:
     clipName: Nun_Sword_Attack
   - key: 65536
     clipName: Nun_Sword_Dash
+  - key: 131072
+    clipName: Knockdown
+  - key: 262144
+    clipName: Getup

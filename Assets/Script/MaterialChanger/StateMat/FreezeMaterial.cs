@@ -8,6 +8,7 @@ public class FreezeMaterial : IStateMaterial
 
     private Material _instanceMat;
     public MaterialChanger.MAT_TAG Tag => MaterialChanger.MAT_TAG.FROZEN;
+    public bool IsOverlay => false;
     public Material Material => _instanceMat;
 
     public void Init()

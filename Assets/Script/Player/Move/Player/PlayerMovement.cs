@@ -100,10 +100,11 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
         _dashRoutine = StartCoroutine(DashRoutine(fDashSpeed, fDashDistance));
     }
 
-    // 빙결·에어본·사망은 상태머신과 별개로 걸리므로 대시가 직접 확인해 멈춘다
+    // 빙결·에어본·넘어짐·사망은 상태머신과 별개로 걸리므로 대시가 직접 확인해 멈춘다
     private bool IsDashBlocked => _damagable._isDead
         || _crowdController.IsApply(CrowdController.CC_TAG.FREEZE)
-        || _crowdController.IsApply(CrowdController.CC_TAG.AIRBORNE);
+        || _crowdController.IsApply(CrowdController.CC_TAG.AIRBORNE)
+        || _crowdController.IsApply(CrowdController.CC_TAG.KNOCKDOWN);
 
     private IEnumerator DashRoutine(float fDashSpeed, float fDashDistance)
     {

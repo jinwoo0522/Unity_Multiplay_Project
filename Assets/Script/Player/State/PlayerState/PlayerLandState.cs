@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerLandState : EntityState
 {
+    // 착지 시간(초) — 모든 플레이어 공통, 각 Animator의 Land 재생 속도도 이 길이에 맞춰져 있다
+    private const float fLandDuration = 0.6f;
 
     EntityAnimator _aniController;
 
@@ -9,20 +11,25 @@ public class PlayerLandState : EntityState
 
     IEntityRotate _rotate;
 
+    private LandToIdle_Player _landToIdle;
+
     public PlayerLandState(Player player)
     {
         _aniController = player._aniController;
         _playerMove = player._move;
         _rotate = player._rotate;
+        _landToIdle = new LandToIdle_Player(fLandDuration);
     }
 
     public override void Create()
     {
-        TransitionList.Add(new LandToIdle_Player());
+        TransitionList.Add(_landToIdle);
     }
 
     public override void Enter()
     {
+        // 이전 착지가 도중에 끊겼어도 항상 0초부터 센다
+        _landToIdle.Reset();
         _aniController._state.Value = (uint)ENTITY.StateType.LAND;    
     }
 

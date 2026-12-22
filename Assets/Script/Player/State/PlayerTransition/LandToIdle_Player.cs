@@ -25,6 +25,10 @@ public class LandToIdle_Player  : ITransition
 
     public void OnTransition()
     {
+    }
+
+    public void Reset()
+    {
         fAccTime = 0f;
     }
       
