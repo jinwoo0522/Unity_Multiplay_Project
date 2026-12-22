@@ -13,6 +13,7 @@ public interface IDamagable
 
     public bool _isHit {get; set;}
     public bool _isDead {get; set;}
+    public bool _isInvincible {get; set;}   // 켜져 있는 동안 데미지와 CC를 모두 무시한다
     // 마지막으로 받은 피격 정보 — 피격 상태가 읽어 반응을 만든다 (쓰기는 Hit이 독점)
     public DamageInfo _damageInfo {get;}
     public void Hit(DamageInfo damageInfo);

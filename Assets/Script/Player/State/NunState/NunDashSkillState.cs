@@ -22,7 +22,7 @@ public class NunDashSkillState : NunSkillState
     readonly Vector3 vHitCenter = new Vector3(0f, 1f, 0.75f);
     readonly Vector3 vHitHalfExtents = new Vector3(0.75f, 0.75f, 1f);
 
-    // 피격 대상 큰 넉백
+    // 피격 대상 큰 넉백 — 넘어짐과 함께 걸려 밀려나며 쓰러진다
     const float fKnockbackPower = 25f;
     const float fKnockbackDecay = 12f;
 
@@ -106,6 +106,7 @@ public class NunDashSkillState : NunSkillState
         {
             Vector3 vKnockbackDir = Vector3.Normalize(hitInfo.Point - _stat.transform.position);
             crowdController.Apply(CrowdController.CC_TAG.KNOCKBACK, new ICrowdControl.CCData(fKnockbackPower, fKnockbackDecay, vKnockbackDir));
+            crowdController.Apply(CrowdController.CC_TAG.KNOCKDOWN, default, _stat.transform);
         }
     }
 }

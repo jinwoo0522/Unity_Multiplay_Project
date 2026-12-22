@@ -14,6 +14,7 @@ public class DissolveMaterial : IStateMaterial
     private float _fHeight;
 
     public MaterialChanger.MAT_TAG Tag => MaterialChanger.MAT_TAG.DISSOLVE;
+    public bool IsOverlay => false;
     public Material Material => _instanceMat;
 
     public void SetDuration(float fDuration) => _fDuration = fDuration;

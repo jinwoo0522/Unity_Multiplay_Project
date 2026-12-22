@@ -10,6 +10,7 @@ public class MaterialChanger : NetworkBehaviour
     {
         FROZEN,
         DISSOLVE,
+        INVINCIBLE,
     }
 
     [SerializeReference, SubclassSelector] private IStateMaterial[] _changeMats;   // 등록 순서 무관, 각자 Tag로 식별한다
@@ -20,6 +21,7 @@ public class MaterialChanger : NetworkBehaviour
 
     private Renderer[] _renderers;
     private Material[][] _originMats;   // 렌더러별 원본 머티리얼 배열
+    private Renderer[] _overlayRenderers;   // 서브메시가 여러 개인 렌더러의 덧그리기용 복제본 (하나면 null)
 
     public override void OnNetworkSpawn()
     {
@@ -32,6 +34,13 @@ public class MaterialChanger : NetworkBehaviour
 
         for (int i = 0; i < _renderers.Length; ++i)
             _originMats[i] = _renderers[i].sharedMaterials;
+
+        _overlayRenderers = new Renderer[_renderers.Length];
+        for (int i = 0; i < _renderers.Length; ++i)
+        {
+            if (_originMats[i].Length > 1)
+                _overlayRenderers[i] = CreateOverlayRenderer(_renderers[i]);
+        }
 
         // 머티리얼 인스턴스는 캐릭터마다 하나씩 만든다 — 공유 에셋을 건드리지 않아야 개별 연출이 가능하다
         for (int i = 0; i < _changeMats.Length; ++i)
@@ -49,7 +58,11 @@ public class MaterialChanger : NetworkBehaviour
         _isChanged = false;
 
         for (int i = 0; i < _renderers.Length; ++i)
+        {
             _renderers[i].sharedMaterials = _originMats[i];
+            if (_overlayRenderers[i] != null)
+                Destroy(_overlayRenderers[i].gameObject);
+        }
 
         for (int i = 0; i < _changeMats.Length; ++i)
             _changeMats[i].Release();
@@ -87,6 +100,13 @@ public class MaterialChanger : NetworkBehaviour
         _currentMat.Enter();
         _isChanged = true;
 
+        if (_currentMat.IsOverlay)
+        {
+            ApplyOverlay();
+            return;
+        }
+
+        HideOverlay();
         for (int i = 0; i < _renderers.Length; ++i)
         {
             // 슬롯 수만큼 채우지 않으면 해당 파츠가 원래 재질로 남는다 (엘프 body는 2슬롯)
@@ -104,7 +124,67 @@ public class MaterialChanger : NetworkBehaviour
     {
         _isChanged = false;
 
+        HideOverlay();
         for (int i = 0; i < _renderers.Length; ++i)
             _renderers[i].sharedMaterials = _originMats[i];
+    }
+
+    // 원본 머티리얼을 유지한 채 상태 머티리얼을 한 번 더 그린다
+    private void ApplyOverlay()
+    {
+        for (int i = 0; i < _renderers.Length; ++i)
+        {
+            if (_overlayRenderers[i] == null)
+            {
+                _renderers[i].sharedMaterials = new[] { _originMats[i][0], _currentMat.Material };
+                continue;
+            }
+
+            _renderers[i].sharedMaterials = _originMats[i];
+
+            Material[] mats = new Material[_originMats[i].Length];
+            for (int j = 0; j < mats.Length; ++j)
+                mats[j] = _currentMat.Material;
+
+            _overlayRenderers[i].sharedMaterials = mats;
+            _overlayRenderers[i].enabled = true;
+        }
+    }
+
+    private void HideOverlay()
+    {
+        foreach (Renderer overlay in _overlayRenderers)
+        {
+            if (overlay != null)
+                overlay.enabled = false;
+        }
+    }
+
+    // 서브메시 수를 넘는 머티리얼 슬롯은 마지막 서브메시에만 그려지므로, 여러 개면 같은 메시를 쓰는 렌더러를 따로 둔다
+    private static Renderer CreateOverlayRenderer(Renderer source)
+    {
+        GameObject overlayObject = new GameObject($"{source.name}_Overlay");
+        overlayObject.layer = source.gameObject.layer;
+        overlayObject.transform.SetParent(source.transform, false);
+
+        Renderer overlay;
+        if (source is SkinnedMeshRenderer skinned)
+        {
+            SkinnedMeshRenderer skinnedOverlay = overlayObject.AddComponent<SkinnedMeshRenderer>();
+            skinnedOverlay.sharedMesh = skinned.sharedMesh;
+            skinnedOverlay.bones = skinned.bones;
+            skinnedOverlay.rootBone = skinned.rootBone;
+            skinnedOverlay.localBounds = skinned.localBounds;
+            overlay = skinnedOverlay;
+        }
+        else
+        {
+            overlayObject.AddComponent<MeshFilter>().sharedMesh = source.GetComponent<MeshFilter>().sharedMesh;
+            overlay = overlayObject.AddComponent<MeshRenderer>();
+        }
+
+        overlay.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        overlay.enabled = false;
+        return overlay;
     }
 }

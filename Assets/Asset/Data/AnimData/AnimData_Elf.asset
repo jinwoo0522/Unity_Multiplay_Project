@@ -36,3 +36,7 @@ MonoBehaviour:
     clipName: MouseSkill
   - key: 2048
     clipName: QSkill
+  - key: 131072
+    clipName: Knockdown
+  - key: 262144
+    clipName: Getup

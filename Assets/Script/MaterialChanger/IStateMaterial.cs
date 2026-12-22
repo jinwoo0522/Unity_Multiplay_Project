@@ -5,6 +5,7 @@ using UnityEngine;
 public interface IStateMaterial
 {
     MaterialChanger.MAT_TAG Tag { get; }    // 인스펙터 등록 순서와 무관하게 자신을 식별한다
+    bool IsOverlay { get; }                 // true면 원본 위에 덧그리고, false면 원본을 대체한다
     Material Material { get; }              // 캐릭터 전용 런타임 인스턴스
 
     void Init();                            // 원본 에셋을 복제해 인스턴스를 만든다

@@ -5,6 +5,7 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
 {
     public bool _isHit {get; set;}
     public bool _isDead {get; set;}
+    public bool _isInvincible {get; set;}
     // 마지막 피격 정보 — 피격 반응이 읽는다 (쓰기는 Hit이 독점)
     public IDamagable.DamageInfo _damageInfo {get; private set;}
 
@@ -37,7 +38,7 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
 
     public void Hit(IDamagable.DamageInfo damageInfo)
     {
-        if(_isDead == true || Time.time < _fInvulnerableUntil) return;
+        if(_isDead == true || _isInvincible == true || Time.time < _fInvulnerableUntil) return;
 
         // 피격 반응이 읽어야 하므로 데미지 적용보다 먼저 보관한다
         _damageInfo = damageInfo;
@@ -45,10 +46,11 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
         if (_stat.TakeDamage(damageInfo.Damage, damageInfo.Attacker) <= 0f) return;
         _fInvulnerableUntil = Time.time + _fInvulnerableDuration;
 
-        // 에어본·빙결 중에는 데미지만 넣고 경직 반응은 만들지 않는다
+        // 에어본·빙결·넘어짐 중에는 데미지만 넣고 경직 반응은 만들지 않는다
         // 여기서 막지 않으면 CC가 풀린 뒤 밀린 플래그가 살아나 뒤늦게 HIT이 재생된다
         if(_crowdController.IsApply(CrowdController.CC_TAG.AIRBORNE) == true) return;
         if(_crowdController.IsApply(CrowdController.CC_TAG.FREEZE) == true) return;
+        if(_crowdController.IsApply(CrowdController.CC_TAG.KNOCKDOWN) == true) return;
 
         _isHit = true;
 
@@ -80,6 +82,7 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
         _fInvulnerableUntil = 0f;
         _isHit = false;
         _isDead = false;
+        _isInvincible = false;
         _damageInfo = default;
     }
 }

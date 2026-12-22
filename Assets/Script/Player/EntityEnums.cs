@@ -16,6 +16,9 @@ namespace ENTITY
         LAND = 1 << 7,
         AIRBORNE = 1 << 8,
         FROZEN = 1 << 9,
+        // 1 << 10 ~ 1 << 16 은 캐릭터 전용 상태가 쓰므로 비워둔다
+        KNOCKDOWN = 1 << 17,
+        GETUP = 1 << 18,
     }
 
     public enum UpperStateType : uint

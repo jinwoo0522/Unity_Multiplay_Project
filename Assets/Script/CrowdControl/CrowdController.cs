@@ -8,6 +8,7 @@ public class CrowdController : MonoBehaviour
         KNOCKBACK,
         FREEZE,
         AIRBORNE,
+        KNOCKDOWN,
     }
 
     Dictionary<CC_TAG , ICrowdControl> CrowdControls = new();
@@ -23,6 +24,7 @@ public class CrowdController : MonoBehaviour
         CrowdControls.Add(CC_TAG.KNOCKBACK , new CC_Knockback(cct));
         CrowdControls.Add(CC_TAG.AIRBORNE , new CC_AirBorne(cct));
         CrowdControls.Add(CC_TAG.FREEZE , new CC_Freeze(matChanger, effector));
+        CrowdControls.Add(CC_TAG.KNOCKDOWN , new CC_Knockdown());
     }
 
     public void CrowdController_Update(float fTimeDelta)
@@ -50,7 +52,7 @@ public class CrowdController : MonoBehaviour
 
     public void Apply(CC_TAG tag , ICrowdControl.CCData data, Transform attacker = null)
     {
-        if(_damagable._isDead == true) return;
+        if(_damagable._isDead == true || IsBlocked(tag) == true) return;
         bool isFirstApply = CrowdControls[tag].isFlag == false;
         CrowdControls[tag].Apply(data);
 
@@ -61,6 +63,18 @@ public class CrowdController : MonoBehaviour
                 : CombatTextUI.TextType.AIRBORNE, 0f, transform);
     }
     
+    // 넘어진 동안에는 밀려나는 것만 허용하고, 빙결·에어본 중에는 넘어지지 않는다
+    private bool IsBlocked(CC_TAG tag)
+    {
+        if(_damagable._isInvincible == true) return true;
+
+        if(IsApply(CC_TAG.KNOCKDOWN) == true)
+            return tag != CC_TAG.KNOCKBACK;
+
+        return tag == CC_TAG.KNOCKDOWN
+            && (IsApply(CC_TAG.FREEZE) == true || IsApply(CC_TAG.AIRBORNE) == true);
+    }
+
     public void Restore(CC_TAG tag)
     {
         CrowdControls[tag].Restore();

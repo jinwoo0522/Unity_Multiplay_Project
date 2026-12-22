@@ -43,6 +43,8 @@ public class Magician_Player : Player
         _stateMachine.CreateState((uint)MAGICIAN.StateType.MOUSE_SKILL, new MagicianMouseSkillState(this, _groundMask, _HeadPos));
         _stateMachine.CreateState((uint)MAGICIAN.StateType.Q_SKILL, new MagicianQSkillState(this));
         _stateMachine.CreateState((uint)ENTITY.StateType.FROZEN, new EntityFrozenState(this, _upperStateMachine));
+        _stateMachine.CreateState((uint)ENTITY.StateType.KNOCKDOWN, new EntityKnockdownState(this, _upperStateMachine));
+        _stateMachine.CreateState((uint)ENTITY.StateType.GETUP, new EntityGetupState(this, _upperStateMachine));
 
         // 기본공격 1 → 2 → 3 → Idle (발사 이후 좌클릭 시 다음 타)
         _stateMachine.CreateState((uint)MAGICIAN.StateType.ATTACK_1, new MagicianAttackState(this, MAGICIAN.StateType.ATTACK_1, MAGICIAN.StateType.ATTACK_2,
@@ -55,6 +57,7 @@ public class Magician_Player : Player
 
         // 등록 순서가 곧 우선순위 — 사망이 최우선이다
         _stateMachine.CreateAnyTransition(new AnyToDie_Player(_stat, _damagable));
+        _stateMachine.CreateAnyTransition(new AnyToKnockdown_Entity(_crowdController));
         _stateMachine.CreateAnyTransition(new AnyToJump_Player(_input, _aniController, _jump, _crowdController));
         _stateMachine.CreateAnyTransition(new AnyToAirborne_Entity(_crowdController));
         _stateMachine.CreateAnyTransition(new AnyToFrozen_Entity(_crowdController));

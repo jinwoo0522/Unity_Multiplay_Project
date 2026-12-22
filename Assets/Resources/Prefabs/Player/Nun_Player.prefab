@@ -3781,9 +3781,14 @@ MonoBehaviour:
   _changeMats:
   - rid: 8331585859072032860
   - rid: 8331585859072032861
+  - rid: 5960367280854925411
   references:
     version: 2
     RefIds:
+    - rid: 5960367280854925411
+      type: {class: InvincibleMaterial, ns: , asm: Assembly-CSharp}
+      data:
+        _sourceMat: {fileID: 2100000, guid: 7f71998918eeb0e46833cf233722df83, type: 2}
     - rid: 8331585859072032860
       type: {class: DissolveMaterial, ns: , asm: Assembly-CSharp}
       data:
