@@ -148,10 +148,14 @@ namespace MAGICIAN
     public enum MagicianEffect
     {
         QSKILL,
+        FIREBALL_CHARGE,
+        FIREBALL_CHARGE_FAST,   // 발사가 빠른 2·3타용 2.5배속
+        LIGHTNING_CHARGE,
+        LIGHTNING_AURA,      // 기 모으는 동안 몸·바닥에 튀는 번개
     }
     public enum  MagicianTrail
     {
-        Right_Hand,
+        Staff_Head,
         Left_Hand,
     }
 }

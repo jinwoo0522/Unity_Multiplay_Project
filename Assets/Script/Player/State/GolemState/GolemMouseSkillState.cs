@@ -37,7 +37,7 @@ public class GolemMouseSkillState : EntityState
     {
         _aniController._animator.applyRootMotion = false;
         _effector.StopEffect((int)ELF.ElfEffect.MOUSE_SKILL);
-        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _player._upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

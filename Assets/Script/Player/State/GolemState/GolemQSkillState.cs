@@ -32,7 +32,7 @@ public class GolemQSkillState : EntityState
 
     public override void Exit()
     {
-        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _player._upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

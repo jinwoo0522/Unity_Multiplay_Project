@@ -41,7 +41,7 @@ public class ElfQSkillState : EntityState
         if(_skill.NetworkObject.IsSpawned == true)
             _skill.NetworkObject.Despawn();
 
-        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

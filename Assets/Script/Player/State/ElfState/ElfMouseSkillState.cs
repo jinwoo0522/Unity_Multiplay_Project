@@ -38,7 +38,7 @@ public class ElfMouseSkillState : EntityState
     public override void Exit()
     {
         _aniController._animator.applyRootMotion = false;
-        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

@@ -11,7 +11,7 @@ public class MagicianQSkillState : EntityState
     readonly private IEffector _effector;
 
     const float fSlamTime = 1.27f;        // 내려찍는 시점(초) — TODO: 애니메이션에 맞게 조정
-    const float fTrailStopTime = 1.5f;    // 양손 트레일 종료 시점(초)
+    const float fTrailStopTime = 1.5f;    // 지팡이 트레일 종료 시점(초)
     static readonly Vector3 vSpawnOffset = new Vector3(0f, 0.5f, 0f);
 
     public MagicianQSkillState(Magician_Player player)
@@ -28,26 +28,22 @@ public class MagicianQSkillState : EntityState
     {
         TransitionList.Add(new StateToIdle_Player(_aniController));
         StateEvents.Add((fSlamTime, FireIceExplosion));
-        StateEvents.Add((fTrailStopTime, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand)));
-        StateEvents.Add((fTrailStopTime, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand)));
+        StateEvents.Add((fTrailStopTime, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Staff_Head)));
     }
 
     public override void Enter()
     {
         _aniController._state.Value = (uint)MAGICIAN.StateType.Q_SKILL;
         _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
-        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Right_Hand);
-        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
+        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Staff_Head);
     }
 
     public override void Exit()
     {
-        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand);
-        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Left_Hand);
+        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Staff_Head);
 
         // 피격 중이면 HIT이 스스로 IDLE로 돌아가도록 둔다
-        if(_upperStateMachine.CurrentState == (uint)ENTITY.UpperStateType.EMPTY)
-            _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

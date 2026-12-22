@@ -15,11 +15,15 @@ MonoBehaviour:
   fSpeed: 26
   fLifetime: 3
   fDamage: 15
-  fRadius: 1
+  fRadius: 0.4
   fKnockbackPower: 0
   fKnockbackDecay: 0
   fAirbornePower: 0
   fAirborneDecay: 0
   fFreezeTime: 0
   fManaCost: 5
+  fManaCostPerSecond: 0
+  fHealAmountPerSecond: 0
   fCooldown: 0
+  _icon: {fileID: 0}
+  _cooldownTiming: 0

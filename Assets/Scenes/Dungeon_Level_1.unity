@@ -19275,7 +19275,7 @@ MonoBehaviour:
   - {fileID: 933110056}
   - {fileID: 1493105388}
   - {fileID: 1566998626}
-  _iForcedCharacterIndex: 3
+  _iForcedCharacterIndex: -1
 --- !u!4 &345306788
 Transform:
   m_ObjectHideFlags: 0

@@ -1,72 +1,70 @@
 using UnityEngine;
 
-// 마법사 하체 마우스 스킬 — 진입 시 카메라 포워드 그라운드 히트 지점에 Storm 시전,
-// 수평 이동은 차단하고 중력만 적용, 애니메이션이 끝나면 IDLE로 복귀
+// 마법사 우클릭 스킬 — 제자리에서 지팡이에 기를 모았다가 내지르는 순간 지팡이 머리에서 조준 방향으로 라이트닝 빔을 쏜다
 public class MagicianMouseSkillState : EntityState
 {
-    private Magician_Player _player;
-    private EntityAnimator _aniController;
-    private IEntityMovement _move;
-    private IEntityRotate _rotate;
-    private Player_Input _input;
-    private LayerMask _groundMask;
-    private Transform _headPos;
-    readonly private IEffector _effector;
-    private const float _fMaxRayDistance = 15f;   // 전환 조건과 동일한 사거리
-    private const float _fSkillHeight = 3.5f;    // 레이 원점 눈높이 오프셋 (전환과 동일해야 함)
+    readonly private Magician_Player _player;
+    readonly private EntityAnimator _aniController;
+    readonly private IEntityMovement _move;
+    readonly private IEntityRotate _rotate;
+    readonly private StateMachine _upperStateMachine;
+    readonly private EntityEffector _effector;
+    readonly private Transform _staffHead;
 
-    private const float _fSkillTime = 0.73f;   // Attack03 오른손 속도 최고점 — TODO: 애니메이션에 맞게 조정
+    // Skill01 기준 — 지팡이 머리가 정면으로 뻗는 시점에 발사하고, 기 모으기(1초)가 그때 끝나도록 먼저 시작한다
+    private const float fFireTime = 1.15f;
+    private const float fChargeTime = 0.15f;
+    private const float fTrailStopTime = 1.4f;
 
-    public MagicianMouseSkillState(Magician_Player player, LayerMask groundMask , Transform headPos)
+    public MagicianMouseSkillState(Magician_Player player, Transform staffHead)
     {
         _player = player;
         _aniController = player._aniController;
         _move = player._move;
         _rotate = player._rotate;
-        _input = player._input;
-        _groundMask = groundMask;
-        _headPos = headPos;
+        _upperStateMachine = player._upperStateMachine;
         _effector = player._effector;
+        _staffHead = staffHead;
     }
 
     public override void Create()
     {
-        // 마우스 스킬 애니메이션이 끝까지 재생되면 IDLE로 복귀
         TransitionList.Add(new StateToIdle_Player(_aniController));
-        StateEvents.Add((_fSkillTime, CastStorm));
-        StateEvents.Add((_fSkillTime + 0.1f, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand)));
+        StateEvents.Add((fChargeTime, () => _effector.PlayEffect((int)MAGICIAN.MagicianEffect.LIGHTNING_CHARGE)));
+        StateEvents.Add((fChargeTime, () => _effector.PlayEffect((int)MAGICIAN.MagicianEffect.LIGHTNING_AURA)));
+        StateEvents.Add((fFireTime, FireLightning));
+        StateEvents.Add((fTrailStopTime, () => _effector.StopTrail((int)MAGICIAN.MagicianTrail.Staff_Head)));
     }
 
     public override void Enter()
     {
         _aniController._state.Value = (uint)MAGICIAN.StateType.MOUSE_SKILL;
-        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Right_Hand);     // 오른손 트레일 시작
-        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _effector.PlayTrail((int)MAGICIAN.MagicianTrail.Staff_Head);
     }
 
     public override void Exit()
     {
-        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Right_Hand);
-        _player._upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _effector.ClearEffect((int)MAGICIAN.MagicianEffect.LIGHTNING_CHARGE);
+        _effector.ClearEffect((int)MAGICIAN.MagicianEffect.LIGHTNING_AURA);
+        _effector.StopTrail((int)MAGICIAN.MagicianTrail.Staff_Head);
+
+        // 피격 중이면 HIT이 스스로 IDLE로 돌아가도록 둔다
+        _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)
     {
-        // 이동 입력은 무시하고 중력만 적용 (스킬 중 제자리 고정)
+        // 이동 입력은 무시하고 중력·회전만 적용 (스킬 중 제자리 고정)
         _move.Gravity();
         _rotate.Rotate();
     }
 
-    // 카메라 포워드 방향으로 그라운드 레이를 다시 쏘아 첫 히트 지점에 Storm 시전
-    void CastStorm()
+    // 서버 권위 — 상태머신은 서버에서만 돌아가므로 여기서 스킬 스폰
+    void FireLightning()
     {
-        Vector3 vHeadPos = _headPos.position;
-        if (Physics.Raycast(vHeadPos, _input.GetAimDirFrom(vHeadPos), out RaycastHit hit, _fMaxRayDistance, _groundMask) == false)
-            return;
-
-        Vector3 vSkillPos = new Vector3(0f , _fSkillHeight , 0f) + hit.point;
-
+        Vector3 vPos = _staffHead.position;
         _player._skillCaster.TryCast(
-            NetworkObjectType.STORM, vSkillPos, Vector2.zero);
+            NetworkObjectType.LIGHTNING, vPos, _player._input.GetAimDirFrom(vPos));
     }
 }

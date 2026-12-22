@@ -50,7 +50,7 @@ public class NunSkillState : EntityState
 
     public override void Exit()
     {
-        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
 
         // 피격 등으로 휘두르기 도중 빠져나가면 기본 속도로 정리 (이미 사라지는 중이면 영향 없음)
         if(fTrailStartTime >= 0f)

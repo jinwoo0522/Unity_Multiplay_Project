@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Magician_Mouse_Skill
   m_EditorClassIdentifier: 
   fSpeed: 0
-  fLifetime: 3
+  fLifetime: 1
   fDamage: 12
-  fRadius: 3
+  fRadius: 0.5
   fKnockbackPower: 0
   fKnockbackDecay: 0
   fAirbornePower: 0
