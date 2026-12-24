@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Magician_Mouse_Skill
   m_EditorClassIdentifier: 
   fSpeed: 0
-  fLifetime: 3
+  fLifetime: 1
   fDamage: 12
-  fRadius: 3
+  fRadius: 0.5
   fKnockbackPower: 0
   fKnockbackDecay: 0
   fAirbornePower: 0
@@ -25,5 +25,5 @@ MonoBehaviour:
   fManaCostPerSecond: 0
   fHealAmountPerSecond: 0
   fCooldown: 15
-  _icon: {fileID: 21300000, guid: d7b166945aca1d641b9a2f0a400ab2e6, type: 3}
+  _icon: {fileID: 21300000, guid: db0e40537a2f815409c6afd4a8ebf381, type: 3}
   _cooldownTiming: 0

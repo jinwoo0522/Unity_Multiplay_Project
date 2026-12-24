@@ -1,13 +1,13 @@
 using UnityEngine;
 
-// 넘어짐 CC가 풀리면 일어난다
-public class KnockdownToGetup_Entity : ITransition
+// 누워 있는 시간이 끝나 넘어짐 CC가 풀리면 일어난다
+public class LayToGetup_Entity : ITransition
 {
     public uint NextState => (uint)ENTITY.StateType.GETUP;
 
     private CrowdController _crowdController;
 
-    public KnockdownToGetup_Entity(CrowdController crowdController)
+    public LayToGetup_Entity(CrowdController crowdController)
     {
         _crowdController = crowdController;
     }

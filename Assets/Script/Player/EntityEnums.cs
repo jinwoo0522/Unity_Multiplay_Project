@@ -19,6 +19,8 @@ namespace ENTITY
         // 1 << 10 ~ 1 << 16 은 캐릭터 전용 상태가 쓰므로 비워둔다
         KNOCKDOWN = 1 << 17,
         GETUP = 1 << 18,
+        LAY = 1 << 19,
+        STUN = 1 << 20,
     }
 
     public enum UpperStateType : uint
@@ -148,10 +150,14 @@ namespace MAGICIAN
     public enum MagicianEffect
     {
         QSKILL,
+        FIREBALL_CHARGE,
+        FIREBALL_CHARGE_FAST,   // 발사가 빠른 2·3타용 2.5배속
+        LIGHTNING_CHARGE,
+        LIGHTNING_AURA,      // 기 모으는 동안 몸·바닥에 튀는 번개
     }
     public enum  MagicianTrail
     {
-        Right_Hand,
+        Staff_Head,
         Left_Hand,
     }
 }

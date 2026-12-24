@@ -79,6 +79,9 @@ public class EntityEffector : NetworkBehaviour , IEffector
 
     public void StopEffect(int iEffectNumber) => StopEffect_ClientRpc(iEffectNumber);
 
+    // 이미 나온 파티클까지 즉시 지운다 — 시전이 끊긴 기 모으기 이펙트용
+    public void ClearEffect(int iEffectNumber) => ClearEffect_ClientRpc(iEffectNumber);
+
     // fFadeDuration > 0 이면 Drakkar 트레일이 점 추가를 멈춘 뒤 그 시간에 맞춰 사라진다
     public void StopTrail(int iTrailtNumber, float fFadeDuration = 0f) => StopTrail_ClientRpc(iTrailtNumber, fFadeDuration);
 
@@ -193,6 +196,14 @@ public class EntityEffector : NetworkBehaviour , IEffector
         foreach(var ps in _pools[iEffectNumber])
         {
             ps.Stop();
+        }
+    }
+    [ClientRpc]
+    void ClearEffect_ClientRpc(int iEffectNumber)
+    {
+        foreach(var ps in _pools[iEffectNumber])
+        {
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
     }
     [ClientRpc]

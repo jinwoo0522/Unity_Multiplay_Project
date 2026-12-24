@@ -132,6 +132,10 @@ MonoBehaviour:
       type: {class: ReturnToPoolOnTime, ns: , asm: Assembly-CSharp}
       data:
         _isPlayCollisionEffect: 1
+    - rid: 5960367321049727073
+      type: {class: StunOnCollision, ns: , asm: Assembly-CSharp}
+      data:
+        _timing: 0
     - rid: 6238406167958388737
       type: {class: SkillMovement, ns: , asm: Assembly-CSharp}
       data:
@@ -146,12 +150,14 @@ MonoBehaviour:
       type: {class: SkillSphereCast, ns: , asm: Assembly-CSharp}
       data:
         _fDelay: 0
+        _fDuration: 0
         _vOffset: {x: 0, y: 0, z: 0}
         _targetMask:
           serializedVersion: 2
           m_Bits: 960
         _onHit:
         - rid: 8331586036160790622
+        - rid: 5960367321049727073
         - rid: 8331586036160790623
         - rid: 8331586036160790624
     - rid: 8331586036160790622

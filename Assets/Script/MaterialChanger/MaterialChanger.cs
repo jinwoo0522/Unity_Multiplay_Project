@@ -13,14 +13,19 @@ public class MaterialChanger : NetworkBehaviour
         INVINCIBLE,
     }
 
+    private static readonly int _iEdgeLightColorID = Shader.PropertyToID("_EdgeLightColor");
+
     [SerializeReference, SubclassSelector] private IStateMaterial[] _changeMats;   // 등록 순서 무관, 각자 Tag로 식별한다
+    [SerializeField] private Color _enemyEdgeColor = new Color(1f, 0.08f, 0.05f);   // 적(다른 플레이어, 몬스터)의 윤곽 빛
 
     private readonly Dictionary<MAT_TAG, IStateMaterial> _matTable = new();
     private IStateMaterial _currentMat;
     private bool _isChanged;
 
     private Renderer[] _renderers;
-    private Material[][] _originMats;   // 렌더러별 원본 머티리얼 배열
+    private Material[][] _assetMats;    // 렌더러별 프로젝트 원본 에셋
+    private Material[][] _originMats;   // 상태 연출이 없을 때 입는 머티리얼 (적이면 붉은 윤곽 복제본)
+    private readonly List<Material> _enemyMats = new();   // 적에게 입힌 재질 복제본
     private Renderer[] _overlayRenderers;   // 서브메시가 여러 개인 렌더러의 덧그리기용 복제본 (하나면 null)
 
     public override void OnNetworkSpawn()
@@ -30,10 +35,19 @@ public class MaterialChanger : NetworkBehaviour
         renderers.AddRange(GetComponentsInChildren<SkinnedMeshRenderer>(true));
         renderers.AddRange(GetComponentsInChildren<MeshRenderer>(true));
         _renderers = renderers.ToArray();
+        _assetMats = new Material[_renderers.Length][];
         _originMats = new Material[_renderers.Length][];
 
         for (int i = 0; i < _renderers.Length; ++i)
+        {
+            _assetMats[i] = _renderers[i].sharedMaterials;
             _originMats[i] = _renderers[i].sharedMaterials;
+        }
+
+        // 팀이 없으므로 내가 조작하는 플레이어 말고는 모두 적이다 (몬스터는 호스트 소유라 따로 구분한다)
+        bool isMine = TryGetComponent<Player>(out _) && DebugDummies.IsLocalControlled(NetworkObject);
+        if (isMine == false)
+            ApplyEnemyEdge();
 
         _overlayRenderers = new Renderer[_renderers.Length];
         for (int i = 0; i < _renderers.Length; ++i)
@@ -57,9 +71,10 @@ public class MaterialChanger : NetworkBehaviour
     {
         _isChanged = false;
 
+        // 풀에서 재사용될 때 파괴된 복제본이 남지 않게 원본 에셋으로 되돌린다
         for (int i = 0; i < _renderers.Length; ++i)
         {
-            _renderers[i].sharedMaterials = _originMats[i];
+            _renderers[i].sharedMaterials = _assetMats[i];
             if (_overlayRenderers[i] != null)
                 Destroy(_overlayRenderers[i].gameObject);
         }
@@ -67,6 +82,10 @@ public class MaterialChanger : NetworkBehaviour
         for (int i = 0; i < _changeMats.Length; ++i)
             _changeMats[i].Release();
 
+        foreach (Material mat in _enemyMats)
+            Destroy(mat);
+
+        _enemyMats.Clear();
         _matTable.Clear();
     }
 
@@ -127,6 +146,26 @@ public class MaterialChanger : NetworkBehaviour
         HideOverlay();
         for (int i = 0; i < _renderers.Length; ++i)
             _renderers[i].sharedMaterials = _originMats[i];
+    }
+
+    // 복제본을 원본 자리에 넣어, 상태 연출이 끝나고 복구될 때도 붉은 윤곽이 유지되게 한다
+    private void ApplyEnemyEdge()
+    {
+        for (int i = 0; i < _renderers.Length; ++i)
+        {
+            for (int j = 0; j < _originMats[i].Length; ++j)
+            {
+                // 이펙트처럼 윤곽 빛이 없는 재질은 그대로 둔다
+                if (_originMats[i][j].HasProperty(_iEdgeLightColorID) == false) continue;
+
+                Material mat = new Material(_originMats[i][j]);
+                mat.SetColor(_iEdgeLightColorID, _enemyEdgeColor);
+                _enemyMats.Add(mat);
+                _originMats[i][j] = mat;
+            }
+
+            _renderers[i].sharedMaterials = _originMats[i];
+        }
     }
 
     // 원본 머티리얼을 유지한 채 상태 머티리얼을 한 번 더 그린다

@@ -25,5 +25,5 @@ MonoBehaviour:
   fManaCostPerSecond: 0
   fHealAmountPerSecond: 0
   fCooldown: 4
-  _icon: {fileID: 21300000, guid: 835591d88457ae6438c92673c0210fe2, type: 3}
+  _icon: {fileID: 21300000, guid: 136fb07b73d40744ba957d4fae16e3ff, type: 3}
   _cooldownTiming: 0

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Idle / Walk / Run 에서 지정한 입력(좌클릭 / Q)이 들어오고 시전 가능하면 해당 전신 상태로
+// Idle / Walk / Run 에서 지정한 입력(좌클릭 / 우클릭 / Q)이 들어오고 시전 가능하면 해당 전신 상태로
 public class StateToSkill_Magician : ITransition
 {
     public uint NextState => _nextState;

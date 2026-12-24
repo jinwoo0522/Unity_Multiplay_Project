@@ -21,11 +21,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Stone_Golem
-  m_Shader: {fileID: -6465566751694194690, guid: 5f101cdb38c69924997ee181e51a99b3, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0f7700f2e36e67749b268deb56a37125, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _BRUSHUSEUV_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -37,8 +38,16 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: e9b70e59fdcc5a546a749c0bd639dbbc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushMap:
+        m_Texture: {fileID: 2800000, guid: 93891f3d628b9394a819dc430403f6a5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 01092c5fa2887f943ac574ca9f5e2098, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -57,8 +66,24 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _EyeMap:
+        m_Texture: {fileID: 2800000, guid: c602189008eaac0469ded2940eebf149, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LavaMap:
+        m_Texture: {fileID: 2800000, guid: c5ecce5a71363fa41be2fb6a3212c107, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LegMaskMap:
+        m_Texture: {fileID: 2800000, guid: 354621681f451ce46857fed4f9129776, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: e66754319ad9a0047a0bc0e286524529, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -71,6 +96,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoughnessMap:
+        m_Texture: {fileID: 2800000, guid: 8a53c2939f42f9c4e8aa029569065f1e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_115d8757fc684d61852979eb07cc3268_Texture_1:
@@ -153,6 +182,14 @@ Material:
         m_Texture: {fileID: 2800000, guid: ad03b2c3364cd084c9e96017be2dda85, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SnowMap:
+        m_Texture: {fileID: 2800000, guid: 12f9969d358b1464f85495f9a07a0166, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WebMap:
+        m_Texture: {fileID: 2800000, guid: ad03b2c3364cd084c9e96017be2dda85, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -169,18 +206,27 @@ Material:
     m_Floats:
     - _BUILTIN_QueueControl: 0
     - _BUILTIN_QueueOffset: 0
+    - _BrushScale: 25
+    - _BrushTint: 0.35
+    - _BrushUseUV: 1
     - _BumpScale: 1
     - _Curvature: 1
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
+    - _Dullness: 0.25
+    - _EdgeLightStrength: 0.3
+    - _EdgeRoughness: 0.5
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _GrimeStrength: 0.2
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
+    - _PaintThickness: 1.5
     - _Parallax: 0.02
+    - _PosterizeStrength: 0.75
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Roug: 0.75
@@ -188,6 +234,9 @@ Material:
     - _Snow: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
+    - _Surface: 0
+    - _TintStrength: 0.45
+    - _ToneSteps: 8
     - _UVSec: 0
     - _ZWrite: 1
     - _cavity: 1
@@ -198,10 +247,15 @@ Material:
     - _web: 0
     m_Colors:
     - _Base: {r: 0.26415092, g: 0.26415092, b: 0.26415092, a: 0}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Color_emisive: {r: 1, g: 0.39291197, b: 0, a: 0}
     - _Curvature_C: {r: 0.4056604, g: 0.4056604, b: 0.4056604, a: 0}
+    - _EdgeLightColor: {r: 0.6, g: 0.62, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GrimeColor: {r: 0.45, g: 0.39999998, b: 0.33999997, a: 1}
+    - _LightTint: {r: 1, g: 0.9, b: 0.74, a: 1}
+    - _ShadowTint: {r: 0.62, g: 0.5, b: 0.95, a: 1}
     - _cavity_C: {r: 0, g: 0, b: 0, a: 0}
     - _dirt_C: {r: 0, g: 0, b: 0, a: 0}
     - _down_leg_C: {r: 0, g: 0, b: 0, a: 0}

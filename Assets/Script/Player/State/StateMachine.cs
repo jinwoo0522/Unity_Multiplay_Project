@@ -65,6 +65,12 @@ public class StateMachine
 
     }
 
+    // 현재 상태가 from일 때만 전환 — 그사이 끼어든 다른 상태(피격 등)를 덮어쓰지 않는다
+    public void TransitionFrom(uint from, uint next)
+    {
+        if(CurState == from) TransitionTo(next);
+    }
+
     private bool ChangeState(float fTimeDelta)
     {
         uint nextState = States[CurState].Check_Transition(fTimeDelta, CurState);

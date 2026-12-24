@@ -25,6 +25,10 @@ public class AnyToJump_Player : ITransition
         if(_crowdController.IsApply(CrowdController.CC_TAG.FREEZE) == true)
             return false;
 
+        // 점프가 스턴보다 먼저 검사되므로 스턴이 걸린 순간에도 막아야 한다
+        if(_crowdController.IsApply(CrowdController.CC_TAG.STUN) == true)
+            return false;
+
         if(
             ((_aniController._state.Value & (uint)ENTITY.StateType.WALK) == 0) && 
             ((_aniController._state.Value & (uint)ENTITY.StateType.RUN) == 0 ) &&

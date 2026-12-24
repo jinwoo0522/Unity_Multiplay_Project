@@ -3,7 +3,7 @@ public enum NetworkObjectType
 {
     ELECTRONIC_SKILL,
     ICE_EXPLOSION,
-    STORM,
+    LIGHTNING,
     FIRE_EXPLOSION,
     FIRE_BUFF,
     ELF_MOUSE_SKILL,

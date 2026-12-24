@@ -16,8 +16,8 @@ MonoBehaviour:
   strDesc: "\uC5D8\uD504 \uC785\uB2C8\uB2E4."
   fAttackDamage: 7
   fMaxHp: 70
-  fWalkSpeed: 2
-  fRunSpeed: 4.5
+  fWalkSpeed: 3
+  fRunSpeed: 6.75
   fRotateSpeed: 10
   fGravity: -25
   fMaxMana: 100

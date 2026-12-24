@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e37695a31a6794546acd5e6fe6a461ad, type: 3}
+  m_Name: StatusEffectIconTable
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectIconTable
+  _buffColor: {r: 0.43529412, g: 0.69803923, b: 0.9098039, a: 1}
+  _debuffColor: {r: 0.8784314, g: 0.4392157, b: 0.3529412, a: 1}
+  _entries:
+  - _type: 0
+    _icon: {fileID: 21300000, guid: 83945cde71f9b9b499c995d3d49bc752, type: 3}
+    _isBuff: 0
+  - _type: 1
+    _icon: {fileID: 21300000, guid: 926c5c9ebe346c544a94b496eef16458, type: 3}
+    _isBuff: 0
+  - _type: 2
+    _icon: {fileID: 21300000, guid: 865667dd1babe2d47b937005584b2ae1, type: 3}
+    _isBuff: 0
+  - _type: 3
+    _icon: {fileID: 21300000, guid: 35de7c5167aa96547a41275142a949dd, type: 3}
+    _isBuff: 0
+  - _type: 4
+    _icon: {fileID: 21300000, guid: 1a8d5fb13737abe46af417eb7fc67bdb, type: 3}
+    _isBuff: 0
+  - _type: 5
+    _icon: {fileID: 21300000, guid: 9654aacf00bb53744846e53c548ce7d4, type: 3}
+    _isBuff: 1
+  - _type: 6
+    _icon: {fileID: 21300000, guid: c8f2bc66850504d40bdd7bc4d4e59594, type: 3}
+    _isBuff: 1
+  - _type: 7
+    _icon: {fileID: 21300000, guid: 7cdd7625fec6b0c4c9f8cc10c6ce0944, type: 3}
+    _isBuff: 1
+  - _type: 8
+    _icon: {fileID: 21300000, guid: 606678dbad9a1b44c8a616217c1d1249, type: 3}
+    _isBuff: 1

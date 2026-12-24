@@ -10,6 +10,9 @@ public class PlayerCamera : NetworkBehaviour
     [SerializeField] private float _fHitShakeDuration = 0.2f;
     [SerializeField] private float _fDashShakeForce = 0.2f;
     [SerializeField] private float _fDashEffectDuration = 0.6f;
+    [SerializeField] private float _fCameraHeightOffset;   // 기본 카메라 높이에 더할 값(m) — 덩치가 큰 캐릭터용
+
+    public float CameraHeightOffset => _fCameraHeightOffset;
 
     private SpectatorCamera _spectatorCamera;
     private WorldHPPresenter _worldHpPresenter;

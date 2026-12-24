@@ -11,11 +11,15 @@ public class CombatTextUI : MonoBehaviour
         AIRBORNE,
         HEAL,
         MANA,
+        KNOCKDOWN,
+        STUN,
     }
 
     [SerializeField] private Color _damageColor = Color.white;
     [SerializeField] private Color _freezeColor = new Color(0.35f, 0.8f, 1f);
     [SerializeField] private Color _airborneColor = new Color(0.75f, 0.45f, 1f);
+    [SerializeField] private Color _knockdownColor = new Color(0.9f, 0.55f, 0.3f);
+    [SerializeField] private Color _stunColor = new Color(1f, 0.85f, 0.3f);
     [SerializeField] private Color _healColor = new Color(0.35f, 1f, 0.45f);
     [SerializeField] private Color _manaColor = new Color(0.25f, 0.55f, 1f);
     [SerializeField] private HitMarker _hitMarker;
@@ -50,7 +54,7 @@ public class CombatTextUI : MonoBehaviour
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 _canvasRect, vScreen, null, out Vector2 vPosition)) return;
 
-        if (type == TextType.FREEZE || type == TextType.AIRBORNE)
+        if (type is TextType.FREEZE or TextType.AIRBORNE or TextType.KNOCKDOWN or TextType.STUN)
             vPosition.y += 32f;
         else if (type == TextType.MANA)
             vPosition.y -= 32f;
@@ -65,6 +69,8 @@ public class CombatTextUI : MonoBehaviour
         {
             TextType.FREEZE => "빙결",
             TextType.AIRBORNE => "에어본",
+            TextType.KNOCKDOWN => "넘어짐",
+            TextType.STUN => "스턴",
             TextType.HEAL => $"+{fAmount:0.##}",
             TextType.MANA => $"+{fAmount:0.##}",
             _ => fAmount.ToString("0.##"),
@@ -74,6 +80,8 @@ public class CombatTextUI : MonoBehaviour
         {
             TextType.FREEZE => _freezeColor,
             TextType.AIRBORNE => _airborneColor,
+            TextType.KNOCKDOWN => _knockdownColor,
+            TextType.STUN => _stunColor,
             TextType.HEAL => _healColor,
             TextType.MANA => _manaColor,
             _ => _damageColor,

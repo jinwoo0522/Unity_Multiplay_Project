@@ -18,6 +18,7 @@ public class SkillData : ScriptableObject
     public float fAirbornePower;
     public float fAirborneDecay;
     public float fFreezeTime;
+    public float fStunTime;
     public float fManaCost;
     public float fManaCostPerSecond;
     public float fHealAmountPerSecond;

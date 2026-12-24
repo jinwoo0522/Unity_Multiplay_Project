@@ -34,6 +34,7 @@ public class ElfQSkillState : EntityState
         _skill = _player._skillCaster.TryCast(
             NetworkObjectType.ELF_Q_SKILL, _player.transform.position, _player.transform.forward);
         _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
+        _player._statusEffects.Show(StatusEffectType.HEAL);
     }
 
     public override void Exit()
@@ -41,7 +42,9 @@ public class ElfQSkillState : EntityState
         if(_skill.NetworkObject.IsSpawned == true)
             _skill.NetworkObject.Despawn();
 
-        _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
+        _player._statusEffects.Remove(StatusEffectType.HEAL);
+
+        _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 
     protected override void UpdateState(float fTimedelta, uint curState)

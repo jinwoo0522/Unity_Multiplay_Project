@@ -202,7 +202,7 @@ public sealed class SessionManager
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            SceneManager.LoadScene(_gameData.MainMenuSceneName);
+            SceneManager.LoadScene(_gameData.LoadingSceneName);
         }
 
         _isReturningToMainMenu = false;
@@ -248,11 +248,11 @@ public sealed class SessionManager
             return;
 
         SceneEventProgressStatus status = networkManager.SceneManager.LoadScene(
-            _gameData.GameSceneName, LoadSceneMode.Single);
+            _gameData.LoadingSceneName, LoadSceneMode.Single);
 
         if (status != SceneEventProgressStatus.Started)
         {
-            Debug.LogError($"자동 매칭 게임 씬을 열지 못했습니다: {status}");
+            Debug.LogError($"자동 매칭 로딩 씬을 열지 못했습니다: {status}");
             return;
         }
 

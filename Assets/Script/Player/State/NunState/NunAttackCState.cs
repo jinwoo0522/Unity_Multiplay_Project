@@ -29,6 +29,7 @@ public class NunAttackCState : NunAttackBaseState
     readonly Vector3 vDashEffectRotation = new Vector3(0f, -90f, 0f);      // 캐릭터 기준 로컬 회전(Euler)
     readonly Vector3 vFlareEffectPosition = new Vector3(0f, 1.4f, -0.15f);  // 3타 시작 플레어 — 캐릭터 뒤쪽(카메라 쪽)에서 보이도록
 
+    const float fStunTime = 1f;   // 마무리 타격에 맞은 대상의 스턴 시간(초)
     const float fSkillCancelTime = 0.8f;   // 상태 진입 후 스킬 캔슬 가능 시점(초, 1배속 기준)
     bool _isSkillCancelable;
 
@@ -56,5 +57,13 @@ public class NunAttackCState : NunAttackBaseState
         _isSkillCancelable = false;
         // 0초 시점은 StateEvents로 발생하지 않으므로 진입 시 바로 재생
         _effector.PlayAttachedPoolEffect(PoolObjectType.NUN_FLARE_EFFECT, vFlareEffectPosition, Quaternion.identity);
+    }
+
+    protected override void HitHandler(IHitter.HitInfo hitInfo)
+    {
+        base.HitHandler(hitInfo);
+
+        if(hitInfo.Collider.TryGetComponent(out CrowdController crowdController) == true)
+            crowdController.Apply(CrowdController.CC_TAG.STUN, new ICrowdControl.CCData(fStunTime), _stat.transform);
     }
 }

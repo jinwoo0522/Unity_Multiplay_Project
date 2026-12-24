@@ -16,5 +16,7 @@ MonoBehaviour:
   _iMinimumMatchPlayers: 2
   _gameSceneName: Dungeon_Level_1
   _mainMenuSceneName: MainMenu
+  _loadingSceneName: Loading
   _debugSceneName: DebugScene
   _poolPrefabTable: {fileID: 11400000, guid: 7e20341d6613507408f386a1aa7db03d, type: 2}
+  _shaderVariants: {fileID: 20000000, guid: abfbf68cdaf9444408ac1fdb3672a209, type: 2}

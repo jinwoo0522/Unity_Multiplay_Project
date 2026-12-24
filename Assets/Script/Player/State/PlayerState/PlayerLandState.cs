@@ -11,13 +11,18 @@ public class PlayerLandState : EntityState
 
     IEntityRotate _rotate;
 
+    private EntityEffector _effector;
+    private PoolObjectType _dustEffect;
+
     private LandToIdle_Player _landToIdle;
 
-    public PlayerLandState(Player player)
+    public PlayerLandState(Player player, PoolObjectType dustEffect = PoolObjectType.LAND_DUST_EFFECT)
     {
         _aniController = player._aniController;
         _playerMove = player._move;
         _rotate = player._rotate;
+        _effector = player._effector;
+        _dustEffect = dustEffect;
         _landToIdle = new LandToIdle_Player(fLandDuration);
     }
 
@@ -31,6 +36,7 @@ public class PlayerLandState : EntityState
         // 이전 착지가 도중에 끊겼어도 항상 0초부터 센다
         _landToIdle.Reset();
         _aniController._state.Value = (uint)ENTITY.StateType.LAND;    
+        _effector.PlayPoolEffect(_dustEffect);
     }
 
     public override void Exit()

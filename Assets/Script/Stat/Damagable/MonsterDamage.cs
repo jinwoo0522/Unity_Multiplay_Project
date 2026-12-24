@@ -5,6 +5,7 @@ public class MonsterDamage : EntityDamage
 {
     [SerializeField] private float _fHealthGift = 50f;
     [SerializeField] private float _fManaGift = 50f;
+    [SerializeField] private float _fGiftIconDuration = 2f;   // 즉시 회복이라 지속시간이 없어 아이콘만 잠시 보여주는 시간(초)
     protected override void OnDeath()
     {
         if(_damageInfo.Attacker == null) return;
@@ -36,8 +37,10 @@ public class MonsterDamage : EntityDamage
         if(player == null || player._damagable._isDead == true) return;
 
         Stat playerStat = player._stat;
-        playerStat.Heal(_fHealthGift);
-        playerStat.RecoverMana(_fManaGift);
+        if(playerStat.Heal(_fHealthGift) > 0f)
+            player._statusEffects.Show(StatusEffectType.HEAL, _fGiftIconDuration);
+        if(playerStat.RecoverMana(_fManaGift) > 0f)
+            player._statusEffects.Show(StatusEffectType.MANA_RECOVERY, _fGiftIconDuration);
         player._effector.PlayPoolEffect(PoolObjectType.HEAL_EFFECT);
     }
 }
