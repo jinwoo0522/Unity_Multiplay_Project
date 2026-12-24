@@ -8,15 +8,17 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: DissolveMat
-  m_Shader: {fileID: -6465566751694194690, guid: c11a58d7b45ef6e488a7ef271283f60d, type: 3}
+  m_Shader: {fileID: 4800000, guid: 551c8a63b3ce5b24387367c53b1a1b10, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_ValidKeywords:
+  - _ALPHATEST_ON
+  m_InvalidKeywords:
+  - _BRUSHUSEUV_ON
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 2450
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -24,6 +26,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushMap:
+        m_Texture: {fileID: 2800000, guid: 93891f3d628b9394a819dc430403f6a5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _DissolveTexture:
         m_Texture: {fileID: 2800000, guid: a0e334b462eae8e4a9e6476b60560116, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -42,13 +52,34 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BrushScale: 25
+    - _BrushTint: 0.2
+    - _BrushUseUV: 1
     - _DissolveHeight: 0
+    - _Dullness: 0
+    - _EdgeLightStrength: 0
+    - _EdgeRoughness: 0.5
     - _EdgeWidth: 0.05
+    - _GrimeStrength: 0
     - _NoiseScale: 3.3
+    - _PaintThickness: 0.6
+    - _PosterizeStrength: 0.75
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _RimPower: 2
+    - _Surface: 0
+    - _TintStrength: 0.35
+    - _ToneSteps: 8
+    - _UseDissolve: 1
     m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CenterColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     - _EdgeColor: {r: 0.5450981, g: 0, b: 0, a: 1}
+    - _EdgeLightColor: {r: 0.6, g: 0.62, b: 1, a: 1}
+    - _GrimeColor: {r: 0.45, g: 0.39999998, b: 0.33999997, a: 1}
+    - _LightTint: {r: 1, g: 0.9, b: 0.74, a: 1}
+    - _RimColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadowTint: {r: 0.62, g: 0.5, b: 0.95, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1830277438637022509

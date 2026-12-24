@@ -106,6 +106,9 @@ public class ObjectPoolManager
     private void OnSceneLoaded(string sceneName, LoadSceneMode mode,
                    List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
+        // 로딩 씬에서 미리 만들면 게임 씬으로 넘어갈 때 파괴된 오브젝트가 풀에 남는다
+        if (sceneName != GameManager.Instance.GameData.GameSceneName) return;
+
         PreCreate(30);
     }
 

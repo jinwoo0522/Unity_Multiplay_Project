@@ -34,3 +34,5 @@ MonoBehaviour:
     clipName: Knockdown
   - key: 262144
     clipName: Getup
+  - key: 1048576
+    clipName: Stun

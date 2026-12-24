@@ -5,11 +5,13 @@ public class GoblinLandState : EntityState
 {
     private IEntityMovement _move;
     private EntityAnimator _aniController;
+    private EntityEffector _effector;
 
     public GoblinLandState(Goblin goblin)
     {
         _move = goblin._move;
         _aniController = goblin._aniController;
+        _effector = goblin._effector;
     }
 
     public override void Create()
@@ -20,6 +22,7 @@ public class GoblinLandState : EntityState
     public override void Enter()
     {
         _aniController._state.Value = (uint)ENTITY.StateType.LAND;
+        _effector.PlayPoolEffect(PoolObjectType.LAND_DUST_EFFECT);
     }
 
     public override void Exit()

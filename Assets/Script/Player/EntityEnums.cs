@@ -19,6 +19,8 @@ namespace ENTITY
         // 1 << 10 ~ 1 << 16 은 캐릭터 전용 상태가 쓰므로 비워둔다
         KNOCKDOWN = 1 << 17,
         GETUP = 1 << 18,
+        LAY = 1 << 19,
+        STUN = 1 << 20,
     }
 
     public enum UpperStateType : uint

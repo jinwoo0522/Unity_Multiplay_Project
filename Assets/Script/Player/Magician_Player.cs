@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Magician_Player : Player
 {
+    private const float fKnockdownDustTime = 0.45f;   // 넘어지는 모션에서 몸이 바닥에 닿는 시점(초)
+
     [SerializeField] Transform _rightHand;
     [SerializeField] Transform _LeftHand;
     [SerializeField] private Transform _staffHead;    // 라이트닝 발사 위치
@@ -47,7 +49,9 @@ public class Magician_Player : Player
         _stateMachine.CreateState((uint)MAGICIAN.StateType.MOUSE_SKILL, new MagicianMouseSkillState(this, _staffHead));
         _stateMachine.CreateState((uint)MAGICIAN.StateType.Q_SKILL, new MagicianQSkillState(this));
         _stateMachine.CreateState((uint)ENTITY.StateType.FROZEN, new EntityFrozenState(this, _upperStateMachine));
-        _stateMachine.CreateState((uint)ENTITY.StateType.KNOCKDOWN, new EntityKnockdownState(this, _upperStateMachine));
+        _stateMachine.CreateState((uint)ENTITY.StateType.STUN, new EntityStunState(this, _upperStateMachine));
+        _stateMachine.CreateState((uint)ENTITY.StateType.KNOCKDOWN, new EntityKnockdownState(this, fKnockdownDustTime, _upperStateMachine));
+        _stateMachine.CreateState((uint)ENTITY.StateType.LAY, new EntityLayState(this));
         _stateMachine.CreateState((uint)ENTITY.StateType.GETUP, new EntityGetupState(this, _upperStateMachine));
 
         // 기본공격 1 → 2 → 3 → Idle (발사 이후 좌클릭 시 다음 타)
@@ -61,10 +65,11 @@ public class Magician_Player : Player
 
         // 등록 순서가 곧 우선순위 — 사망이 최우선이다
         _stateMachine.CreateAnyTransition(new AnyToDie_Player(_stat, _damagable));
-        _stateMachine.CreateAnyTransition(new AnyToKnockdown_Entity(_crowdController));
+        _stateMachine.CreateAnyTransition(new AnyToKnockdown_Entity(_crowdController, _stateMachine));
         _stateMachine.CreateAnyTransition(new AnyToJump_Player(_input, _aniController, _jump, _crowdController));
         _stateMachine.CreateAnyTransition(new AnyToAirborne_Entity(_crowdController));
         _stateMachine.CreateAnyTransition(new AnyToFrozen_Entity(_crowdController));
+        _stateMachine.CreateAnyTransition(new AnyToStun_Entity(_crowdController));
 
         foreach(ENTITY.StateType state in new[] { ENTITY.StateType.IDLE, ENTITY.StateType.WALK, ENTITY.StateType.RUN })
         {

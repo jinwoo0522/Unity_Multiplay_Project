@@ -21,9 +21,10 @@ MonoBehaviour:
   fAirbornePower: 0
   fAirborneDecay: 0
   fFreezeTime: 0
+  fStunTime: 2.5
   fManaCost: 10
   fManaCostPerSecond: 0
   fHealAmountPerSecond: 0
   fCooldown: 4
-  _icon: {fileID: 21300000, guid: 10f8b56576514ab48ad3ea257bebadbd, type: 3}
+  _icon: {fileID: 21300000, guid: cd4b62cdeaa4e49479e054f194ebcab7, type: 3}
   _cooldownTiming: 0

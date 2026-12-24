@@ -3,6 +3,7 @@ using UnityEngine;
 public class CC_Freeze : ICrowdControl
 {
     public bool isFlag {get; private set;}
+    public float fDuration {get; private set;}
 
     MaterialChanger _matChanger;
     EntityEffector _effector;
@@ -18,6 +19,7 @@ public class CC_Freeze : ICrowdControl
     {
         isFlag = true;
         fTime = data._fValue;
+        fDuration = fTime;
 
         _matChanger.Change(MaterialChanger.MAT_TAG.FROZEN);
         _effector.PlayPoolEffect(PoolObjectType.FROZEN_SMOKE_EFFECT);

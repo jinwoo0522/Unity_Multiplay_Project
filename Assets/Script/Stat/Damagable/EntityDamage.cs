@@ -46,11 +46,12 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
         if (_stat.TakeDamage(damageInfo.Damage, damageInfo.Attacker) <= 0f) return;
         _fInvulnerableUntil = Time.time + _fInvulnerableDuration;
 
-        // 에어본·빙결·넘어짐 중에는 데미지만 넣고 경직 반응은 만들지 않는다
+        // 에어본·빙결·넘어짐·스턴 중에는 데미지만 넣고 경직 반응은 만들지 않는다
         // 여기서 막지 않으면 CC가 풀린 뒤 밀린 플래그가 살아나 뒤늦게 HIT이 재생된다
         if(_crowdController.IsApply(CrowdController.CC_TAG.AIRBORNE) == true) return;
         if(_crowdController.IsApply(CrowdController.CC_TAG.FREEZE) == true) return;
         if(_crowdController.IsApply(CrowdController.CC_TAG.KNOCKDOWN) == true) return;
+        if(_crowdController.IsApply(CrowdController.CC_TAG.STUN) == true) return;
 
         _isHit = true;
 

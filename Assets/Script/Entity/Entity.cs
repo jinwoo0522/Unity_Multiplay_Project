@@ -10,6 +10,7 @@ public abstract class Entity : NetworkBehaviour
     public Stat                 _stat {get; protected set;}
     public IDamagable           _damagable {get; protected set;}
     public CrowdController      _crowdController {get; protected set;}
+    public StatusEffectList     _statusEffects {get; protected set;}
     public StateMachine         _stateMachine {get; protected set;}
     public EntityAnimator       _aniController {get; protected set;}
     public IEntityMovement      _move {get; protected set;}
@@ -31,6 +32,8 @@ public abstract class Entity : NetworkBehaviour
        _effector = GetComponent<EntityEffector>();
        //군중제어 컨트롤러 컴포넌트
        _crowdController = GetComponent<CrowdController>();
+       //효과 아이콘 표시 목록 컴포넌트
+       _statusEffects = GetComponent<StatusEffectList>();
        //움직임 컴포넌트
        _move = GetComponent<IEntityMovement>();
 

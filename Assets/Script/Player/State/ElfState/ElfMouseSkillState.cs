@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 우클릭 스킬 상태 — 시전이 끝날 때까지 무적이며, 흰색 림라이트로 표시한다
 public class ElfMouseSkillState : EntityState
 {
     Elf_Player _player;
@@ -7,6 +8,8 @@ public class ElfMouseSkillState : EntityState
     IEntityMovement _move;
     IEntityRotate _rotate;
     PlayerCamera _playerCamera;
+    private IDamagable _damagable;
+    private MaterialChanger _matChanger;
     private StateMachine _upperStateMachine;
 
     const float fDashSpeed = 10f;
@@ -19,6 +22,8 @@ public class ElfMouseSkillState : EntityState
         _move = player._move;
         _rotate = player._rotate;
         _playerCamera = player.GetComponent<PlayerCamera>();
+        _damagable = player._damagable;
+        _matChanger = player.GetComponent<MaterialChanger>();
         _upperStateMachine = player._upperStateMachine;
     }
     public override void Create()
@@ -32,12 +37,16 @@ public class ElfMouseSkillState : EntityState
     {
         _aniController._state.Value = (uint)ELF.StateType.MOUSE_SKILL;
         _aniController._animator.applyRootMotion = true;
+        _damagable._isInvincible = true;
+        _matChanger.Change(MaterialChanger.MAT_TAG.INVINCIBLE);
         _upperStateMachine.TransitionTo((uint)ENTITY.UpperStateType.EMPTY);   // 상체 잠금
     }
 
     public override void Exit()
     {
         _aniController._animator.applyRootMotion = false;
+        _damagable._isInvincible = false;
+        _matChanger.Restore();
         _upperStateMachine.TransitionFrom((uint)ENTITY.UpperStateType.EMPTY, (uint)ENTITY.UpperStateType.IDLE);    // 상체 복귀
     }
 

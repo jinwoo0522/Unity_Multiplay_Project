@@ -18,6 +18,10 @@ public class AnyToAirborne_Entity : ITransition
         if(_crowdController.IsApply(CrowdController.CC_TAG.FREEZE) == true)
             return false;
 
+        // 스턴도 같은 이유로 STUN을 유지한다
+        if(_crowdController.IsApply(CrowdController.CC_TAG.STUN) == true)
+            return false;
+
         if(_crowdController.IsApply(CrowdController.CC_TAG.AIRBORNE) == true)
             return true;
 

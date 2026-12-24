@@ -3,6 +3,7 @@ using UnityEngine;
 public class CC_AirBorne : ICrowdControl
 {
     public bool isFlag {get; private set;}
+    public float fDuration => 0f;
 
     CharacterController _cct;
 

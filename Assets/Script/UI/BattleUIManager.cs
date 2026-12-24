@@ -7,6 +7,8 @@ public class BattleUIManager : MonoBehaviour
     [SerializeField] private PlayerHUD _playerHUD;
     [SerializeField] private SkillCooldownUI _skillCooldownUI;
     [SerializeField] private CombatTextUI _combatTextUI;
+    [SerializeField] private StatusEffectView _statusEffectView;
+    [SerializeField] private ScreenEdgeFlash _screenEdgeFlash;
 
     private NetworkObject _boundPlayer;
     private PlayerHUDBinder _hudBinder;
@@ -60,6 +62,8 @@ public class BattleUIManager : MonoBehaviour
         _hudBinder.Bind(_playerHUD);
         _skillCooldownBinder.Bind(_skillCooldownUI);
         _combatTextPresenter.Bind(_combatTextUI);
+        _statusEffectView.Bind(player.GetComponent<StatusEffectList>());
+        _screenEdgeFlash.Bind(player.GetComponent<Stat>(), player.GetComponent<StatusEffectList>());
     }
 
     private void Unbind()
@@ -72,6 +76,10 @@ public class BattleUIManager : MonoBehaviour
 
         if (_combatTextPresenter != null)
             _combatTextPresenter.Unbind();
+        if (_statusEffectView != null)
+            _statusEffectView.Unbind();
+        if (_screenEdgeFlash != null)
+            _screenEdgeFlash.Unbind();
 
         _hudBinder = null;
         _skillCooldownBinder = null;
