@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 
 [CreateAssetMenu(fileName = "GameData", menuName = "Scriptable Objects/GameData")]
 public class GameData : ScriptableObject
@@ -10,7 +11,7 @@ public class GameData : ScriptableObject
     public string LoadingSceneName => _loadingSceneName;
     public string DebugSceneName => _debugSceneName;
     public PoolPrefabTable PoolPrefabTable => _poolPrefabTable;
-    public ShaderVariantCollection ShaderVariants => _shaderVariants;
+    public GraphicsStateCollection GraphicsStates => _graphicsStates;
 
     [SerializeField] private int _iMaxPlayers = 5;
     [SerializeField] private int _iMinimumMatchPlayers = 2;
@@ -20,5 +21,5 @@ public class GameData : ScriptableObject
     [SerializeField] private string _loadingSceneName = "Loading";
     [SerializeField] private string _debugSceneName = "DebugScene";
     [SerializeField] private PoolPrefabTable _poolPrefabTable;
-    [SerializeField] private ShaderVariantCollection _shaderVariants;   // 로딩 화면에서 미리 컴파일할 셰이더 목록
+    [SerializeField] private GraphicsStateCollection _graphicsStates;   // 로딩 화면에서 미리 준비할 그래픽 상태 (GraphicsStateRecorder로 기록)
 }

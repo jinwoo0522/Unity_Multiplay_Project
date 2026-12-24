@@ -22,6 +22,15 @@ Shader "Custom/PainterlyLit"
         _GrimeStrength("Grime Strength", Range(0, 1)) = 0.4
         _Dullness("Dullness", Range(0, 1)) = 0.4
 
+        [Header(Paint Bands)]
+        [Toggle] _PaintBands("Use Paint Bands (Map)", Float) = 0
+        _BandSteps("Band Steps", Range(3, 8)) = 5
+        _BandWarp("Band Edge Warp", Range(0, 2)) = 0.9
+        _BandDetail("Band Normal Detail", Range(0, 1)) = 0.3
+        _BandColorStrength("Band Dark Color Strength", Range(0, 1)) = 0.5
+        _BandShadowColor("Band Shadow Color", Color) = (0.3, 0.22, 0.48, 1)
+        _BandDeepColor("Band Deep Color", Color) = (0.16, 0.21, 0.42, 1)
+
         [Header(Surface)]
         [MainTexture] _BaseMap("Albedo", 2D) = "white" {}
         [MainColor] _BaseColor("Color", Color) = (1, 1, 1, 1)
@@ -103,6 +112,7 @@ Shader "Custom/PainterlyLit"
             #pragma multi_compile_instancing
             #pragma instancing_options renderinglayer
 
+            #define PAINTERLY_BANDS
             #include "PainterlyLitInput.hlsl"
             #include "PainterlyLitForward.hlsl"
             ENDHLSL

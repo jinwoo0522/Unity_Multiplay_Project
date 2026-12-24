@@ -606,6 +606,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadingScreen
   _progressBar: {fileID: 1511584840}
   _progressText: {fileID: 1032399199}
+  _loadingText: {fileID: 1826490053}
   _fFillSpeed: 2
 --- !u!114 &1161722320
 MonoBehaviour:

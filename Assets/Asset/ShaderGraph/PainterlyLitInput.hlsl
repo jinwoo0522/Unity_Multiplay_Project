@@ -17,6 +17,8 @@ half4 _GrimeColor;
 half4 _ShadowTint;
 half4 _LightTint;
 half4 _EdgeLightColor;
+half4 _BandShadowColor;
+half4 _BandDeepColor;
 half _Cutoff;
 half _Smoothness;
 half _Metallic;
@@ -34,6 +36,11 @@ half _EdgeLightStrength;
 float _PaintThickness;
 float _BrushScale;
 float _BrushUseUV;
+float _PaintBands;
+float _BandSteps;
+float _BandWarp;
+float _BandDetail;
+float _BandColorStrength;
 UNITY_TEXTURE_STREAMING_DEBUG_VARS;
 CBUFFER_END
 

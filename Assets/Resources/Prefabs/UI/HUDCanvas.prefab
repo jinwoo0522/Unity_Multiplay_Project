@@ -4175,6 +4175,8 @@ MonoBehaviour:
   _damageColor: {r: 0.9411765, g: 0.89411765, b: 0.7764706, a: 1}
   _freezeColor: {r: 0.6117647, g: 0.79607844, b: 0.8666667, a: 1}
   _airborneColor: {r: 0.6901961, g: 0.54509807, b: 0.7882353, a: 1}
+  _knockdownColor: {r: 0.9, g: 0.55, b: 0.3, a: 1}
+  _stunColor: {r: 1, g: 0.85, b: 0.3, a: 1}
   _healColor: {r: 0.56078434, g: 0.7490196, b: 0.3529412, a: 1}
   _manaColor: {r: 0.43529412, g: 0.60784316, b: 0.8392157, a: 1}
   _hitMarker: {fileID: 3130548900400740500}
@@ -4993,7 +4995,7 @@ MonoBehaviour:
   _ring: {fileID: 5513208331101218592}
   _targetMask:
     serializedVersion: 2
-    m_Bits: 961
+    m_Bits: 5057
   _fMaxDistance: 100
   _fRotateSpeed: 90
   _fHoldDuration: 1

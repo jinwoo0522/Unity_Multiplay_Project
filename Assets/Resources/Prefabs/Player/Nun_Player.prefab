@@ -3738,7 +3738,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _aimMask:
     serializedVersion: 2
-    m_Bits: 961
+    m_Bits: 5057
 --- !u!114 &2652629631991513452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3768,7 +3768,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
   _targetMask:
     serializedVersion: 2
-    m_Bits: 640
+    m_Bits: 4736
   _drawGizmo: 1
   _previewCenter: {x: 0, y: 0.25, z: 0}
   _previewHalfExtents: {x: 1, y: 0.25, z: 1}
@@ -3864,6 +3864,7 @@ MonoBehaviour:
   - rid: 8331585859072032860
   - rid: 8331585859072032861
   - rid: 5960367280854925411
+  _enemyEdgeColor: {r: 1, g: 0.08, b: 0.05, a: 1}
   references:
     version: 2
     RefIds:

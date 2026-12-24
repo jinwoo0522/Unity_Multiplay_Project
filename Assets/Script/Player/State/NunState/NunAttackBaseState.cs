@@ -136,6 +136,7 @@ public abstract class NunAttackBaseState : EntityState
         {
             if(col.gameObject == _player.gameObject) continue;
             if(col.TryGetComponent(out IDamagable target) == false || target._isDead) continue;
+            if(target is BreakableProp) continue;   // 항아리·상자로는 조준을 보정하지 않는다
 
             Vector3 vToTarget = col.transform.position - _player.transform.position;
             vToTarget.y = 0f;

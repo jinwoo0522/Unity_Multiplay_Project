@@ -89,11 +89,82 @@ half3 TintLight(half3 light)
     return light * tint / max(dot(tint, lumaWeight), 1e-3);
 }
 
-void AccumulateLight(Light light, BRDFData brdfData, InputData inputData, inout half3 diffuse, inout half3 specular)
+#ifdef PAINTERLY_BANDS
+// 가장 어두운 단계와 가장 밝은 단계의 톤. 완전한 검정이나 흰색으로 날아가지 않게 한다
+#define BAND_MIN_TONE 0.2
+#define BAND_MAX_TONE 0.9
+// 붓 자국 좌표 대비 경계를 휘는 얼룩의 크기
+#define BAND_WARP_SCALE 0.7
+// 잔 붓 자국이 경계에 주는 영향
+#define BAND_BRUSH_INFLUENCE 0.4
+// 여러 조명이 겹쳐 옅어진 캐릭터 그림자를 진하게 하는 배율과, 가장 어두울 때 남기는 밝기
+#define MOVING_SHADOW_BOOST 3.0
+#define MOVING_SHADOW_MIN 0.35
+
+// 빛을 큰 색 덩어리로 나눈다. 밝은 단계는 조명 고유색을 살리고, 어두운 단계는 보라·남색으로 바꾼다
+half3 PaintBandLight(half3 light, float2 brushCoord, float brush)
 {
-    half NdotL = saturate(dot(inputData.normalWS, light.direction));
+    const float3 lumaWeight = float3(0.2126, 0.7152, 0.0722);
+    float luma = max(dot(light, lumaWeight), 1e-4);
+    float tone = sqrt(luma / (1.0 + luma));
+
+    // 큰 얼룩으로 경계를 휘고, 붓 자국으로 끝을 거칠게 한다
+    float2 warpCoord = brushCoord * BAND_WARP_SCALE;
+    float warp = ValueNoise(warpCoord) * 0.7 + ValueNoise(warpCoord * 2.7) * 0.3 - 0.5;
+    // 어두운 곳은 밝기가 고르게 퍼져 있어, 흔들면 경계 대신 얼룩이 생기므로 빛이 약할수록 줄인다
+    float wobble = (warp * _BandWarp + brush * _EdgeRoughness * BAND_BRUSH_INFLUENCE) * smoothstep(0.2, 0.6, tone);
+    float level = tone * _BandSteps + wobble;
+
+    // 경계는 한두 픽셀만 섞어 또렷하면서도 계단 현상이 없게 한다
+    float blend = clamp(fwidth(level), 0.02, 0.5);
+    float stepped = floor(level) + smoothstep(0.5 - blend, 0.5 + blend, frac(level));
+    float bandTone = clamp(stepped / _BandSteps, BAND_MIN_TONE, BAND_MAX_TONE);
+
+    // 중간 단계는 조명색을 진하게(주황 → 적갈), 밝은 단계는 옅게(주황 → 노랑) 한다
+    float3 lightHue = light / max(max(light.r, max(light.g, light.b)), 1e-4);
+    float3 warm = pow(max(lightHue, 1e-4), lerp(1.6, 0.7, smoothstep(0.3, 0.9, bandTone)));
+    float3 cold = lerp(_BandDeepColor.rgb, _BandShadowColor.rgb, smoothstep(BAND_MIN_TONE, 0.4, bandTone));
+    float3 bandHue = lerp(warm / dot(warm, lumaWeight), cold / max(dot(cold, lumaWeight), 1e-3),
+        (1.0 - smoothstep(0.2, 0.5, bandTone)) * _BandColorStrength);
+
+    float bandLuma = bandTone * bandTone / (1.0 - bandTone * bandTone);
+    return bandHue * bandLuma;
+}
+
+// 맵에 구워진 그림자만 적용한 밝기. 실제 그림자와의 차이가 움직이는 물체의 그림자다
+half StaticShadow(uint index, half4 shadowMask)
+{
+#ifdef CALCULATE_BAKED_SHADOWS
+    #if USE_CLUSTER_LIGHT_LOOP
+    int lightIndex = index;
+    #else
+    int lightIndex = GetPerObjectLightIndex(index);
+    #endif
+
+    #if USE_STRUCTURED_BUFFER_FOR_LIGHT_DATA
+    half4 channels = _AdditionalLightsBuffer[lightIndex].occlusionProbeChannels;
+    #else
+    half4 channels = _AdditionalLightsOcclusionProbes[lightIndex];
+    #endif
+    return BakedShadow(shadowMask, channels, half4(GetAdditionalLightShadowStrenth(lightIndex), 0.0, 0.0, 0.0));
+#else
+    return 1.0;
+#endif
+}
+
+// 움직이는 물체에 가려져 사라진 빛
+half3 BlockedLight(Light light, uint index, half4 shadowMask, half3 normalWS)
+{
+    half blocked = max(StaticShadow(index, shadowMask) - light.shadowAttenuation, 0.0);
+    return light.color * (light.distanceAttenuation * blocked * saturate(dot(normalWS, light.direction)));
+}
+#endif
+
+void AccumulateLight(Light light, BRDFData brdfData, InputData inputData, half3 diffuseNormalWS, inout half3 diffuse, inout half3 specular)
+{
+    half NdotL = saturate(dot(diffuseNormalWS, light.direction));
 #ifdef PAINTERLY_HAIR
-    NdotL = saturate((dot(inputData.normalWS, light.direction) + _LightWrap) / (1.0 + _LightWrap));
+    NdotL = saturate((dot(diffuseNormalWS, light.direction) + _LightWrap) / (1.0 + _LightWrap));
 #endif
     half3 radiance = light.color * (light.distanceAttenuation * light.shadowAttenuation * NdotL);
 
@@ -137,7 +208,18 @@ half4 PainterlyFragment(Varyings input) : SV_Target
     inputData.normalWS = PaintNormal(inputData.normalWS, positionDx, positionDy,
         BrushStroke(brushCoord + brushDx, brushDx, brushDy) - brush,
         BrushStroke(brushCoord + brushDy, brushDx, brushDy) - brush);
-    InitializeBakedGIData(input, inputData);
+
+    half3 diffuseNormalWS = inputData.normalWS;
+#ifdef PAINTERLY_BANDS
+    // 노멀맵이 색 덩어리를 잘게 부수지 않게, 확산광에는 완만한 노멀을 쓴다
+    if (_PaintBands > 0.5)
+        diffuseNormalWS = normalize(lerp(normalize(input.normalWS), inputData.normalWS, _BandDetail));
+#endif
+    InputData bakedInput = inputData;
+    bakedInput.normalWS = diffuseNormalWS;
+    InitializeBakedGIData(input, bakedInput);
+    inputData.bakedGI = bakedInput.bakedGI;
+    inputData.shadowMask = bakedInput.shadowMask;
 
     // 캐릭터가 어두운 배경에 묻히지 않게 위쪽 윤곽에 빛을 두른다
     half3 surfaceNormal = normalize(input.normalWS);
@@ -155,6 +237,15 @@ half4 PainterlyFragment(Varyings input) : SV_Target
 
     half4 shadowMask = CalculateShadowMask(inputData);
     AmbientOcclusionFactor aoFactor = CreateAmbientOcclusionFactor(inputData, surfaceData);
+#ifdef PAINTERLY_BANDS
+    // 틈새 음영이 단계 경계를 깨지 않게, 조명에서 빼 두었다가 단계를 나눈 뒤 곱한다
+    half bandOcclusion = aoFactor.indirectAmbientOcclusion;
+    if (_PaintBands > 0.5)
+    {
+        aoFactor.directAmbientOcclusion = 1.0;
+        aoFactor.indirectAmbientOcclusion = 1.0;
+    }
+#endif
     uint meshRenderingLayers = GetMeshRenderingLayer();
     Light mainLight = GetMainLight(inputData, shadowMask, aoFactor);
     MixRealtimeAndBakedGI(mainLight, inputData.normalWS, inputData.bakedGI);
@@ -167,8 +258,9 @@ half4 PainterlyFragment(Varyings input) : SV_Target
 #ifdef _LIGHT_LAYERS
     if (IsMatchingLightLayer(mainLight.layerMask, meshRenderingLayers))
 #endif
-        AccumulateLight(mainLight, brdfData, inputData, diffuse, specular);
+        AccumulateLight(mainLight, brdfData, inputData, diffuseNormalWS, diffuse, specular);
 
+    half3 blockedLight = 0.0;
 #if defined(_ADDITIONAL_LIGHTS)
     uint pixelLightCount = GetAdditionalLightsCount();
 
@@ -181,7 +273,12 @@ half4 PainterlyFragment(Varyings input) : SV_Target
         #ifdef _LIGHT_LAYERS
         if (IsMatchingLightLayer(light.layerMask, meshRenderingLayers))
         #endif
-            AccumulateLight(light, brdfData, inputData, diffuse, specular);
+        {
+            AccumulateLight(light, brdfData, inputData, diffuseNormalWS, diffuse, specular);
+        #ifdef PAINTERLY_BANDS
+            blockedLight += BlockedLight(light, lightIndex, shadowMask, diffuseNormalWS);
+        #endif
+        }
     }
     #endif
 
@@ -190,11 +287,34 @@ half4 PainterlyFragment(Varyings input) : SV_Target
         #ifdef _LIGHT_LAYERS
         if (IsMatchingLightLayer(light.layerMask, meshRenderingLayers))
         #endif
-            AccumulateLight(light, brdfData, inputData, diffuse, specular);
+        {
+            AccumulateLight(light, brdfData, inputData, diffuseNormalWS, diffuse, specular);
+        #ifdef PAINTERLY_BANDS
+            blockedLight += BlockedLight(light, lightIndex, shadowMask, diffuseNormalWS);
+        #endif
+        }
     LIGHT_LOOP_END
 #endif
 
-    half3 color = brdfData.diffuse * TintLight(PosterizeLight(diffuse, brush)) + specular + surfaceData.emission;
+    half3 paintedLight = TintLight(PosterizeLight(diffuse, brush));
+#ifdef PAINTERLY_BANDS
+    if (_PaintBands > 0.5)
+    {
+        // 그림자까지 단계로 나누면 얼룩으로 부서지므로, 그림자 없는 빛을 나눈 뒤 따로 덮는다
+        const half3 lumaWeight = half3(0.2126, 0.7152, 0.0722);
+        // 방향광은 혼자서도 그림자가 뚜렷하고 벽 그림자까지 포함하므로 진하게 하지 않는다
+        half3 blockedMainLight = mainLight.color * (mainLight.distanceAttenuation * (1.0 - mainLight.shadowAttenuation)
+            * saturate(dot(diffuseNormalWS, mainLight.direction)));
+        half3 unblockedLight = diffuse + blockedLight + blockedMainLight;
+        half blockedLuma = dot(blockedLight, lumaWeight) * MOVING_SHADOW_BOOST + dot(blockedMainLight, lumaWeight);
+        half movingShadow = max(1.0 - blockedLuma / max(dot(unblockedLight, lumaWeight), 1e-3), MOVING_SHADOW_MIN);
+
+        paintedLight = PaintBandLight(unblockedLight, brushCoord, brush) * (bandOcclusion * movingShadow);
+        specular *= bandOcclusion;
+    }
+#endif
+
+    half3 color = brdfData.diffuse * paintedLight + specular + surfaceData.emission;
     return half4(MixFog(color, inputData.fogCoord), 1.0);
 }
 

@@ -138,7 +138,7 @@ MonoBehaviour:
         _vHalfExtents: {x: 2, y: 0.25, z: 2}
         _targetMask:
           serializedVersion: 2
-          m_Bits: 640
+          m_Bits: 4736
         _onHit:
         - rid: 8331586036160790626
         - rid: 5960367280854925413
