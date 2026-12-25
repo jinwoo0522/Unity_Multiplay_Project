@@ -154,7 +154,7 @@ MonoBehaviour:
         _vOffset: {x: 0, y: 0, z: 0}
         _targetMask:
           serializedVersion: 2
-          m_Bits: 960
+          m_Bits: 5056
         _onHit:
         - rid: 8331586036160790622
         - rid: 5960367321049727073

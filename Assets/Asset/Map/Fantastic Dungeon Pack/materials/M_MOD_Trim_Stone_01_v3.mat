@@ -27,7 +27,8 @@ Material:
   m_ValidKeywords:
   - _METALLICSPECGLOSSMAP
   - _NORMALMAP
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _PAINTBANDS_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -104,6 +105,10 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
+    - _BandColorStrength: 0.5
+    - _BandDetail: 0.3
+    - _BandSteps: 5
+    - _BandWarp: 0.9
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BrushScale: 3
@@ -128,6 +133,7 @@ Material:
     - _GrimeStrength: 0.4
     - _Metallic: 0
     - _OcclusionStrength: 1
+    - _PaintBands: 1
     - _PaintThickness: 12
     - _Parallax: 0.005
     - _PosterizeStrength: 0.75
@@ -145,6 +151,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
+    - _BandDeepColor: {r: 0.16, g: 0.21, b: 0.42, a: 1}
+    - _BandShadowColor: {r: 0.3, g: 0.22, b: 0.48, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EdgeLightColor: {r: 0.6, g: 0.62, b: 1, a: 1}

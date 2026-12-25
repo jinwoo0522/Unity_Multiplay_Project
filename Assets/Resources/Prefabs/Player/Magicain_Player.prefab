@@ -967,7 +967,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _aimMask:
     serializedVersion: 2
-    m_Bits: 961
+    m_Bits: 5057
 --- !u!114 &3986771494508981848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1051,6 +1051,7 @@ MonoBehaviour:
   - rid: 8331585859072032864
   - rid: 8331585859072032865
   - rid: 5960367280854925410
+  _enemyEdgeColor: {r: 1, g: 0.08, b: 0.05, a: 1}
   references:
     version: 2
     RefIds:

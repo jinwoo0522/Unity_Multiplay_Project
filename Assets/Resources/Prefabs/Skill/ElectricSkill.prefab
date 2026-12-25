@@ -141,10 +141,11 @@ MonoBehaviour:
       type: {class: SkillSphereCast, ns: , asm: Assembly-CSharp}
       data:
         _fDelay: 0
+        _fDuration: 0
         _vOffset: {x: 0, y: 0, z: 0}
         _targetMask:
           serializedVersion: 2
-          m_Bits: 960
+          m_Bits: 5056
         _onHit:
         - rid: 8331586036160790622
         - rid: 8331586036160790623
@@ -179,7 +180,9 @@ MonoBehaviour:
     _startTiming: 0
     _endTiming: 1
     _bFollow: 1
+    _vPositionOffset: {x: 0, y: 0, z: 0}
   - _effectType: 0
     _startTiming: 1
     _endTiming: 0
     _bFollow: 0
+    _vPositionOffset: {x: 0, y: 0, z: 0}

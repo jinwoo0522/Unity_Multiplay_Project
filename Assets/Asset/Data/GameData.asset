@@ -19,4 +19,4 @@ MonoBehaviour:
   _loadingSceneName: Loading
   _debugSceneName: DebugScene
   _poolPrefabTable: {fileID: 11400000, guid: 7e20341d6613507408f386a1aa7db03d, type: 2}
-  _shaderVariants: {fileID: 20000000, guid: abfbf68cdaf9444408ac1fdb3672a209, type: 2}
+  _graphicsStates: {fileID: -6766982352335285333, guid: a27383cb9a3a8dd419c36f187cd1c932, type: 3}
