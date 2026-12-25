@@ -684,6 +684,7 @@ GameObject:
   - component: {fileID: 4480348212269762943}
   - component: {fileID: 7980337004619088450}
   - component: {fileID: 337157750765350132}
+  - component: {fileID: 3882612670829908514}
   m_Layer: 7
   m_Name: Magicain_Player
   m_TagString: Player
@@ -1157,6 +1158,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StunEffect
   _effect: {fileID: 2482611244178292534}
+--- !u!114 &3882612670829908514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7576251448233022070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f359dbeb4020134bacbc42c3c5491d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevel
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &7915117736848080035
 GameObject:
   m_ObjectHideFlags: 0

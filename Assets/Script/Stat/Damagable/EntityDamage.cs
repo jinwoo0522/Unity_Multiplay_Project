@@ -12,12 +12,15 @@ public abstract class EntityDamage : MonoBehaviour , IDamagable
     [SerializeField] private float _fInvulnerableDuration = 0.55f;
     protected Stat _stat;
     protected CrowdController _crowdController;
+    protected Vector3 BodyCenter => transform.TransformPoint(_cct.center);
     private float _fInvulnerableUntil;
+    private CharacterController _cct;
 
     protected virtual void Awake()
     {
         _stat = GetComponent<Stat>();
         _crowdController = GetComponent<CrowdController>();
+        _cct = GetComponent<CharacterController>();
         // 사망 판정은 HP 변경을 구독해 처리한다 — Hit을 거치지 않는 감소(낙사·도트)도 함께 잡힌다
         _stat.StatChanged += HandleStatChanged;
     }

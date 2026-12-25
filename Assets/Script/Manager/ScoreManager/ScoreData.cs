@@ -6,4 +6,6 @@ public class ScoreData
     public int    kills;
     public int    deaths;
     public int    roundWins;
+    public int    level = 1;   // 라운드가 바뀌어도 유지되는 성장 진행도 (PlayerLevel이 갱신)
+    public int    exp;
 }

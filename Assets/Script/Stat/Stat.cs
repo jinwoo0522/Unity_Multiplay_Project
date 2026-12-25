@@ -15,6 +15,7 @@ public class Stat : NetworkBehaviour
         DAMAGE,
         WALK_SPEED,
         RUN_SPEED,
+        SKILL_DAMAGE,
         END,
     }
     // 네트워크 동기화가 필요 없는 원본 설정값을 외부가 읽도록 노출 (쓰기는 막는다)
@@ -41,6 +42,7 @@ public class Stat : NetworkBehaviour
             StatList[(int)STAT_TAG.DAMAGE] = Stat_Data.fAttackDamage;
             StatList[(int)STAT_TAG.WALK_SPEED] = Stat_Data.fWalkSpeed;
             StatList[(int)STAT_TAG.RUN_SPEED] = Stat_Data.fRunSpeed;
+            StatList[(int)STAT_TAG.SKILL_DAMAGE] = 0f;
 
             _manaRegenerator = new ManaRegenerator(this, Stat_Data.fManaRegen);
         }
@@ -79,6 +81,19 @@ public class Stat : NetworkBehaviour
     public float Get_Stat(STAT_TAG tag)
     {
         return StatList[(int)tag];
+    }
+
+    // 평타 피해 = 공격력 + 레벨로 얻은 스킬피해량
+    public float GetBasicAttackDamage()
+    {
+        return Get_Stat(STAT_TAG.DAMAGE) + Get_Stat(STAT_TAG.SKILL_DAMAGE);
+    }
+
+    // 스킬 피해 = 공격력 + 스킬 기본 피해 + 스킬피해량 × 스킬별 비율(%)
+    public float GetSkillDamage(SkillData data)
+    {
+        return Get_Stat(STAT_TAG.DAMAGE) + data.fDamage
+            + Get_Stat(STAT_TAG.SKILL_DAMAGE) * data.fSkillDamagePercent / 100f;
     }
 
     public float TakeDamage(float fDamage, Transform attacker)

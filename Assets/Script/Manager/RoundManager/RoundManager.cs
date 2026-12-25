@@ -126,6 +126,8 @@ public class RoundManager : NetworkBehaviour
         }
         _playerSpawner.DespawnPlayers();
         _playerSpawner.SpawnPlayers(_readyClients.ToList());
+        foreach (BreakableProp prop in FindObjectsByType<BreakableProp>(FindObjectsSortMode.None))
+            prop.Restore();
         _monsterSpawner.RespawnGoblins();
 
         _deadPlayers.Clear();

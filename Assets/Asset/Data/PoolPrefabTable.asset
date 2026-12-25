@@ -82,3 +82,7 @@ MonoBehaviour:
     _prefab: {fileID: 787706766786020661, guid: 0e4d7958db320ea4ca7ff1d67f615e46, type: 3}
   - _type: 24
     _prefab: {fileID: 8109409008830620678, guid: eb6a80ecc5252e84f971d0ef0cf61c25, type: 3}
+  - _type: 25
+    _prefab: {fileID: 5779671345102564974, guid: 22e0507973b6c514f84dbb16a1bdfef1, type: 3}
+  - _type: 26
+    _prefab: {fileID: 4557073698510574151, guid: f427b4743cc6dcc40b52913e4aece92d, type: 3}

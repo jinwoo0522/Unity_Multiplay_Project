@@ -44,7 +44,7 @@ public class PlayerMovement : NetworkBehaviour ,IJumpMovement, IEntityMovement
         
         vMoveDir = transform.right * MoveDir.x + transform.forward * MoveDir.y;
 
-        float fSpeed = isSprint ? playerData.fRunSpeed : playerData.fWalkSpeed;
+        float fSpeed = _stat.Get_Stat(isSprint ? Stat.STAT_TAG.RUN_SPEED : Stat.STAT_TAG.WALK_SPEED);
         // 넉백 적용 (수평)
 
         _cct.Move(vMoveDir * Time.deltaTime * fSpeed);

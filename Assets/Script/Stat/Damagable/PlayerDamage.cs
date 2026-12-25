@@ -21,7 +21,11 @@ public class PlayerDamage : EntityDamage
         // 점수 ID는 디버그 더미면 가짜 ID, 아니면 OwnerClientId
         ulong victimId = DebugDummies.GetScoreId(victim);
         if (_damageInfo.Attacker != null && _damageInfo.Attacker.TryGetComponent(out Player killer))
+        {
             GameManager.Instance.scoreManager.RegisterKill(DebugDummies.GetScoreId(killer.NetworkObject), victimId);
+            if (killer.gameObject != gameObject)
+                killer._level.GainExp(GameManager.Instance.GameData.LevelExpTable.PlayerKillExp, BodyCenter);
+        }
         else
             GameManager.Instance.scoreManager.RegisterDeath(victimId);
     }

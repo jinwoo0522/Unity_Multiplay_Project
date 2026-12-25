@@ -19,4 +19,5 @@ MonoBehaviour:
   _loadingSceneName: Loading
   _debugSceneName: DebugScene
   _poolPrefabTable: {fileID: 11400000, guid: 7e20341d6613507408f386a1aa7db03d, type: 2}
+  _levelExpTable: {fileID: 11400000, guid: 147c4011f742da1418a4b5bc69c12957, type: 2}
   _graphicsStates: {fileID: -6766982352335285333, guid: a27383cb9a3a8dd419c36f187cd1c932, type: 3}

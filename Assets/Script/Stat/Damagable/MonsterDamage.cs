@@ -36,6 +36,8 @@ public class MonsterDamage : EntityDamage
         Player player = _damageInfo.Attacker.GetComponent<Player>();
         if(player == null || player._damagable._isDead == true) return;
 
+        player._level.GainExp(GameManager.Instance.GameData.LevelExpTable.GoblinKillExp, BodyCenter);
+
         Stat playerStat = player._stat;
         if(playerStat.Heal(_fHealthGift) > 0f)
             player._statusEffects.Show(StatusEffectType.HEAL, _fGiftIconDuration);
