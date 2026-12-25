@@ -23,6 +23,11 @@ public class WorldHPPresenter : MonoBehaviour
         _view.SetName(strName);
     }
 
+    public void SetLevel(int iLevel)
+    {
+        _view.SetLevel(iLevel);
+    }
+
     private void HPStatEvent(Stat.STAT_TAG tag)
     {
         if (tag == Stat.STAT_TAG.HP || tag == Stat.STAT_TAG.MAX_HP)

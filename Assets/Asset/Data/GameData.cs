@@ -12,6 +12,7 @@ public class GameData : ScriptableObject
     public string DebugSceneName => _debugSceneName;
     public PoolPrefabTable PoolPrefabTable => _poolPrefabTable;
     public GraphicsStateCollection GraphicsStates => _graphicsStates;
+    public LevelExpTable LevelExpTable => _levelExpTable;
 
     [SerializeField] private int _iMaxPlayers = 5;
     [SerializeField] private int _iMinimumMatchPlayers = 2;
@@ -21,5 +22,6 @@ public class GameData : ScriptableObject
     [SerializeField] private string _loadingSceneName = "Loading";
     [SerializeField] private string _debugSceneName = "DebugScene";
     [SerializeField] private PoolPrefabTable _poolPrefabTable;
+    [SerializeField] private LevelExpTable _levelExpTable;
     [SerializeField] private GraphicsStateCollection _graphicsStates;   // 로딩 화면에서 미리 준비할 그래픽 상태 (GraphicsStateRecorder로 기록)
 }

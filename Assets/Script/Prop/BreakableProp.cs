@@ -34,6 +34,7 @@ public class BreakableProp : NetworkBehaviour, IDamagable
     private readonly NetworkVariable<bool> _isBroken = new NetworkVariable<bool>();
     private Renderer _renderer;
     private Collider[] _colliders;
+    private Pose[] _fragmentPoses;       // 복구할 때 되돌릴 조각들의 처음 자리
     private NavMeshObstacle _obstacle;   // 고블린이 돌아가게 하고, 부서지면 길을 연다
 
     public override void OnNetworkSpawn()
@@ -41,7 +42,7 @@ public class BreakableProp : NetworkBehaviour, IDamagable
         _isBroken.OnValueChanged += HandleBrokenChanged;
 
         if (_isBroken.Value == true)
-            HideIntact();
+            SetIntact(false);
     }
 
     public override void OnNetworkDespawn()
@@ -56,7 +57,15 @@ public class BreakableProp : NetworkBehaviour, IDamagable
         _damageInfo = damageInfo;
         _isBroken.Value = true;
         PlayBreak_ClientRpc(damageInfo.Point);
+        if (damageInfo.Attacker.TryGetComponent(out Player player))
+            player._level.GainExp(GameManager.Instance.GameData.LevelExpTable.PropBreakExp, _renderer.bounds.center);
         BreakStackedProps(damageInfo);
+    }
+
+    // 서버 전용 — 라운드가 새로 시작될 때 부서진 소품을 원래대로 되돌린다
+    public void Restore()
+    {
+        _isBroken.Value = false;
     }
 
     private void Awake()
@@ -65,6 +74,10 @@ public class BreakableProp : NetworkBehaviour, IDamagable
         AddHitTrigger();
         _colliders = GetComponents<Collider>();
         _obstacle = GetComponent<NavMeshObstacle>();
+
+        _fragmentPoses = new Pose[_fragments.Length];
+        for (int i = 0; i < _fragments.Length; i++)
+            _fragments[i].transform.GetLocalPositionAndRotation(out _fragmentPoses[i].position, out _fragmentPoses[i].rotation);
     }
 
     // 낮은 소품도 근접 공격에 맞게 피격 판정만 위로 늘린다. 트리거라서 이동은 막지 않는다
@@ -96,16 +109,38 @@ public class BreakableProp : NetworkBehaviour, IDamagable
         }
     }
 
-    private void HandleBrokenChanged(bool isPrevious, bool isCurrent) => HideIntact();
-
-    private void HideIntact()
+    private void HandleBrokenChanged(bool isPrevious, bool isCurrent)
     {
-        _isDead = true;
-        _renderer.enabled = false;
-        _obstacle.enabled = false;
+        if (isCurrent == false)
+            ResetFragments();
+
+        SetIntact(isCurrent == false);
+    }
+
+    private void SetIntact(bool isIntact)
+    {
+        _isDead = isIntact == false;
+        _renderer.enabled = isIntact;
+        _obstacle.enabled = isIntact;
 
         foreach (Collider col in _colliders)
-            col.enabled = false;
+            col.enabled = isIntact;
+    }
+
+    // 다음에 다시 부서질 수 있게 날아가고 줄어든 조각을 처음 상태로 되돌린다
+    private void ResetFragments()
+    {
+        StopAllCoroutines();
+        _fragmentRoot.SetActive(false);
+
+        for (int i = 0; i < _fragments.Length; i++)
+        {
+            Rigidbody fragment = _fragments[i];
+            fragment.transform.SetLocalPositionAndRotation(_fragmentPoses[i].position, _fragmentPoses[i].rotation);
+            fragment.transform.localScale = Vector3.one;
+            fragment.isKinematic = false;
+            fragment.GetComponent<Collider>().enabled = true;
+        }
     }
 
     [ClientRpc]

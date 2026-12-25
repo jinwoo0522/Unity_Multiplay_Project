@@ -3466,6 +3466,7 @@ GameObject:
   - component: {fileID: 6736900466456902445}
   - component: {fileID: 5448350083160107685}
   - component: {fileID: 925226832764547022}
+  - component: {fileID: 6861128023108578474}
   m_Layer: 7
   m_Name: Nun_Player
   m_TagString: Player
@@ -3968,6 +3969,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StunEffect
   _effect: {fileID: 4645194132471193660}
+--- !u!114 &6861128023108578474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328018624116129449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f359dbeb4020134bacbc42c3c5491d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevel
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &2103816091866136162
 GameObject:
   m_ObjectHideFlags: 0

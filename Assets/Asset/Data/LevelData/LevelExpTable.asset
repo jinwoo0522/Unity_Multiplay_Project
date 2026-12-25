@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71499fa30ffef3f4fbf2600a35392313, type: 3}
+  m_Name: LevelExpTable
+  m_EditorClassIdentifier: Assembly-CSharp::LevelExpTable
+  _requiredExps: 2800000037000000460000005500000064000000730000008200000091000000a0000000af000000be000000cd000000dc000000eb000000fa00000009010000180100002701000036010000
+  _iPlayerKillExp: 50
+  _iGoblinKillExp: 25
+  _iPropBreakExp: 2
+  _iExpPerOrb: 2
+  _iMaxOrbCount: 12
+  _fOrbFloatSeconds: 0.6
+  _fOrbHomeSeconds: 0.5
+  _fOrbIntervalSeconds: 0.06

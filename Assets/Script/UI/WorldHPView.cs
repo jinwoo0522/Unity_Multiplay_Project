@@ -9,7 +9,10 @@ public class WorldHPView : MonoBehaviour
     [SerializeField] private Image _damageTrail;
     [SerializeField] private float _fTrailHoldTime = 0.3f;
     [SerializeField] private float _fTrailShrinkTime = 0.5f;
+    [SerializeField] private Color _levelColor = new Color(0.55f, 1f, 0.35f);
 
+    private string _strName;
+    private int _iLevel;   // 0이면 레벨이 없는 대상(몬스터)이라 이름만 표시한다
     private float _fTrailRatio = 1f;
     private float _fTrailTimer;
 
@@ -36,7 +39,14 @@ public class WorldHPView : MonoBehaviour
 
     public void SetName(string strName)
     {
-        _nameText.text = strName;
+        _strName = strName;
+        RefreshNameText();
+    }
+
+    public void SetLevel(int iLevel)
+    {
+        _iLevel = iLevel;
+        RefreshNameText();
     }
 
     private void Awake()
@@ -56,6 +66,13 @@ public class WorldHPView : MonoBehaviour
         }
 
         UpdateTrail();
+    }
+
+    private void RefreshNameText()
+    {
+        _nameText.text = _iLevel > 0
+            ? $"<color=#{ColorUtility.ToHtmlStringRGB(_levelColor)}>Lv.{_iLevel}</color> {_strName}"
+            : _strName;
     }
 
     private void UpdateTrail()

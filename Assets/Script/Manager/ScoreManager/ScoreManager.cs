@@ -36,6 +36,14 @@ public class ScoreManager
         Changed?.Invoke(clientId);
     }
 
+    // 레벨은 PlayerLevel이 ScoreData에 직접 기록하므로 점수판 갱신만 알린다
+    public void NotifyLevelChanged(ulong clientId)
+    {
+        // 세션 종료로 점수가 먼저 지워진 뒤 플레이어가 디스폰될 수 있다
+        if (!_scores.ContainsKey(clientId)) return;
+        Changed?.Invoke(clientId);
+    }
+
     public void AddRoundWin(ulong clientId)
     {
         if (!_scores.TryGetValue(clientId, out ScoreData data)) return;

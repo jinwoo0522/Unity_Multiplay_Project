@@ -22,7 +22,6 @@ public class DamageOnCollision : ICollisionEventModule
             Damage = FinalDamage(), Attacker = _skill.Owner.transform, Point = col.ClosestPoint(_skill.transform.position)});
     }
 
-    // 최종 데미지 = Owner 현재 공격력 + 기본 데미지
     private float FinalDamage()
-        => _skill.Owner.GetComponent<Stat>().Get_Stat(Stat.STAT_TAG.DAMAGE) + _skill.Data.fDamage;
+        => _skill.Owner.GetComponent<Stat>().GetSkillDamage(_skill.Data);
 }

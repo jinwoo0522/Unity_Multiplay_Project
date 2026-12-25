@@ -39,6 +39,7 @@ public class NunDashSkillState : NunSkillState
     Player_Input _input;
     PlayerCamera _playerCamera;
     Nun_Player _player;
+    readonly SkillData _skillData;
 
     public NunDashSkillState(Nun_Player player) : base(player, NUN.StateType.MOUSE_SKILL)
     {
@@ -49,6 +50,7 @@ public class NunDashSkillState : NunSkillState
         _hitter = player._hitter;
         _stat = player._stat;
         _effector = player._effector;
+        player._skillCaster.TryGetSkillData(NetworkObjectType.NUN_MOUSE_SKILL, out _skillData);
     }
 
     // 마나는 진입 시 선차감 — 진입 전환(StateToSkill_Nun)에서 이미 마나·쿨타임을 확인했다
@@ -99,7 +101,7 @@ public class NunDashSkillState : NunSkillState
     void HitHandler(IHitter.HitInfo hitInfo)
     {
         hitInfo.Target.Hit(new IDamagable.DamageInfo{
-            Damage = _stat.Get_Stat(Stat.STAT_TAG.DAMAGE), Attacker = _stat.transform, Point = hitInfo.Point});
+            Damage = _stat.GetSkillDamage(_skillData), Attacker = _stat.transform, Point = hitInfo.Point});
         _effector.PlayPoolEffect(PoolObjectType.NUN_HIT_EFFECT, hitInfo.Point);
 
         if(hitInfo.Collider.TryGetComponent(out CrowdController crowdController) == true)

@@ -10156,6 +10156,7 @@ GameObject:
   - component: {fileID: 6989814756539507924}
   - component: {fileID: 806487553954362260}
   - component: {fileID: 6008460507826901283}
+  - component: {fileID: 3561209938452093546}
   m_Layer: 7
   m_Name: Golem_Player
   m_TagString: Player
@@ -10655,6 +10656,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StunEffect
   _effect: {fileID: 549411049524106020}
+--- !u!114 &3561209938452093546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4754220212716445872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f359dbeb4020134bacbc42c3c5491d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevel
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &4993173485944839245
 GameObject:
   m_ObjectHideFlags: 0

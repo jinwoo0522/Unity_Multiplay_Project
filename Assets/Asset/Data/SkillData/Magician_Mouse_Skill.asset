@@ -15,12 +15,14 @@ MonoBehaviour:
   fSpeed: 0
   fLifetime: 1
   fDamage: 12
+  fSkillDamagePercent: 100
   fRadius: 0.5
   fKnockbackPower: 0
   fKnockbackDecay: 0
   fAirbornePower: 0
   fAirborneDecay: 0
   fFreezeTime: 0
+  fStunTime: 0
   fManaCost: 30
   fManaCostPerSecond: 0
   fHealAmountPerSecond: 0

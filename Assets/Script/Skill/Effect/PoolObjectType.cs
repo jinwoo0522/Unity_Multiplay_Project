@@ -26,4 +26,6 @@ public enum PoolObjectType
     LAND_DUST_EFFECT,
     GOLEM_LAND_DUST_EFFECT,
     PROP_BREAK_SMOKE_EFFECT,
+    EXP_ORB,
+    LEVEL_UP_EFFECT,
 }

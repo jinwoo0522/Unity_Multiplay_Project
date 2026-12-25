@@ -6,6 +6,7 @@ public class PlayerHUDBinder : NetworkBehaviour
     private Stat _stat;
     private Player _player;
     private PlayerHUD _hud;
+    private float _fPrevHp;
 
     private void Awake()
     {
@@ -18,13 +19,18 @@ public class PlayerHUDBinder : NetworkBehaviour
         Unbind();
 
         _hud = hud;
+        _fPrevHp = _stat.Get_Stat(Stat.STAT_TAG.HP);
         _stat.StatChanged += OnStatChanged;
         _player.DisplayNameChanged += _hud.SetName;
+        _player._level.Changed += RefreshExp;
 
         _hud.SetName(_player.DisplayName);
-        _hud.SetIcon(((Player_Data)_stat._data).Icon);
+        Player_Data data = (Player_Data)_stat._data;
+        _hud.SetIcon(data.Icon, data.IdleFrames, data.IdleFrameRate);
+        _hud.SetHitFrames(data.HitFrames, data.HitFrameRate);
         RefreshHp();
         RefreshMana();
+        RefreshExp();
     }
 
     public void Unbind()
@@ -33,6 +39,7 @@ public class PlayerHUDBinder : NetworkBehaviour
 
         _stat.StatChanged -= OnStatChanged;
         _player.DisplayNameChanged -= _hud.SetName;
+        _player._level.Changed -= RefreshExp;
         _hud = null;
     }
 
@@ -52,9 +59,17 @@ public class PlayerHUDBinder : NetworkBehaviour
 
     private void RefreshHp()
     {
-        _hud.SetHp(
-            _stat.Get_Stat(Stat.STAT_TAG.HP),
-            _stat.Get_Stat(Stat.STAT_TAG.MAX_HP));
+        float fHp = _stat.Get_Stat(Stat.STAT_TAG.HP);
+        if (fHp < _fPrevHp)
+            _hud.PlayHit();
+        _fPrevHp = fHp;
+
+        _hud.SetHp(fHp, _stat.Get_Stat(Stat.STAT_TAG.MAX_HP));
+    }
+
+    private void RefreshExp()
+    {
+        _hud.SetExp(_player._level.Level, _player._level.Exp, _player._level.RequiredExp);
     }
 
     private void RefreshMana()

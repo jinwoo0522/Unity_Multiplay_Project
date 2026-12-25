@@ -122,8 +122,9 @@ public class DebugSceneController : MonoBehaviour
 
         NetworkObject networkObject = dummy.GetComponent<NetworkObject>();
         ulong scoreId = DebugDummies.Register(networkObject);
-        networkObject.Spawn();
+        // 스폰할 때 저장된 레벨을 읽으므로 점수 항목을 먼저 만든다
         GameManager.Instance.scoreManager.AddPlayer(scoreId, DebugDummies.GetDisplayName(networkObject));
+        networkObject.Spawn();
 
         // 스폰 시 PlayerMovement가 커서를 잠그므로 패널 상태에 맞춰 되돌린다
         ApplyPanelState();

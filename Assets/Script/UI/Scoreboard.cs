@@ -71,7 +71,8 @@ public class Scoreboard : NetworkBehaviour
             name        = data.name,
             kills       = data.kills,
             deaths      = data.deaths,
-            roundWins   = data.roundWins
+            roundWins   = data.roundWins,
+            level       = data.level
         };
 
         for (int i = 0; i < _scoreList.Count; i++)
@@ -105,7 +106,7 @@ public class Scoreboard : NetworkBehaviour
             ui = Instantiate(_entryPrefab, _entryContainer);
             _entryInstances[entry.clientId] = ui;
         }
-        ui.SetData(entry.name.ToString(), entry.kills, entry.deaths, entry.roundWins);
+        ui.SetData(entry.name.ToString(), entry.level, entry.kills, entry.deaths, entry.roundWins);
     }
 
     // 킬 내림차순으로 sibling index만 재배치 — Update 금지, 킬 변동 시에만 호출

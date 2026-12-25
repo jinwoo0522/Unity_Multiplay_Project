@@ -26,6 +26,8 @@ public class PlayerCamera : NetworkBehaviour
         _player = GetComponent<Player>();
         _worldHpPresenter.SetName(_player.DisplayName);
         _player.DisplayNameChanged += _worldHpPresenter.SetName;
+        RefreshLevel();
+        _player._level.Changed += RefreshLevel;
 
         if(DebugDummies.IsLocalControlled(NetworkObject) == false) return;
 
@@ -45,12 +47,15 @@ public class PlayerCamera : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         _player.DisplayNameChanged -= _worldHpPresenter.SetName;
+        _player._level.Changed -= RefreshLevel;
 
         if(_stat == null) return;
 
         _stat.StatChanged -= OnStatChanged;
         _stat = null;
     }
+
+    private void RefreshLevel() => _worldHpPresenter.SetLevel(_player._level.Level);
 
     // HP 감소는 서버가 동기화한 값이라 오너가 직접 감지해 로컬 화면만 흔든다
     private void OnStatChanged(Stat.STAT_TAG tag)

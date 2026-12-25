@@ -10,6 +10,7 @@ public struct ScoreEntry : INetworkSerializable, IEquatable<ScoreEntry>
     public int                kills;
     public int                deaths;
     public int                roundWins;
+    public int                level;
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
@@ -18,6 +19,7 @@ public struct ScoreEntry : INetworkSerializable, IEquatable<ScoreEntry>
         serializer.SerializeValue(ref kills);
         serializer.SerializeValue(ref deaths);
         serializer.SerializeValue(ref roundWins);
+        serializer.SerializeValue(ref level);
     }
 
     public bool Equals(ScoreEntry other) =>
@@ -25,5 +27,6 @@ public struct ScoreEntry : INetworkSerializable, IEquatable<ScoreEntry>
         name        == other.name        &&
         kills       == other.kills       &&
         deaths      == other.deaths      &&
-        roundWins   == other.roundWins;
+        roundWins   == other.roundWins   &&
+        level       == other.level;
 }

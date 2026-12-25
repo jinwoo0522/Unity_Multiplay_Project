@@ -15,6 +15,7 @@ MonoBehaviour:
   fSpeed: 52
   fLifetime: 2
   fDamage: 15
+  fSkillDamagePercent: 50
   fRadius: 1
   fKnockbackPower: 0
   fKnockbackDecay: 0

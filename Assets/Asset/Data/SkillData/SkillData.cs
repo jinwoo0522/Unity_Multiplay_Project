@@ -12,6 +12,7 @@ public class SkillData : ScriptableObject
     public float fSpeed;
     public float fLifetime;
     public float fDamage;
+    public float fSkillDamagePercent;   // 시전자의 스킬피해량 중 이 스킬 피해에 더할 비율(%)
     public float fRadius;
     public float fKnockbackPower;
     public float fKnockbackDecay;

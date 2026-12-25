@@ -4,6 +4,8 @@ using UnityEngine.UI;
 // 로컬 플레이어가 피해·회복·보호막을 받으면 화면 가장자리를 해당 색으로 물들였다가 서서히 지운다
 public class ScreenEdgeFlash : MonoBehaviour
 {
+    private const float HP_EPSILON = 0.01f;   // 부동소수점 오차를 체력 변화로 보지 않기 위한 허용값
+
     [SerializeField] private Image _edgeImage;
     [SerializeField] private Sprite _damageSprite;   // 핏자국 노이즈 — 피해에만 사용
     [SerializeField] private Sprite _smoothSprite;   // 회복·보호막용
@@ -17,6 +19,7 @@ public class ScreenEdgeFlash : MonoBehaviour
     private Color _color;
     private float _fRemainTime;
     private float _fPrevHp;
+    private float _fPrevMaxHp;
     private double _dPrevShieldEndTime;
     private bool _isHealPlaying;
 
@@ -25,6 +28,7 @@ public class ScreenEdgeFlash : MonoBehaviour
         _stat = stat;
         _statusEffects = statusEffects;
         _fPrevHp = _stat.Get_Stat(Stat.STAT_TAG.HP);
+        _fPrevMaxHp = _stat.Get_Stat(Stat.STAT_TAG.MAX_HP);
         _dPrevShieldEndTime = GetShieldEndTime();
 
         _stat.StatChanged += OnStatChanged;
@@ -57,13 +61,24 @@ public class ScreenEdgeFlash : MonoBehaviour
 
     private void OnStatChanged(Stat.STAT_TAG tag)
     {
+        if (tag == Stat.STAT_TAG.MAX_HP)
+        {
+            // 레벨업은 최대 체력이 오른 만큼 현재 체력도 이어서 오른다 — 그만큼은 회복으로 보지 않는다
+            float fMaxHp = _stat.Get_Stat(Stat.STAT_TAG.MAX_HP);
+            _fPrevHp += fMaxHp - _fPrevMaxHp;
+            _fPrevMaxHp = fMaxHp;
+            return;
+        }
+
         if (tag != Stat.STAT_TAG.HP) return;
 
         float fHp = _stat.Get_Stat(Stat.STAT_TAG.HP);
+        if (Mathf.Abs(fHp - _fPrevHp) < HP_EPSILON) return;
+
         if (fHp < _fPrevHp)
             Play(_damageSprite, _damageColor, false);
         // 지속 회복이 피해·보호막 표시를 바로 덮어쓰지 않게 한다
-        else if (fHp > _fPrevHp && (_fRemainTime <= 0f || _isHealPlaying))
+        else if (_fRemainTime <= 0f || _isHealPlaying)
             Play(_smoothSprite, _healColor, true);
 
         _fPrevHp = fHp;
